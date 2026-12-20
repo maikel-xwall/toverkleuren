@@ -1,0 +1,22 @@
+{
+  "titel": "Krokodil",
+  "volgorde": 8,
+  "geluid": "dier-krokodil",
+  "duur": 7,
+  "figuur": [
+    { "type": "zwem", "afstand": 40, "snelheid": 0.15, "omdraaien": false, "deining": 6 }
+  ],
+  "delen": {
+    "bovenkaak": [{ "type": "wiebel", "hoek": 15, "midden": -15, "snelheid": 1.3, "fase": 0.75, "van": 1, "tot": 5.8 }],
+    "staart": [{ "type": "wiebel", "hoek": 12, "snelheid": 0.8 }],
+    "oog": [{ "type": "knipper", "elke": 2.4 }]
+  },
+  "deeltjes": [
+    { "type": "sterren", "bij": [900, 560], "deel": "bovenkaak", "per_seconde": 1.5, "van": 1.2, "tot": 5.6 },
+    { "type": "druppels", "bij": [500, 700], "deel": "figuur", "per_seconde": 2 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-krokodil" },
+    { "op": 3.5, "naam": "dier-krokodil" }
+  ]
+}

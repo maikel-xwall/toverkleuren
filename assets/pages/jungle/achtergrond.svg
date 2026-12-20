@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <style>
+    .jungle-blad { transform-box: fill-box; transform-origin: 50% 100%; animation: jungle-wieg 3.4s ease-in-out infinite alternate; }
+    .jungle-blad.b { animation-duration: 4.2s; animation-delay: -1.3s; }
+    .jungle-blad.c { animation-duration: 3.8s; animation-delay: -2.2s; }
+    .jungle-hangblad { transform-box: fill-box; transform-origin: 50% 0%; animation: jungle-wieg 3.6s ease-in-out infinite alternate; }
+    .jungle-hangblad.b { animation-duration: 4.4s; animation-delay: -1.8s; }
+    .jungle-liaan { transform-box: fill-box; transform-origin: 50% 0%; animation: jungle-liaan 5s ease-in-out infinite alternate; }
+    .jungle-liaan.b { animation-duration: 6s; animation-delay: -2s; }
+    .jungle-straal { animation: jungle-straal 6s ease-in-out infinite alternate; }
+    .jungle-zon { transform-box: fill-box; transform-origin: 50% 50%; animation: jungle-zon 5s ease-in-out infinite alternate; }
+    @keyframes jungle-wieg { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+    @keyframes jungle-liaan { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+    @keyframes jungle-straal { from { opacity: .12; } to { opacity: .38; } }
+    @keyframes jungle-zon { from { transform: scale(1); } to { transform: scale(1.06); } }
+  </style>
+  <defs>
+    <linearGradient id="jungle-lucht" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9fbd2"/>
+      <stop offset="0.5" stop-color="#bdeba8"/>
+      <stop offset="1" stop-color="#7fcf78"/>
+    </linearGradient>
+    <linearGradient id="jungle-grond" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fc35e"/>
+      <stop offset="1" stop-color="#3f9a4a"/>
+    </linearGradient>
+  </defs>
+  <rect x="-200" y="-100" width="2000" height="1200" fill="url(#jungle-lucht)"/>
+  <circle class="jungle-zon" cx="1180" cy="150" r="90" fill="#fff3a0"/>
+  <g class="jungle-straal" fill="#fffbd0">
+    <path d="M1120 80 L1230 80 L900 1000 L700 1000Z"/>
+    <path d="M1180 100 L1240 100 L1260 1000 L1110 1000Z"/>
+    <path d="M1200 100 L1260 100 L1600 1000 L1460 1000Z"/>
+  </g>
+  <!-- verre bomen -->
+  <g fill="#9fd98a" opacity=".9">
+    <circle cx="80" cy="620" r="150"/><circle cx="300" cy="660" r="130"/><circle cx="520" cy="640" r="150"/>
+    <circle cx="760" cy="670" r="130"/><circle cx="1000" cy="640" r="150"/><circle cx="1250" cy="660" r="140"/><circle cx="1500" cy="630" r="150"/>
+    <rect x="-200" y="660" width="2000" height="400"/>
+  </g>
+  <g fill="#86c972">
+    <circle cx="200" cy="760" r="120"/><circle cx="430" cy="790" r="110"/><circle cx="880" cy="780" r="120"/><circle cx="1120" cy="800" r="110"/><circle cx="1400" cy="770" r="120"/>
+    <rect x="-200" y="790" width="2000" height="300"/>
+  </g>
+  <path fill="url(#jungle-grond)" stroke="#2b2233" stroke-width="8" d="M-200 900 Q100 860 400 895 T1000 890 T1800 885 V1200 H-200Z"/>
+  <!-- lianen -->
+  <g fill="none" stroke="#5aa84a" stroke-width="16" stroke-linecap="round">
+    <path class="jungle-liaan" d="M420 -20 C400 80 450 160 430 260 C415 330 440 380 430 430"/>
+    <path class="jungle-liaan b" d="M1340 -20 C1360 60 1320 150 1345 230 C1360 290 1340 330 1350 370"/>
+    <path class="jungle-liaan b" d="M760 -20 C750 40 780 90 765 150"/>
+  </g>
+  <g stroke="#2b2233" stroke-width="7" stroke-linejoin="round">
+    <path class="jungle-hangblad" fill="#7fd36a" d="M430 430 C390 450 395 510 430 540 C465 510 470 450 430 430Z"/>
+    <path class="jungle-hangblad b" fill="#5fcf6a" d="M1350 370 C1310 390 1315 450 1350 480 C1385 450 1390 390 1350 370Z"/>
+  </g>
+  <!-- bovenste bladerdak -->
+  <g stroke="#2b2233" stroke-width="8" stroke-linejoin="round">
+    <path class="jungle-hangblad" fill="#3fa857" d="M-60 -40 C60 40 160 130 230 90 C180 40 100 -20 -60 -40Z"/>
+    <path class="jungle-hangblad b" fill="#5fcf6a" d="M120 -40 C200 60 330 120 380 60 C330 10 230 -30 120 -40Z"/>
+    <path class="jungle-hangblad" fill="#5fcf6a" d="M1660 -40 C1540 40 1440 130 1370 90 C1420 40 1500 -20 1660 -40Z"/>
+    <path class="jungle-hangblad b" fill="#3fa857" d="M1480 -40 C1400 60 1270 120 1220 60 C1270 10 1370 -30 1480 -40Z"/>
+  </g>
+  <!-- grote bladeren onderaan -->
+  <g stroke="#2b2233" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <path class="jungle-blad" fill="#3fa857" d="M60 1000 C-20 850 0 700 90 600 C170 720 170 880 110 1000Z"/>
+    <path class="jungle-blad b" fill="#7fd36a" d="M150 1000 C150 860 220 760 330 720 C340 840 280 940 200 1000Z"/>
+    <path class="jungle-blad c" fill="#5fcf6a" d="M0 1000 C-80 900 -120 800 -110 700 C-20 760 30 880 30 1000Z"/>
+    <path class="jungle-blad" fill="#3fa857" d="M1540 1000 C1620 850 1600 700 1510 600 C1430 720 1430 880 1490 1000Z"/>
+    <path class="jungle-blad b" fill="#7fd36a" d="M1450 1000 C1450 860 1380 760 1270 720 C1260 840 1320 940 1400 1000Z"/>
+    <path class="jungle-blad c" fill="#5fcf6a" d="M1600 1000 C1680 900 1720 800 1710 700 C1620 760 1570 880 1570 1000Z"/>
+    <path class="jungle-blad c" fill="#9fe08a" d="M780 1000 C760 930 790 880 840 860 C850 920 830 970 810 1000Z"/>
+    <path class="jungle-blad b" fill="#9fe08a" d="M820 1000 C830 940 870 905 920 900 C910 950 880 985 850 1000Z"/>
+  </g>
+  <g fill="#ff8fb3" stroke="#2b2233" stroke-width="6">
+    <circle cx="330" cy="905" r="16"/><circle cx="1180" cy="915" r="16"/>
+  </g>
+  <g fill="#fff3a0"><circle cx="330" cy="905" r="6"/><circle cx="1180" cy="915" r="6"/></g>
+</svg>

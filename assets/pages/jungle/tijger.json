@@ -1,0 +1,22 @@
+{
+  "titel": "Tijger",
+  "volgorde": 6,
+  "geluid": "dier-tijger",
+  "duur": 7,
+  "figuur": [
+    { "type": "zweef", "hoogte": 8, "snelheid": 0.6 }
+  ],
+  "delen": {
+    "staart": [{ "type": "wiebel", "hoek": 22, "snelheid": 0.9 }],
+    "kop": [{ "type": "wiebel", "hoek": 7, "snelheid": 0.5 }],
+    "oog-rechts": [{ "type": "knipper", "elke": 1.6, "fase": 0.3 }]
+  },
+  "deeltjes": [
+    { "type": "sterren", "bij": [610, 330], "deel": "kop", "per_seconde": 1.6 },
+    { "type": "hartjes", "bij": [500, 520], "deel": "kop", "per_seconde": 0.8 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-tijger" },
+    { "op": 4.2, "naam": "dier-tijger" }
+  ]
+}

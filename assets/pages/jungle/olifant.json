@@ -1,0 +1,26 @@
+{
+  "titel": "Olifant",
+  "volgorde": 3,
+  "geluid": "dier-olifant",
+  "duur": 7,
+  "figuur": [
+    { "type": "zweef", "hoogte": 10, "snelheid": 0.6 }
+  ],
+  "delen": {
+    "oor-links": [{ "type": "wiebel", "hoek": 10, "snelheid": 1.3 }],
+    "oor-rechts": [{ "type": "wiebel", "hoek": -10, "snelheid": 1.3 }],
+    "slurf": [
+      { "type": "wiebel", "hoek": 6, "snelheid": 0.8 },
+      { "type": "wiebel", "hoek": 0, "midden": -12, "van": 1.6, "tot": 5.4 }
+    ],
+    "ogen": [{ "type": "knipper", "elke": 2.5 }]
+  },
+  "deeltjes": [
+    { "type": "druppels", "bij": [690, 560], "deel": "slurf", "per_seconde": 12, "van": 2, "tot": 5, "richting": 15, "kracht": 1.6 },
+    { "type": "belletjes", "bij": [690, 560], "deel": "slurf", "per_seconde": 2, "van": 2, "tot": 5 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-olifant" },
+    { "op": 4.5, "naam": "dier-olifant" }
+  ]
+}

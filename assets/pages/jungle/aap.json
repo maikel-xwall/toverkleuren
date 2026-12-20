@@ -1,0 +1,24 @@
+{
+  "titel": "Aap",
+  "volgorde": 1,
+  "geluid": "dier-aap",
+  "duur": 7,
+  "figuur": [
+    { "type": "wiebel", "hoek": 12, "snelheid": 0.42 }
+  ],
+  "delen": {
+    "staart": [{ "type": "wiebel", "hoek": 16, "snelheid": 1.2 }],
+    "arm-links": [{ "type": "wiebel", "hoek": 18, "midden": 20, "snelheid": 1.6 }],
+    "kop": [{ "type": "wiebel", "hoek": 6, "snelheid": 0.84, "fase": 0.25 }],
+    "ogen": [{ "type": "knipper", "elke": 2.4 }],
+    "bladeren": [{ "type": "wiebel", "hoek": 2, "snelheid": 0.42, "fase": 0.5 }]
+  },
+  "deeltjes": [
+    { "type": "blaadjes", "bij": [640, 80], "per_seconde": 1.5 },
+    { "type": "hartjes", "bij": [400, 360], "deel": "kop", "per_seconde": 1 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-aap" },
+    { "op": 4.2, "naam": "dier-aap" }
+  ]
+}

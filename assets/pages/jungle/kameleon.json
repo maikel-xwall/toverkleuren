@@ -1,0 +1,26 @@
+{
+  "titel": "Kameleon",
+  "volgorde": 10,
+  "geluid": "dier-kameleon",
+  "duur": 7,
+  "figuur": [
+    { "type": "zweef", "hoogte": 6, "snelheid": 0.5 }
+  ],
+  "delen": {
+    "tong": [
+      { "type": "wiebel", "hoek": 0, "dx": 170, "van": 2, "tot": 3.2 },
+      { "type": "wiebel", "hoek": 0, "dx": 170, "van": 4.4, "tot": 5.6 }
+    ],
+    "oog": [{ "type": "knipper", "elke": 1.8 }],
+    "staart": [{ "type": "wiebel", "hoek": 8, "snelheid": 0.7 }]
+  },
+  "deeltjes": [
+    { "type": "sterren", "bij": [752, 522], "deel": "tong", "per_seconde": 8, "van": 2.4, "tot": 2.9 },
+    { "type": "sterren", "bij": [752, 522], "deel": "tong", "per_seconde": 8, "van": 4.8, "tot": 5.3 },
+    { "type": "toverstof", "bij": [460, 420], "deel": "figuur", "per_seconde": 1.5 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-kameleon" },
+    { "op": 2.2, "naam": "dier-kameleon" }
+  ]
+}

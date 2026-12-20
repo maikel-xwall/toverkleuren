@@ -1,0 +1,24 @@
+{
+  "titel": "Giraf",
+  "volgorde": 4,
+  "geluid": "dier-giraf",
+  "duur": 7,
+  "figuur": [
+    { "type": "zweef", "hoogte": 6, "snelheid": 0.5 }
+  ],
+  "delen": {
+    "nek": [{ "type": "wiebel", "hoek": 5, "midden": 2, "snelheid": 0.35 }],
+    "kop": [{ "type": "wiebel", "hoek": 5, "snelheid": 2.6 }],
+    "staart": [{ "type": "wiebel", "hoek": 18, "snelheid": 1.2 }],
+    "oog": [{ "type": "knipper", "elke": 2.3 }],
+    "kruin": [{ "type": "wiebel", "hoek": 3, "snelheid": 0.8 }]
+  },
+  "deeltjes": [
+    { "type": "blaadjes", "bij": [800, 260], "deel": "kruin", "per_seconde": 2.5 },
+    { "type": "hartjes", "bij": [640, 160], "deel": "kop", "per_seconde": 0.8 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-giraf" },
+    { "op": 4, "naam": "dier-giraf" }
+  ]
+}

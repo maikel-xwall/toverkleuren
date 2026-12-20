@@ -1,0 +1,2 @@
+{ "kleurplaat": "aap", "boven": "#c8f5b8", "onder": "#5cc46a", "schaal": 0.9, "x": 50, "y": 50,
+  "extra": "<g stroke=\"#2b2233\" stroke-width=\"8\" stroke-linejoin=\"round\"><path fill=\"#3fa857\" d=\"M0 1000 V820 Q120 760 220 840 Q300 760 420 830 Q520 770 620 840 Q720 760 820 830 Q920 770 1000 820 V1000Z\"/><path fill=\"#7fd36a\" d=\"M40 980 C10 860 60 760 150 700 C140 800 120 900 110 980Z\"/><path fill=\"#7fd36a\" d=\"M960 980 C990 860 940 760 850 700 C860 800 880 900 890 980Z\"/></g>" }

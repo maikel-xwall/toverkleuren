@@ -1,0 +1,8 @@
+{
+  "titel": "Jungle",
+  "volgorde": 2,
+  "kleur": "#d6f5d0",
+  "tegel": "tegel.svg",
+  "achtergrond": "achtergrond.svg",
+  "deeltjes": [{ "type": "blaadjes", "per_seconde": 1 }]
+}

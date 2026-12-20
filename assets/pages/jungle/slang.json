@@ -1,0 +1,28 @@
+{
+  "titel": "Slang",
+  "volgorde": 7,
+  "geluid": "dier-slang",
+  "duur": 7,
+  "figuur": [
+    { "type": "zwem", "afstand": 50, "snelheid": 0.25, "omdraaien": false, "deining": 0 }
+  ],
+  "delen": {
+    "lijf-1": [{ "type": "wiebel", "hoek": 8, "snelheid": 0.9, "fase": 0.0 }],
+    "lijf-2": [{ "type": "wiebel", "hoek": 8, "snelheid": 0.9, "fase": 0.15 }],
+    "lijf-3": [{ "type": "wiebel", "hoek": 8, "snelheid": 0.9, "fase": 0.3 }],
+    "lijf-4": [{ "type": "wiebel", "hoek": 8, "snelheid": 0.9, "fase": 0.45 }],
+    "lijf-5": [{ "type": "wiebel", "hoek": 5, "snelheid": 0.9, "fase": 0.6 }],
+    "lijf-6": [{ "type": "wiebel", "hoek": 4, "snelheid": 0.9, "fase": 0.75 }],
+    "kop": [{ "type": "wiebel", "hoek": 6, "snelheid": 0.9, "fase": 0.9 }],
+    "tong": [{ "type": "wiebel", "hoek": 14, "snelheid": 4 }],
+    "ogen": [{ "type": "knipper", "elke": 2.4 }]
+  },
+  "deeltjes": [
+    { "type": "sterren", "bij": [740, 300], "deel": "kop", "per_seconde": 1.2 },
+    { "type": "blaadjes", "bij": [470, 820], "deel": "figuur", "per_seconde": 1 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-slang" },
+    { "op": 3.8, "naam": "dier-slang" }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "titel": "Papegaai",
+  "volgorde": 5,
+  "geluid": "dier-papegaai",
+  "duur": 7,
+  "figuur": [
+    { "type": "stuiter", "hoogte": 18, "snelheid": 1.2 }
+  ],
+  "delen": {
+    "vleugel-links": [{ "type": "klapper", "hoek": 40, "snelheid": 2.6 }],
+    "vleugel-rechts": [{ "type": "klapper", "hoek": -40, "snelheid": 2.6 }],
+    "kop": [{ "type": "wiebel", "hoek": 9, "snelheid": 0.7 }],
+    "staart": [{ "type": "wiebel", "hoek": 6, "snelheid": 1.2 }],
+    "ogen": [{ "type": "knipper", "elke": 2.2 }]
+  },
+  "deeltjes": [
+    { "type": "noten", "bij": [560, 400], "deel": "kop", "per_seconde": 2.5, "richting": 30 },
+    { "type": "sterren", "bij": [440, 400], "deel": "kop", "per_seconde": 1.5, "richting": -30 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-papegaai" },
+    { "op": 3.5, "naam": "dier-papegaai" }
+  ]
+}

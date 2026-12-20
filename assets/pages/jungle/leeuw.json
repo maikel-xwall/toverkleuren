@@ -1,0 +1,26 @@
+{
+  "titel": "Leeuw",
+  "volgorde": 2,
+  "geluid": "dier-leeuw",
+  "duur": 7,
+  "figuur": [
+    { "type": "stuiter", "hoogte": 14, "snelheid": 0.8, "van": 3.4, "tot": 5.6 }
+  ],
+  "delen": {
+    "kop": [
+      { "type": "wiebel", "hoek": 11, "snelheid": 3.2, "van": 0.5, "tot": 3 },
+      { "type": "wiebel", "hoek": 0, "midden": -6, "dy": -10, "van": 3.4, "tot": 5.6 }
+    ],
+    "mond": [{ "type": "pulseer", "schaal": 0.35, "snelheid": 0.45, "van": 3.4, "tot": 5.6 }],
+    "staart": [{ "type": "wiebel", "hoek": 14, "snelheid": 1 }],
+    "ogen": [{ "type": "knipper", "elke": 2.6 }]
+  },
+  "deeltjes": [
+    { "type": "sterren", "bij": [500, 200], "deel": "kop", "per_seconde": 3, "van": 0.6, "tot": 3 },
+    { "type": "wolkjes", "bij": [500, 575], "deel": "mond", "per_seconde": 4, "van": 3.6, "tot": 5.4, "richting": 0, "kracht": 1.3 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-leeuw" },
+    { "op": 3.6, "naam": "dier-leeuw" }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "titel": "Luiaard",
+  "volgorde": 9,
+  "geluid": "dier-luiaard",
+  "duur": 8,
+  "figuur": [
+    { "type": "wiebel", "hoek": 4, "snelheid": 0.2 }
+  ],
+  "delen": {
+    "arm-rechts": [{ "type": "wiebel", "hoek": 14, "midden": 55, "snelheid": 0.35, "van": 1.2, "tot": 7.2 }],
+    "kop": [{ "type": "wiebel", "hoek": 6, "snelheid": 0.22, "fase": 0.3 }],
+    "ogen": [{ "type": "knipper", "elke": 3.2 }],
+    "bladeren": [{ "type": "wiebel", "hoek": 2, "snelheid": 0.3 }]
+  },
+  "deeltjes": [
+    { "type": "zzz", "bij": [600, 300], "deel": "kop", "per_seconde": 0.8 },
+    { "type": "blaadjes", "bij": [500, 200], "per_seconde": 0.8 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-luiaard" },
+    { "op": 5, "naam": "dier-luiaard" }
+  ]
+}
