@@ -92,7 +92,7 @@ export function galleryScreen(mode?: string): Screen {
 
 /** Instellingen (alleen na de ouderpoort). */
 export function settingsScreen(): Screen {
-  const toggle = (key: 'muziek' | 'geluid', icon: string, label: string) => {
+  const toggle = (key: 'muziek' | 'geluid' | 'verhaal', icon: string, label: string) => {
     const b = button('schakel', '', () => {
       settings.set({ [key]: !settings.get()[key] });
       sound.applySettings();
@@ -112,6 +112,7 @@ export function settingsScreen(): Screen {
     h('div', { class: 'instel-lijst' },
       toggle('muziek', icons.music, t.muziek),
       toggle('geluid', icons.speaker, t.geluid),
+      toggle('verhaal', icons.book, t.verhaal),
       button('schakel', `<span class="schakel-icoon">${icons.images}</span><span>${t.beheren}</span>`, () => navigate('#/tekeningen/ouder'), { label: t.beheren }),
       h('div', { class: 'wis-blok' },
         holdButton('wis-knop', icons.trash, 3000, () => {

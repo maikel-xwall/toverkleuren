@@ -108,6 +108,16 @@ class Sound {
     (SYNTH[name] ?? generic(name))(this.ac, this.sfx, this.ac.currentTime + 0.01);
   }
 
+  heeft(name: string) { return fileByName.has(name); }
+  /** Een lang bestand (zoals een ingesproken verhaaltje), met duur en stopknop. */
+  async speelLang(name: string): Promise<{ duur: number; stop: () => void } | null> {
+    if (!this.ac || !fileByName.has(name)) return null;
+    const buf = await this.load(name);
+    if (!buf) return null;
+    const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.sfx); s.start();
+    return { duur: buf.duration, stop: () => { try { s.stop(); } catch { /* al klaar */ } } };
+  }
+
   /* ---------- achtergrondmuziek ---------- */
   private async startMusic() {
     if (!this.ac || this.musicTimer || this.musicNode) return;
@@ -142,9 +152,9 @@ class Sound {
     if (this.musicNode) { this.musicNode.stop(); this.musicNode = null; }
   }
   /** Muziek zachter tijdens het tot leven komen. */
-  duck(on: boolean) {
+  duck(on: boolean | 'stil') {
     if (!this.ac) return;
-    this.musicGain.gain.setTargetAtTime(on ? 0.12 : 0.35, this.ac.currentTime, 0.2);
+    this.musicGain.gain.setTargetAtTime(on === 'stil' ? 0.04 : on ? 0.12 : 0.35, this.ac.currentTime, 0.2);
   }
   suspendAll(hidden: boolean) {
     if (!this.ac) return;

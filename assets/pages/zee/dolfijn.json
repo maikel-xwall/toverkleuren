@@ -1,5 +1,6 @@
 {
   "titel": "Dolfijn", "volgorde": 2, "geluid": "dier-dolfijn", "duur": 7,
+  "verhaal": "Hoi, ik ben Dolfi de dolfijn! Ik woon in de zee, maar ik ben geen vis. Ik moet naar boven om lucht te halen, door het gaatje op mijn hoofd. En dan spring ik hoog uit het water. Hop! Spring jij mee?",
   "figuur": [
     { "type": "stuiter", "hoogte": 170, "snelheid": 0.42 },
     { "type": "wiebel", "hoek": 14, "snelheid": 0.42, "fase": 0.25 }

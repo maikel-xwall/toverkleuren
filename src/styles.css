@@ -119,6 +119,14 @@ img { -webkit-user-drag: none; }
 .kleur.leven .stage { background: transparent; box-shadow: none; }
 .flits { position: fixed; inset: 0; background: radial-gradient(circle, #fff 0 40%, #ffe9f6 70%, #e7dcff); opacity: 0; pointer-events: none; transition: opacity .35s; z-index: 30; }
 .flits.aan { opacity: .95; }
+.verhaal { position: fixed; left: 50%; bottom: calc(12px + var(--safe-b)); z-index: 40; pointer-events: none; display: flex; align-items: center; gap: 12px;
+  width: max-content; max-width: min(92vw, 900px); padding: 10px 22px 10px 14px; border-radius: 26px; background: rgba(255, 255, 255, .94); color: var(--ink);
+  box-shadow: 0 6px 0 rgba(43, 34, 51, .15), 0 10px 26px rgba(43, 34, 51, .18); font-weight: 800; font-size: clamp(17px, 3.4vmin, 30px); line-height: 1.25;
+  opacity: 0; transform: translate(-50%, 30px); transition: opacity .3s, transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.verhaal.aan { opacity: 1; transform: translate(-50%, 0); }
+.ondertitel { display: block; }
+.verhaal-icoon { flex: none; width: 1.8em; height: 1.8em; border-radius: 50%; display: grid; place-items: center; background: #ffd23f; color: var(--ink); }
+.verhaal-icoon svg { width: 1.2em; height: 1.2em; }
 .wauw { position: fixed; left: 50%; top: 45%; z-index: 45; pointer-events: none; font-size: clamp(64px, 20vmin, 180px); font-weight: 900; color: #ffd23f;
   -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; text-shadow: 0 8px 0 rgba(43, 34, 51, .25); transform: translate(-50%, -50%) scale(0) rotate(-12deg); transition: transform .5s cubic-bezier(.3, 1.8, .5, 1); }
 .wauw.aan { transform: translate(-50%, -50%) scale(1) rotate(-6deg); }

@@ -1,5 +1,6 @@
 {
   "titel": "Zeeschildpad", "volgorde": 6, "geluid": "dier-zeeschildpad", "duur": 7,
+  "verhaal": "Dit is Schelly, de zeeschildpad. Haar schild is haar huisje, dat draagt ze altijd mee. Ze zwemt heel ver door de zee. Haar eitjes legt ze op het strand, in het warme zand. Zwem je met Schelly mee?",
   "figuur": [{ "type": "zwem", "afstand": 120, "snelheid": 0.13, "deining": 15 }, { "type": "zweef", "hoogte": 20, "snelheid": 0.6 }],
   "delen": {
     "vin-voor": [{ "type": "klapper", "hoek": -32, "snelheid": 1.2 }],

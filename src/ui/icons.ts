@@ -4,6 +4,7 @@ const s = (body: string, vb = '0 0 48 48') =>
 
 export const icons = {
   play: s('<path d="M17 11 L37 24 L17 37 Z" fill="currentColor"/>'),
+  book: s('<path d="M24 13 C19 9 12 9 7 11 V37 C12 35 19 35 24 39 C29 35 36 35 41 37 V11 C36 9 29 9 24 13 Z"/><path d="M24 13 V39"/>'),
   home: s('<path d="M8 23 L24 9 L40 23"/><path d="M13 20 V39 H35 V20" /><path d="M21 39 V29 H27 V39"/>'),
   back: s('<path d="M28 10 L14 24 L28 38"/>'),
   check: s('<path d="M10 25 L20 35 L39 14" stroke-width="7"/>'),

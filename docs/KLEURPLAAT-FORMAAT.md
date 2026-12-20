@@ -28,6 +28,7 @@ Een thema is een map met `theme.json`, `tegel.svg` (illustratie voor de themakeu
   "titel": "Vis",
   "volgorde": 1,
   "geluid": "dier-vis",
+  "verhaal": "Dit is Vin, het visje. Vin ademt onder water met zijn kieuwen. ...",
   "duur": 7,
   "figuur": [ { "type": "zwem", "afstand": 170, "snelheid": 0.14 } ],
   "delen": {
@@ -69,6 +70,11 @@ Velden: `bij` [x, y] (in de rusthouding), `deel` (volgt dat deel mee), `per_seco
 
 `geluid` klinkt bij de start, `geluiden` op vaste momenten. Namen verwijzen naar bestanden in `assets/sounds/`
 (zie de README daar).
+
+`verhaal` is een kort, leerzaam verhaaltje (±35 woorden, ±15 seconden) dat wordt voorgelezen terwijl de tekening beweegt,
+met ondertitels in beeld. De app zet er zelf een kleurzin voor ("Wauw, jij koos veel rood!"). Zolang het verhaal loopt blijft de
+tekening bewegen; daarna volgen Wauw en de eindknoppen. Voorlezen gebeurt met de Nederlandse stem van het apparaat, of met een
+ingesproken bestand `assets/sounds/verhaal-<thema>-<id>.mp3` als dat er is. Ouders kunnen voorlezen uitzetten bij Instellingen.
 
 ## Hulpmiddel
 

@@ -1,5 +1,6 @@
 {
   "titel": "Zeepaardje", "volgorde": 5, "geluid": "dier-zeepaardje", "duur": 7,
+  "verhaal": "Kijk, een zeepaardje! Het lijkt een beetje op een paardje, maar het is een vis. Met zijn krulstaart houdt het zich vast aan het zeegras, zodat het niet wegdrijft. Kun jij je vingers ook zo krullen?",
   "figuur": [{ "type": "zweef", "hoogte": 60, "snelheid": 0.45 }, { "type": "wiebel", "hoek": 6, "snelheid": 0.45, "fase": 0.25 }],
   "delen": {
     "rugvin": [{ "type": "klapper", "as": "x", "diepte": 0.45, "snelheid": 4 }],

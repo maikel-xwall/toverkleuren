@@ -34,6 +34,8 @@ export interface AnimSpec {
   titel?: string;
   volgorde?: number;
   geluid?: string;
+  /** Kort verhaaltje (±15 s) dat wordt voorgelezen als de tekening tot leven komt. */
+  verhaal?: string;
   duur?: number;
   figuur?: Move[];
   delen?: Record<string, Move[]>;

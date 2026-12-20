@@ -1,5 +1,6 @@
 {
   "titel": "Walvis", "volgorde": 3, "geluid": "dier-walvis", "duur": 7,
+  "verhaal": "Dit is Wally, de walvis. Een walvis is het grootste dier van de hele wereld. Nog groter dan een bus! Als Wally uitademt, spuit er een fontein uit zijn hoofd. Pfffft! Kun jij ook zo hard blazen?",
   "figuur": [{ "type": "zweef", "hoogte": 22, "snelheid": 0.35 }, { "type": "wiebel", "hoek": 3, "snelheid": 0.35 }],
   "delen": {
     "staart": [{ "type": "wiebel", "hoek": 16, "snelheid": 1.2 }],

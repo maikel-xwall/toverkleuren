@@ -5,8 +5,9 @@ import { paintValue, samePaint } from '../engine/paint';
 import { fx } from '../engine/fx';
 import { Animator } from '../engine/animator';
 import { sound } from '../audio/sound';
+import { vertel, ontgrendelSpraak, type Verteller } from '../audio/verhaal';
 import { getPage, getTheme, loadSvg } from '../content/catalog';
-import { pages } from '../store/save';
+import { pages, settings } from '../store/save';
 import { t } from '../i18n/nl';
 import { icons } from './icons';
 import { button, bounce, h, wait } from './dom';
@@ -29,6 +30,7 @@ export function colorScreen(themeId: string, pageId: string): Screen {
   let undo: string[] = [];
   let saveTimer = 0;
   let animator: Animator | null = null;
+  let verteller: Verteller | null = null;
   let alive = false;
   let destroyed = false;
   let dirty = false;
@@ -66,6 +68,7 @@ export function colorScreen(themeId: string, pageId: string): Screen {
   let tab: 'kleuren' | 'effecten' = 'kleuren';
 
   const check = button('check', icons.check, () => comeAlive(), { label: t.klaar, sound: null });
+  check.addEventListener('pointerdown', ontgrendelSpraak);
 
   // eindknoppen
   const endBar = h('div', { class: 'eind' },
@@ -76,8 +79,10 @@ export function colorScreen(themeId: string, pageId: string): Screen {
   );
   const wauw = h('div', { class: 'wauw' }, t.wauw);
   const flash = h('div', { class: 'flits' });
+  const ondertitel = h('div', { class: 'ondertitel' });
+  const verhaalKader = h('div', { class: 'verhaal', 'aria-live': 'polite' }, h('span', { class: 'verhaal-icoon', html: icons.book }), ondertitel);
 
-  root.append(bg, tools, stageCell, panel, check, endBar, wauw, flash);
+  root.append(bg, tools, stageCell, panel, check, endBar, verhaalKader, wauw, flash);
 
   /* ---------- hulp voor kleine kinderen ---------- */
   const hint = new Hint(root);
@@ -166,8 +171,11 @@ export function colorScreen(themeId: string, pageId: string): Screen {
     const r = stageCell.getBoundingClientRect();
     let size: number, x: number, y: number;
     if (alive) {
-      size = Math.min(innerWidth, innerHeight) * 0.9;
-      x = (innerWidth - size) / 2; y = (innerHeight - size) / 2;
+      // tijdens een verhaaltje blijft onderin ruimte voor de ondertitel
+      const onder = root.classList.contains('vertelt') ? Math.min(150, Math.max(84, innerHeight * 0.22)) : 0;
+      const hoog = innerHeight - onder;
+      size = Math.min(innerWidth * 0.9, hoog * 0.94, Math.min(innerWidth, innerHeight) * 0.9);
+      x = (innerWidth - size) / 2; y = (hoog - size) / 2;
     } else {
       size = Math.max(100, Math.min(r.width, r.height) - 12);
       x = r.left + (r.width - size) / 2; y = r.top + (r.height - size) / 2;
@@ -333,6 +341,48 @@ export function colorScreen(themeId: string, pageId: string): Screen {
     animator = new Animator(view, page!.anim, theme!.spec);
     animator.onDone = () => finale();
     animator.start();
+    const tekst = page!.anim.verhaal;
+    if (tekst && settings.get().verhaal) {
+      const anim = animator;
+      anim.houdVast();
+      root.classList.add('vertelt');
+      layout();
+      // eerst het diergeluid, dan het verhaaltje
+      setTimeout(() => {
+        if (destroyed || animator !== anim) return;
+        sound.duck('stil');
+        const kz = kleurZin();
+        verteller = vertel((kz ? kz + ' ' : '') + tekst, `verhaal-${themeId}-${pageId}`, zin => {
+          if (zin) { ondertitel.textContent = zin; verhaalKader.classList.add('aan'); bounce(ondertitel); }
+          else verhaalKader.classList.remove('aan');
+        });
+        verteller.klaar.then(() => {
+          if (animator !== anim) return;
+          sound.duck(true);
+          root.classList.remove('vertelt');
+          layout();
+          anim.eindig();
+        });
+      }, 1300);
+    }
+  }
+  function stopVerhaal() {
+    verteller?.stop(); verteller = null;
+    verhaalKader.classList.remove('aan');
+    root.classList.remove('vertelt');
+  }
+  /** "Wauw, jij koos veel rood!": de kleur die het meest is gebruikt, om kleuren te leren benoemen. */
+  function kleurZin(): string {
+    if (!view) return '';
+    const tel = new Map<string, number>();
+    for (const rs of Object.values(view.state.r)) {
+      const f = rs.f; if (!f) continue;
+      const naam = f.k === 'kleur' ? KLEUREN.find(k => k.c === f.c)?.naam
+        : f.k === 'glitter' ? 'glitter' : f.k === 'regenboog' ? 'regenboogkleuren' : f.k === 'patroon' ? f.p : undefined;
+      if (naam && naam !== 'wit' && !naam.startsWith('huidskleur')) tel.set(naam, (tel.get(naam) ?? 0) + 1);
+    }
+    const best = [...tel.entries()].sort((a, b) => b[1] - a[1])[0];
+    return best ? t.kleurZin(best[0]) : '';
   }
   async function finale() {
     if (destroyed) return;
@@ -350,11 +400,14 @@ export function colorScreen(themeId: string, pageId: string): Screen {
   }
   function replay() {
     root.classList.remove('eind-zichtbaar');
+    stopVerhaal();
     fx.clearParticles();
     setTimeout(play, 300);
   }
   function backToColoring() {
     animator?.stop();
+    animator = null;
+    stopVerhaal();
     alive = false;
     fx.clearParticles();
     root.classList.remove('eind-zichtbaar', 'leven', 'tover');
@@ -371,6 +424,8 @@ export function colorScreen(themeId: string, pageId: string): Screen {
       destroyed = true;
       hint.destroy();
       animator?.stop();
+      animator = null;
+      stopVerhaal();
       if (view) { fx.untrackView(view); if (dirty) save(); }
       clearTimeout(saveTimer);
       fx.clearParticles();

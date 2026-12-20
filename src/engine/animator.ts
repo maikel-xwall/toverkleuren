@@ -74,14 +74,22 @@ export class Animator {
   private emitAcc = new Map<Emitter, number>();
   private soundsDone = new Set<number>();
   readonly duration: number;
+  /** Wanneer de beweging uitdooft; kan langer dan `duration` (tijdens een verhaaltje). */
+  private end: number;
   onDone: (() => void) | null = null;
 
   constructor(private view: PageView, private spec: AnimSpec, private theme?: ThemeSpec) {
     this.duration = spec.duur ?? 7;
+    this.end = this.duration;
   }
+  /** Blijf bewegen tot eindig() wordt aangeroepen. */
+  houdVast() { this.end = 1e6; }
+  /** Rustig uitdoven (minstens tot de gewone duur). */
+  eindig() { this.end = Math.max(this.duration, this.t + 0.8); }
 
   start() {
     this.t = 0;
+    this.end = this.duration;
     this.running = true;
     this.emitAcc.clear();
     this.soundsDone.clear();
@@ -97,8 +105,8 @@ export class Animator {
   private step(dt: number) {
     if (!this.running) return;
     this.t += dt;
-    const t = this.t, D = this.duration;
-    const env = smoothstep(0, 0.6, t) * (1 - smoothstep(D - 0.7, D, t));
+    const t = this.t, D = this.duration, E = this.end;
+    const env = smoothstep(0, 0.6, t) * (1 - smoothstep(E - 0.7, E, t));
     const moves: Record<string, Move[]> = { ...(this.spec.delen ?? {}) };
     if (this.spec.figuur) moves.figuur = [...(moves.figuur ?? []), ...this.spec.figuur];
     for (const part of this.view.parts.values()) {
@@ -108,7 +116,7 @@ export class Animator {
       for (const m of list) {
         const van = m.van ?? 0, tot = m.tot ?? D;
         if (t < van) continue;
-        const lt = Math.min(t, tot) - van;
+        const lt = (m.tot !== undefined ? Math.min(t, tot) : t) - van;
         const e = m.van !== undefined || m.tot !== undefined ? smoothstep(van, van + 0.4, t) * (1 - smoothstep(tot - 0.4, tot, t)) * env : env;
         applyMove(m, lt, e, tot - van, pose);
       }
@@ -122,7 +130,7 @@ export class Animator {
       const sc = Math.hypot(m.a, m.b);
       const emitters = this.spec.deeltjes ?? [];
       for (const e of emitters) {
-        if (t < (e.van ?? 0.3) || t > (e.tot ?? D - 0.3)) continue;
+        if (t < (e.van ?? 0.3) || t > (e.tot ?? E - 0.3)) continue;
         const acc = (this.emitAcc.get(e) ?? Math.random()) + dt * (e.per_seconde ?? 2);
         let n = Math.floor(acc);
         this.emitAcc.set(e, acc - n);
@@ -150,7 +158,7 @@ export class Animator {
       if (!this.soundsDone.has(i) && t >= s.op) { this.soundsDone.add(i); sound.play(s.naam); }
     });
 
-    if (t >= D) {
+    if (t >= E) {
       this.running = false;
       fx.onFrame = null;
       this.view.resetTransforms();

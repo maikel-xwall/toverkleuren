@@ -110,3 +110,10 @@ Dit geluid klinkt bij de start van het tot leven komen (en waar het animatiebest
 | `dier-slaapeenhoorn.mp3` | Slaapliedje-tingel + zacht snurken |
 
 De namen voor fase 3 kunnen nog licht veranderen; deze lijst wordt dan bijgewerkt.
+
+## Verhaaltjes (optioneel)
+
+Bij het tot leven komen leest de app een kort verhaaltje voor met de Nederlandse stem van het apparaat
+(iPhone, iPad en Android hebben die ingebouwd). Wil je een echte stem? Spreek het verhaaltje in en zet het hier neer als
+`verhaal-<thema>-<id>.mp3`, bijvoorbeeld `verhaal-zee-octopus.mp3`. De tekst staat in het veld `verhaal` van
+`assets/pages/<thema>/<id>.json`. De ondertitels worden dan automatisch over de lengte van het bestand verdeeld.
