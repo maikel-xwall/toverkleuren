@@ -1,0 +1,25 @@
+{
+  "titel": "Verjaardagstaart",
+  "volgorde": 9,
+  "geluid": "dier-taart",
+  "duur": 7,
+  "figuur": [
+    { "type": "stuiter", "hoogte": 14, "snelheid": 1.2, "van": 0.3, "tot": 2.2 },
+    { "type": "pulseer", "schaal": 0.025, "snelheid": 1.2 }
+  ],
+  "delen": {
+    "vlam-links": [{ "type": "wiebel", "hoek": 14, "snelheid": 2.6 }, { "type": "pulseer", "schaal": 0.18, "snelheid": 3.4 }],
+    "vlam-rechts": [{ "type": "wiebel", "hoek": 14, "snelheid": 2.4, "fase": 0.4 }, { "type": "pulseer", "schaal": 0.18, "snelheid": 3.1, "fase": 0.3 }],
+    "ogen": [{ "type": "knipper", "elke": 2.3 }]
+  },
+  "deeltjes": [
+    { "type": "confetti", "bij": [500, 300], "deel": "figuur", "per_seconde": 9, "kracht": 1.3 },
+    { "type": "sterren", "bij": [335, 240], "deel": "vlam-links", "per_seconde": 1 },
+    { "type": "sterren", "bij": [665, 240], "deel": "vlam-rechts", "per_seconde": 1 },
+    { "type": "toverstof", "bij": [500, 225], "deel": "figuur", "per_seconde": 3 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-taart" },
+    { "op": 3, "naam": "wauw" }
+  ]
+}

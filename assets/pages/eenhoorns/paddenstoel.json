@@ -1,0 +1,27 @@
+{
+  "titel": "Paddenstoelhuisje",
+  "volgorde": 6,
+  "geluid": "dier-paddenstoel",
+  "duur": 7,
+  "figuur": [
+    { "type": "pulseer", "schaal": 0.025, "snelheid": 1, "plat": true }
+  ],
+  "delen": {
+    "deur": [{ "type": "klapper", "as": "x", "diepte": 0.85, "snelheid": 0.09, "van": 0.8, "tot": 6.6 }],
+    "raam-links": [{ "type": "pulseer", "schaal": 0.1, "snelheid": 1.4, "van": 1.4 }],
+    "raam-rechts": [{ "type": "pulseer", "schaal": 0.1, "snelheid": 1.4, "fase": 0.5, "van": 1.6 }],
+    "hoed": [{ "type": "wiebel", "hoek": 3, "snelheid": 0.9 }, { "type": "pulseer", "schaal": 0.03, "snelheid": 1, "plat": true }],
+    "bloem-links": [{ "type": "wiebel", "hoek": 12, "snelheid": 1.1 }],
+    "bloem-rechts": [{ "type": "wiebel", "hoek": 12, "snelheid": 1.1, "fase": 0.5 }]
+  },
+  "deeltjes": [
+    { "type": "sterren", "bij": [390, 650], "deel": "figuur", "per_seconde": 1.5, "van": 1.5 },
+    { "type": "sterren", "bij": [610, 650], "deel": "figuur", "per_seconde": 1.5, "van": 1.7 },
+    { "type": "toverstof", "bij": [500, 780], "deel": "figuur", "per_seconde": 5, "van": 2.5 },
+    { "type": "toverstof", "bij": [500, 250], "deel": "hoed", "per_seconde": 1.5 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-paddenstoel" },
+    { "op": 2.6, "naam": "glitter" }
+  ]
+}

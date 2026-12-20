@@ -1,0 +1,31 @@
+{
+  "titel": "Babyeenhoorn",
+  "volgorde": 2,
+  "geluid": "dier-babyeenhoorn",
+  "duur": 7,
+  "figuur": [
+    { "type": "stuiter", "hoogte": 22, "snelheid": 1.1 }
+  ],
+  "delen": {
+    "arm": [{ "type": "wiebel", "hoek": 4, "midden": 2, "snelheid": 0.8 }],
+    "ballon-1": [{ "type": "wiebel", "hoek": 5, "midden": 4, "snelheid": 0.6, "fase": 0.0 }, { "type": "pulseer", "schaal": 0.04, "snelheid": 1.1 }],
+    "ballon-2": [{ "type": "wiebel", "hoek": 5, "midden": 3, "snelheid": 0.7, "fase": 0.3 }, { "type": "pulseer", "schaal": 0.04, "snelheid": 1.2, "fase": 0.3 }],
+    "ballon-3": [{ "type": "wiebel", "hoek": 6, "midden": 2, "snelheid": 0.55, "fase": 0.6 }, { "type": "pulseer", "schaal": 0.04, "snelheid": 1.0, "fase": 0.6 }],
+    "manen-1": [{ "type": "wiebel", "hoek": 8, "snelheid": 1.8, "fase": 0.0 }],
+    "manen-2": [{ "type": "wiebel", "hoek": 8, "snelheid": 1.8, "fase": 0.2 }],
+    "manen-3": [{ "type": "wiebel", "hoek": 8, "snelheid": 1.8, "fase": 0.4 }],
+    "manen-4": [{ "type": "wiebel", "hoek": 8, "snelheid": 1.8, "fase": 0.6 }],
+    "manen-5": [{ "type": "wiebel", "hoek": 8, "snelheid": 1.8, "fase": 0.8 }],
+    "staart": [{ "type": "wiebel", "hoek": 14, "snelheid": 2 }],
+    "oor": [{ "type": "wiebel", "hoek": 10, "snelheid": 1.4 }],
+    "oog": [{ "type": "knipper", "elke": 2.2 }]
+  },
+  "deeltjes": [
+    { "type": "hartjes", "bij": [620, 380], "deel": "figuur", "per_seconde": 1.2 },
+    { "type": "sterren", "bij": [800, 300], "deel": "ballon-2", "per_seconde": 1 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-babyeenhoorn" },
+    { "op": 4, "naam": "dier-babyeenhoorn" }
+  ]
+}

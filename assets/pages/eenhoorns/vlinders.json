@@ -1,0 +1,38 @@
+{
+  "titel": "Vlinders en bloemen",
+  "volgorde": 8,
+  "geluid": "dier-vlinders",
+  "duur": 7,
+  "figuur": [],
+  "delen": {
+    "vlinder-1": [
+      { "type": "zwem", "afstand": 110, "snelheid": 0.28, "omdraaien": false, "deining": 0 },
+      { "type": "zweef", "hoogte": 70, "snelheid": 0.28, "fase": 0.25 },
+      { "type": "wiebel", "hoek": 10, "snelheid": 0.56 }
+    ],
+    "vlinder-2": [
+      { "type": "zwem", "afstand": 110, "snelheid": 0.25, "omdraaien": false, "deining": 0, "fase": 0.5 },
+      { "type": "zweef", "hoogte": 70, "snelheid": 0.25, "fase": 0.0 },
+      { "type": "wiebel", "hoek": 10, "snelheid": 0.5, "fase": 0.5 }
+    ],
+    "vleugels-1-links": [{ "type": "klapper", "as": "x", "diepte": 0.65, "snelheid": 3.4 }],
+    "vleugels-1-rechts": [{ "type": "klapper", "as": "x", "diepte": 0.65, "snelheid": 3.4 }],
+    "vleugels-2-links": [{ "type": "klapper", "as": "x", "diepte": 0.65, "snelheid": 3, "fase": 0.3 }],
+    "vleugels-2-rechts": [{ "type": "klapper", "as": "x", "diepte": 0.65, "snelheid": 3, "fase": 0.3 }],
+    "bloem-1": [{ "type": "wiebel", "hoek": 5, "snelheid": 0.8 }],
+    "bloem-2": [{ "type": "wiebel", "hoek": 4, "snelheid": 0.8, "fase": 0.33 }],
+    "bloem-3": [{ "type": "wiebel", "hoek": 5, "snelheid": 0.8, "fase": 0.66 }],
+    "kop-1": [{ "type": "wiebel", "hoek": 8, "snelheid": 1.2 }],
+    "kop-2": [{ "type": "pulseer", "schaal": 0.05, "snelheid": 1.2 }],
+    "kop-3": [{ "type": "wiebel", "hoek": 8, "snelheid": 1.2, "fase": 0.5 }]
+  },
+  "deeltjes": [
+    { "type": "toverstof", "bij": [260, 300], "deel": "vlinder-1", "per_seconde": 3 },
+    { "type": "toverstof", "bij": [740, 290], "deel": "vlinder-2", "per_seconde": 3 },
+    { "type": "hartjes", "bij": [505, 470], "deel": "kop-2", "per_seconde": 0.8 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-vlinders" },
+    { "op": 4, "naam": "dier-vlinders" }
+  ]
+}

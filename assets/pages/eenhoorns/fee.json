@@ -1,0 +1,27 @@
+{
+  "titel": "Fee",
+  "volgorde": 5,
+  "geluid": "dier-fee",
+  "duur": 7,
+  "figuur": [
+    { "type": "zweef", "hoogte": 35, "breedte": 50, "snelheid": 0.45 },
+    { "type": "wiebel", "hoek": 4, "snelheid": 0.45, "fase": 0.25 }
+  ],
+  "delen": {
+    "vleugels-links": [{ "type": "klapper", "as": "x", "diepte": 0.55, "snelheid": 3.2 }],
+    "vleugels-rechts": [{ "type": "klapper", "as": "x", "diepte": 0.55, "snelheid": 3.2 }],
+    "arm": [{ "type": "wiebel", "hoek": 12, "midden": 8, "snelheid": 1.1 }],
+    "ster": [{ "type": "draai", "rondjes": 2, "van": 1, "tot": 5 }, { "type": "pulseer", "schaal": 0.12, "snelheid": 2 }],
+    "bloem": [{ "type": "wiebel", "hoek": 10, "snelheid": 1.2 }],
+    "ogen": [{ "type": "knipper", "elke": 2.4 }]
+  },
+  "deeltjes": [
+    { "type": "toverstof", "bij": [780, 185], "deel": "arm", "per_seconde": 7 },
+    { "type": "sterren", "bij": [780, 185], "deel": "arm", "per_seconde": 2 },
+    { "type": "hartjes", "bij": [500, 420], "deel": "figuur", "per_seconde": 0.6 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-fee" },
+    { "op": 3.5, "naam": "glitter" }
+  ]
+}

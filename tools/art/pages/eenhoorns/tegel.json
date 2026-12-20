@@ -1,0 +1,2 @@
+{ "kleurplaat": "eenhoorn", "boven": "#e8d6ff", "onder": "#ffc8e6", "schaal": 0.9, "x": 50, "y": 50,
+  "extra": "<path fill=\"#ffffff\" opacity=\".8\" d=\"M90 200 a40 40 0 0 1 75 -20 a50 50 0 0 1 95 14 a36 36 0 0 1 28 64 h-190 a32 32 0 0 1 -8 -58z\"/><path fill=\"#fff3a8\" d=\"M840 120 l12 26 28 3 -21 19 6 28 -25 -14 -25 14 6 -28 -21 -19 28 -3z\"/>" }

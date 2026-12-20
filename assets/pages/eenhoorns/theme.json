@@ -1,0 +1,8 @@
+{
+  "titel": "Eenhoorns en feeën",
+  "volgorde": 6,
+  "kleur": "#ead9ff",
+  "tegel": "tegel.svg",
+  "achtergrond": "achtergrond.svg",
+  "deeltjes": [{ "type": "toverstof", "per_seconde": 1.5 }]
+}

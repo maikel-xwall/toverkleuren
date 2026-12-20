@@ -1,0 +1,31 @@
+{
+  "titel": "Eenhoorn",
+  "volgorde": 1,
+  "geluid": "dier-eenhoorn",
+  "duur": 7,
+  "figuur": [
+    { "type": "wiebel", "hoek": 6, "midden": -6, "snelheid": 0.5, "fase": 0.5 }
+  ],
+  "delen": {
+    "voorbeen": [{ "type": "wiebel", "hoek": 16, "midden": -16, "snelheid": 0.5, "fase": 0.5 }, { "type": "wiebel", "hoek": 8, "snelheid": 3 }],
+    "voorbeen-ver": [{ "type": "wiebel", "hoek": 14, "midden": -14, "snelheid": 0.5, "fase": 0.5 }, { "type": "wiebel", "hoek": 8, "snelheid": 3, "fase": 0.5 }],
+    "manen-1": [{ "type": "wiebel", "hoek": 12, "snelheid": 2.2, "fase": 0.0 }],
+    "manen-2": [{ "type": "wiebel", "hoek": 12, "snelheid": 2.2, "fase": 0.15 }],
+    "manen-3": [{ "type": "wiebel", "hoek": 12, "snelheid": 2.2, "fase": 0.3 }],
+    "manen-4": [{ "type": "wiebel", "hoek": 12, "snelheid": 2.2, "fase": 0.45 }],
+    "manen-5": [{ "type": "wiebel", "hoek": 12, "snelheid": 2.2, "fase": 0.6 }],
+    "manen-6": [{ "type": "wiebel", "hoek": 12, "snelheid": 2.2, "fase": 0.75 }],
+    "staart": [{ "type": "wiebel", "hoek": 16, "snelheid": 1.6 }],
+    "oor": [{ "type": "wiebel", "hoek": 8, "snelheid": 1.2 }],
+    "oog": [{ "type": "knipper", "elke": 2.4 }]
+  },
+  "deeltjes": [
+    { "type": "toverstof", "bij": [736, 80], "deel": "figuur", "per_seconde": 4 },
+    { "type": "sterren", "bij": [736, 80], "deel": "figuur", "per_seconde": 1.2 },
+    { "type": "hartjes", "bij": [560, 860], "deel": "voorbeen", "per_seconde": 0.8 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-eenhoorn" },
+    { "op": 4.2, "naam": "dier-eenhoorn" }
+  ]
+}

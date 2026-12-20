@@ -1,0 +1,33 @@
+{
+  "titel": "Pegasus",
+  "volgorde": 4,
+  "geluid": "dier-pegasus",
+  "duur": 7,
+  "figuur": [
+    { "type": "zweef", "hoogte": 45, "breedte": 80, "snelheid": 0.4 },
+    { "type": "wiebel", "hoek": 5, "midden": -3, "snelheid": 0.4, "fase": 0.25 }
+  ],
+  "delen": {
+    "vleugel": [{ "type": "klapper", "hoek": -42, "snelheid": 1.4 }],
+    "vleugel-ver": [{ "type": "klapper", "hoek": -32, "snelheid": 1.4, "fase": 0.05 }],
+    "voorbeen": [{ "type": "wiebel", "hoek": 10, "snelheid": 1.4 }],
+    "voorbeen-ver": [{ "type": "wiebel", "hoek": 10, "snelheid": 1.4, "fase": 0.3 }],
+    "achterbeen": [{ "type": "wiebel", "hoek": 8, "snelheid": 1.4, "fase": 0.5 }],
+    "staart": [{ "type": "wiebel", "hoek": 14, "snelheid": 1.4 }],
+    "manen-1": [{ "type": "wiebel", "hoek": 10, "snelheid": 2, "fase": 0.0 }],
+    "manen-2": [{ "type": "wiebel", "hoek": 10, "snelheid": 2, "fase": 0.25 }],
+    "manen-3": [{ "type": "wiebel", "hoek": 10, "snelheid": 2, "fase": 0.5 }],
+    "manen-4": [{ "type": "wiebel", "hoek": 10, "snelheid": 2, "fase": 0.75 }],
+    "oor": [{ "type": "wiebel", "hoek": 8, "snelheid": 1.4 }],
+    "oog": [{ "type": "knipper", "elke": 2.3 }]
+  },
+  "deeltjes": [
+    { "type": "wolkjes", "bij": [250, 650], "deel": "figuur", "per_seconde": 1.2, "richting": -90 },
+    { "type": "sterren", "bij": [150, 200], "deel": "vleugel", "per_seconde": 1.5 },
+    { "type": "toverstof", "bij": [300, 300], "deel": "vleugel", "per_seconde": 3 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-pegasus" },
+    { "op": 4, "naam": "dier-pegasus" }
+  ]
+}

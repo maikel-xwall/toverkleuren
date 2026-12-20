@@ -1,0 +1,32 @@
+{
+  "titel": "Regenboog",
+  "volgorde": 7,
+  "geluid": "dier-regenboog",
+  "duur": 7,
+  "figuur": [
+    { "type": "pulseer", "schaal": 0.03, "snelheid": 0.8 }
+  ],
+  "delen": {
+    "wolk-links": [{ "type": "stuiter", "hoogte": 45, "snelheid": 1.3 }],
+    "wolk-rechts": [{ "type": "stuiter", "hoogte": 45, "snelheid": 1.3, "fase": 0.5 }],
+    "wolkje": [{ "type": "zweef", "hoogte": 20, "breedte": 60, "snelheid": 0.35 }, { "type": "wiebel", "hoek": 6, "snelheid": 1.2 }],
+    "wolk-links-mond": [{ "type": "pulseer", "schaal": 0.3, "snelheid": 3, "plat": false }],
+    "wolk-rechts-mond": [{ "type": "pulseer", "schaal": 0.3, "snelheid": 3, "fase": 0.5 }],
+    "wolkje-mond": [{ "type": "pulseer", "schaal": 0.3, "snelheid": 2.6, "fase": 0.25 }],
+    "wolk-links-ogen": [{ "type": "knipper", "elke": 2.2 }],
+    "wolk-rechts-ogen": [{ "type": "knipper", "elke": 2.6 }],
+    "wolkje-ogen": [{ "type": "knipper", "elke": 2.4, "fase": 0.5 }],
+    "ster-links": [{ "type": "pulseer", "schaal": 0.18, "snelheid": 1.5 }, { "type": "wiebel", "hoek": 15, "snelheid": 0.7 }],
+    "ster-rechts": [{ "type": "pulseer", "schaal": 0.18, "snelheid": 1.5, "fase": 0.5 }, { "type": "wiebel", "hoek": 15, "snelheid": 0.7, "fase": 0.5 }]
+  },
+  "deeltjes": [
+    { "type": "hartjes", "bij": [215, 720], "deel": "wolk-links", "per_seconde": 1 },
+    { "type": "hartjes", "bij": [785, 720], "deel": "wolk-rechts", "per_seconde": 1 },
+    { "type": "sterren", "bij": [500, 420], "deel": "figuur", "per_seconde": 1.5 },
+    { "type": "toverstof", "bij": [500, 360], "deel": "figuur", "per_seconde": 2 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-regenboog" },
+    { "op": 3.8, "naam": "dier-regenboog" }
+  ]
+}
