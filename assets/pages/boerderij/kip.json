@@ -1,0 +1,27 @@
+{
+  "titel": "Kip met kuikens",
+  "volgorde": 5,
+  "geluid": "dier-kip",
+  "duur": 7,
+  "figuur": [],
+  "delen": {
+    "kop": [{ "type": "wiebel", "hoek": 12, "midden": 6, "snelheid": 1.6 }],
+    "vleugel": [{ "type": "klapper", "hoek": 28, "snelheid": 2.2, "van": 3.2, "tot": 5 }],
+    "staart": [{ "type": "wiebel", "hoek": 8, "snelheid": 1.2 }],
+    "kip": [{ "type": "zweef", "hoogte": 8, "snelheid": 0.8 }],
+    "oog": [{ "type": "knipper", "elke": 2.5 }],
+    "kuiken-1": [{ "type": "stuiter", "hoogte": 70, "snelheid": 1.6 }],
+    "kuiken-2": [{ "type": "stuiter", "hoogte": 70, "snelheid": 1.6, "fase": 0.5 }],
+    "kuiken-1-oog": [{ "type": "knipper", "elke": 2 }],
+    "kuiken-2-oog": [{ "type": "knipper", "elke": 2, "fase": 0.5 }]
+  },
+  "deeltjes": [
+    { "type": "noten", "bij": [770, 650], "deel": "kuiken-1", "per_seconde": 1.5 },
+    { "type": "noten", "bij": [935, 665], "deel": "kuiken-2", "per_seconde": 1.5 },
+    { "type": "hartjes", "bij": [560, 300], "deel": "kop", "per_seconde": 0.8 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-kip" },
+    { "op": 3.4, "naam": "dier-kip" }
+  ]
+}

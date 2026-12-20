@@ -1,0 +1,32 @@
+{
+  "titel": "Haan",
+  "volgorde": 6,
+  "geluid": "dier-haan",
+  "duur": 7,
+  "figuur": [
+    { "type": "zweef", "hoogte": 8, "snelheid": 0.6 }
+  ],
+  "delen": {
+    "kop": [
+      { "type": "wiebel", "hoek": 0, "midden": -24, "van": 0.2, "tot": 2.6 },
+      { "type": "wiebel", "hoek": 0, "midden": -24, "van": 3.8, "tot": 6.2 },
+      { "type": "wiebel", "hoek": 3, "snelheid": 4 }
+    ],
+    "snavel-onder": [
+      { "type": "wiebel", "hoek": 0, "midden": 24, "van": 0.4, "tot": 2.5 },
+      { "type": "wiebel", "hoek": 0, "midden": 24, "van": 4.0, "tot": 6.1 }
+    ],
+    "staart": [{ "type": "wiebel", "hoek": 7, "snelheid": 1.1 }],
+    "vleugel": [{ "type": "klapper", "hoek": 26, "snelheid": 2.4, "van": 0.3, "tot": 2.6 }, { "type": "klapper", "hoek": 26, "snelheid": 2.4, "van": 3.9, "tot": 6.2 }],
+    "oog": [{ "type": "knipper", "elke": 2.6, "fase": 0.6 }]
+  },
+  "deeltjes": [
+    { "type": "noten", "bij": [770, 350], "deel": "kop", "per_seconde": 4, "van": 0.6, "tot": 2.5, "richting": 40 },
+    { "type": "noten", "bij": [770, 350], "deel": "kop", "per_seconde": 4, "van": 4.2, "tot": 6.1, "richting": 40 },
+    { "type": "sterren", "bij": [610, 230], "deel": "kop", "per_seconde": 1 }
+  ],
+  "geluiden": [
+    { "op": 0.6, "naam": "dier-haan" },
+    { "op": 4.2, "naam": "dier-haan" }
+  ]
+}

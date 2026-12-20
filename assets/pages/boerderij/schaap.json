@@ -1,0 +1,94 @@
+{
+  "titel": "Schaap",
+  "volgorde": 3,
+  "geluid": "dier-schaap",
+  "duur": 7,
+  "figuur": [
+    {
+      "type": "zwem",
+      "afstand": 235,
+      "snelheid": 0.25,
+      "deining": 0
+    },
+    {
+      "type": "stuiter",
+      "hoogte": 280,
+      "snelheid": 0.5,
+      "fase": 0.25
+    }
+  ],
+  "delen": {
+    "kop": [
+      {
+        "type": "wiebel",
+        "hoek": 8,
+        "snelheid": 1
+      }
+    ],
+    "oor": [
+      {
+        "type": "wiebel",
+        "hoek": 14,
+        "snelheid": 2
+      }
+    ],
+    "staartje": [
+      {
+        "type": "wiebel",
+        "hoek": 20,
+        "snelheid": 3
+      }
+    ],
+    "oog": [
+      {
+        "type": "knipper",
+        "elke": 2.3
+      }
+    ],
+    "zon": [
+      {
+        "type": "draai",
+        "rondjes": 1,
+        "van": 0.3,
+        "tot": 6.7
+      }
+    ],
+    "wolk": [
+      {
+        "type": "zweef",
+        "hoogte": 10,
+        "breedte": 40,
+        "snelheid": 0.3
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "sterren",
+      "bij": [
+        500,
+        600
+      ],
+      "deel": "figuur",
+      "per_seconde": 2
+    },
+    {
+      "type": "blaadjes",
+      "bij": [
+        515,
+        700
+      ],
+      "per_seconde": 1
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "dier-schaap"
+    },
+    {
+      "op": 4.0,
+      "naam": "dier-schaap"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "titel": "Kinderboerderij",
+  "volgorde": 3,
+  "kleur": "#fff1b8",
+  "tegel": "tegel.svg",
+  "achtergrond": "achtergrond.svg",
+  "deeltjes": [{ "type": "blaadjes", "per_seconde": 0.7 }]
+}

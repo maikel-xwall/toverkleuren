@@ -1,0 +1,32 @@
+{
+  "titel": "Ezel",
+  "volgorde": 8,
+  "geluid": "dier-ezel",
+  "duur": 7,
+  "figuur": [
+    { "type": "zweef", "hoogte": 8, "snelheid": 0.5 }
+  ],
+  "delen": {
+    "oor-links": [{ "type": "wiebel", "hoek": 22, "midden": -6, "snelheid": 1.4 }],
+    "oor-rechts": [{ "type": "wiebel", "hoek": 22, "midden": 6, "snelheid": 1.4, "fase": 0.5 }],
+    "kop": [
+      { "type": "wiebel", "hoek": 5, "snelheid": 0.7 },
+      { "type": "wiebel", "hoek": 0, "midden": -10, "van": 0.3, "tot": 2.3 },
+      { "type": "wiebel", "hoek": 0, "midden": 10, "van": 3.8, "tot": 5.8 }
+    ],
+    "snuit": [
+      { "type": "pulseer", "schaal": 0.12, "snelheid": 2, "van": 0.4, "tot": 2.3 },
+      { "type": "pulseer", "schaal": 0.12, "snelheid": 2, "van": 3.9, "tot": 5.8 }
+    ],
+    "staart": [{ "type": "wiebel", "hoek": 22, "snelheid": 1.5 }],
+    "ogen": [{ "type": "knipper", "elke": 2.4 }]
+  },
+  "deeltjes": [
+    { "type": "noten", "bij": [705, 540], "deel": "kop", "per_seconde": 4, "van": 0.5, "tot": 2.3 },
+    { "type": "noten", "bij": [705, 540], "deel": "kop", "per_seconde": 4, "van": 4.0, "tot": 5.8 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-ezel" },
+    { "op": 4.0, "naam": "dier-ezel" }
+  ]
+}

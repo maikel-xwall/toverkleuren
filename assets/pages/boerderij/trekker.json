@@ -1,0 +1,25 @@
+{
+  "titel": "Trekker",
+  "volgorde": 10,
+  "geluid": "dier-trekker",
+  "duur": 7,
+  "figuur": [
+    { "type": "wiebel", "hoek": 1.5, "snelheid": 4 },
+    { "type": "stuiter", "hoogte": 10, "snelheid": 3.2 },
+    { "type": "zwem", "afstand": 45, "snelheid": 0.15, "omdraaien": false, "deining": 0 }
+  ],
+  "delen": {
+    "wiel-achter": [{ "type": "draai", "rondjes": 3, "van": 0.2, "tot": 6.8 }],
+    "wiel-voor": [{ "type": "draai", "rondjes": 5, "van": 0.2, "tot": 6.8 }],
+    "uitlaat": [{ "type": "pulseer", "schaal": 0.06, "snelheid": 3 }],
+    "ogen": [{ "type": "knipper", "elke": 2.3 }]
+  },
+  "deeltjes": [
+    { "type": "wolkjes", "bij": [660, 320], "deel": "uitlaat", "per_seconde": 3, "richting": -15 },
+    { "type": "sterren", "bij": [840, 450], "deel": "figuur", "per_seconde": 0.8 }
+  ],
+  "geluiden": [
+    { "op": 0.3, "naam": "dier-trekker" },
+    { "op": 3.8, "naam": "dier-trekker" }
+  ]
+}

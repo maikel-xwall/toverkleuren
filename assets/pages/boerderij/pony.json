@@ -1,0 +1,33 @@
+{
+  "titel": "Pony",
+  "volgorde": 7,
+  "geluid": "dier-pony",
+  "duur": 7,
+  "figuur": [
+    { "type": "stuiter", "hoogte": 34, "snelheid": 2.4 },
+    { "type": "wiebel", "hoek": 4, "snelheid": 1.2 }
+  ],
+  "delen": {
+    "been-1": [{ "type": "wiebel", "hoek": 24, "snelheid": 1.2, "fase": 0 }],
+    "been-2": [{ "type": "wiebel", "hoek": 24, "snelheid": 1.2, "fase": 0.15 }],
+    "been-3": [{ "type": "wiebel", "hoek": 24, "snelheid": 1.2, "fase": 0.5 }],
+    "been-4": [{ "type": "wiebel", "hoek": 24, "snelheid": 1.2, "fase": 0.65 }],
+    "kop": [
+      { "type": "wiebel", "hoek": 6, "snelheid": 1.2 },
+      { "type": "wiebel", "hoek": 0, "midden": -18, "van": 0.2, "tot": 1.9 },
+      { "type": "wiebel", "hoek": 0, "midden": -18, "van": 4.2, "tot": 5.9 }
+    ],
+    "staart": [{ "type": "wiebel", "hoek": 18, "snelheid": 1.6 }],
+    "oor": [{ "type": "wiebel", "hoek": 12, "snelheid": 2 }],
+    "oog": [{ "type": "knipper", "elke": 2.4 }]
+  },
+  "deeltjes": [
+    { "type": "noten", "bij": [830, 380], "deel": "kop", "per_seconde": 4, "van": 0.4, "tot": 1.9, "richting": 30 },
+    { "type": "noten", "bij": [830, 380], "deel": "kop", "per_seconde": 4, "van": 4.3, "tot": 5.9, "richting": 30 },
+    { "type": "wolkjes", "bij": [430, 830], "per_seconde": 2.5, "van": 1.5, "tot": 6.3 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-pony" },
+    { "op": 4.3, "naam": "dier-pony" }
+  ]
+}

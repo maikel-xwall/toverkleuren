@@ -1,0 +1,29 @@
+{
+  "titel": "Koe",
+  "volgorde": 1,
+  "geluid": "dier-koe",
+  "duur": 7,
+  "figuur": [
+    { "type": "zweef", "hoogte": 8, "snelheid": 0.5 }
+  ],
+  "delen": {
+    "kop": [
+      { "type": "wiebel", "hoek": 5, "snelheid": 0.6 },
+      { "type": "pulseer", "schaal": 0.05, "snelheid": 1.6, "van": 0.3, "tot": 2.2 },
+      { "type": "pulseer", "schaal": 0.05, "snelheid": 1.6, "van": 3.5, "tot": 5.4 }
+    ],
+    "staart": [{ "type": "wiebel", "hoek": 24, "snelheid": 1.3 }],
+    "oor-links": [{ "type": "wiebel", "hoek": 12, "snelheid": 1.1 }],
+    "oor-rechts": [{ "type": "wiebel", "hoek": 12, "snelheid": 1.1, "fase": 0.5 }],
+    "ogen": [{ "type": "knipper", "elke": 2.4 }]
+  },
+  "deeltjes": [
+    { "type": "noten", "bij": [700, 520], "deel": "kop", "per_seconde": 3, "van": 0.4, "tot": 2.2 },
+    { "type": "noten", "bij": [700, 520], "deel": "kop", "per_seconde": 3, "van": 3.6, "tot": 5.4 },
+    { "type": "blaadjes", "bij": [140, 760], "deel": "staart", "per_seconde": 0.8 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-koe" },
+    { "op": 3.6, "naam": "dier-koe" }
+  ]
+}

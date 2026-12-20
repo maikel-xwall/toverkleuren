@@ -1,0 +1,2 @@
+{ "kleurplaat": "koe", "boven": "#bfe8ff", "onder": "#e9f8ff", "schaal": 0.86, "x": 80, "y": 50,
+  "extra": "<path fill=\"#8fd96b\" d=\"M0 760 Q250 700 500 740 T1000 720 V1000 H0Z\"/><path fill=\"#6cc24a\" d=\"M0 860 Q300 820 600 850 T1000 840 V1000 H0Z\"/><circle cx=\"860\" cy=\"150\" r=\"80\" fill=\"#ffe45c\"/>" }

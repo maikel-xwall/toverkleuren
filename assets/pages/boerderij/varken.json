@@ -1,0 +1,30 @@
+{
+  "titel": "Varken",
+  "volgorde": 2,
+  "geluid": "dier-varken",
+  "duur": 7,
+  "figuur": [
+    { "type": "stuiter", "hoogte": 14, "snelheid": 1.4, "van": 0.3, "tot": 2.4 },
+    { "type": "stuiter", "hoogte": 14, "snelheid": 1.4, "van": 3.6, "tot": 5.6 }
+  ],
+  "delen": {
+    "krulstaart": [{ "type": "draai", "rondjes": 5, "van": 0.3, "tot": 6.6 }],
+    "kop": [{ "type": "wiebel", "hoek": 6, "snelheid": 0.7 }],
+    "snuit": [
+      { "type": "pulseer", "schaal": 0.14, "snelheid": 3.2, "van": 0.3, "tot": 2.2 },
+      { "type": "pulseer", "schaal": 0.14, "snelheid": 3.2, "van": 3.6, "tot": 5.4 }
+    ],
+    "oor-links": [{ "type": "wiebel", "hoek": 10, "snelheid": 1.4 }],
+    "oor-rechts": [{ "type": "wiebel", "hoek": 10, "snelheid": 1.4, "fase": 0.5 }],
+    "ogen": [{ "type": "knipper", "elke": 2.6 }]
+  },
+  "deeltjes": [
+    { "type": "noten", "bij": [710, 520], "deel": "kop", "per_seconde": 3, "van": 0.4, "tot": 2.2, "richting": 20 },
+    { "type": "noten", "bij": [710, 520], "deel": "kop", "per_seconde": 3, "van": 3.6, "tot": 5.4, "richting": 20 },
+    { "type": "druppels", "bij": [500, 820], "per_seconde": 1.5 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-varken" },
+    { "op": 3.6, "naam": "dier-varken" }
+  ]
+}

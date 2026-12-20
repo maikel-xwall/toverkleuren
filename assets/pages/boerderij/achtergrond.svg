@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <style>
+    .boerderij-wolk { animation: boerderij-wolk 38s linear infinite; }
+    .boerderij-wolk.b { animation-duration: 52s; animation-delay: -20s; }
+    .boerderij-wolk.c { animation-duration: 46s; animation-delay: -35s; }
+    .boerderij-zon { transform-box: fill-box; transform-origin: 50% 50%; animation: boerderij-zon 30s linear infinite; }
+    .boerderij-gloed { animation: boerderij-gloed 4s ease-in-out infinite alternate; }
+    .boerderij-bloem { transform-box: fill-box; transform-origin: 50% 100%; animation: boerderij-wiegen 3s ease-in-out infinite alternate; }
+    .boerderij-bloem.b { animation-duration: 3.7s; animation-delay: -1.2s; }
+    .boerderij-molen { transform-box: fill-box; transform-origin: 50% 50%; animation: boerderij-zon 14s linear infinite; }
+    @keyframes boerderij-wolk { from { transform: translateX(-500px); } to { transform: translateX(1900px); } }
+    @keyframes boerderij-zon { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes boerderij-gloed { from { opacity: .35; } to { opacity: .7; } }
+    @keyframes boerderij-wiegen { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+  </style>
+  <defs>
+    <linearGradient id="boerderij-lucht" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fd3ff"/>
+      <stop offset="0.6" stop-color="#cdeeff"/>
+      <stop offset="1" stop-color="#eefaff"/>
+    </linearGradient>
+    <linearGradient id="boerderij-weide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9ee07a"/>
+      <stop offset="1" stop-color="#6cc24a"/>
+    </linearGradient>
+  </defs>
+  <rect x="-200" y="-100" width="2000" height="1200" fill="url(#boerderij-lucht)"/>
+  <!-- zon -->
+  <circle class="boerderij-gloed" cx="1380" cy="160" r="150" fill="#fff6b0"/>
+  <g class="boerderij-zon" fill="#ffd84a">
+    <path d="M1380 30 L1398 80 L1362 80Z M1380 290 L1398 240 L1362 240Z M1250 160 L1300 142 L1300 178Z M1510 160 L1460 142 L1460 178Z M1288 68 L1330 100 L1310 116Z M1472 252 L1430 220 L1450 204Z M1472 68 L1450 116 L1430 100Z M1288 252 L1310 204 L1330 220Z"/>
+  </g>
+  <circle cx="1380" cy="160" r="72" fill="#ffe45c" stroke="#2b2233" stroke-width="8"/>
+  <!-- drijvende wolkjes -->
+  <g fill="#ffffff" opacity=".95">
+    <path class="boerderij-wolk" d="M100 170 a50 50 0 0 1 90 -30 a62 62 0 0 1 110 10 a44 44 0 0 1 30 70 H110 a40 40 0 0 1 -10 -50Z"/>
+    <path class="boerderij-wolk b" d="M300 90 a40 40 0 0 1 72 -24 a50 50 0 0 1 88 8 a35 35 0 0 1 24 56 H308 a32 32 0 0 1 -8 -40Z"/>
+    <path class="boerderij-wolk c" d="M-100 300 a45 45 0 0 1 80 -26 a55 55 0 0 1 98 9 a40 40 0 0 1 27 62 H-90 a36 36 0 0 1 -10 -45Z"/>
+  </g>
+  <!-- heuvels in de verte -->
+  <path fill="#b9ea98" d="M-200 640 Q150 520 500 600 T1100 580 T1800 600 V1200 H-200Z"/>
+  <!-- rode schuur -->
+  <g stroke="#2b2233" stroke-width="7" stroke-linejoin="round">
+    <path fill="#e0534a" d="M250 620 V500 L330 430 L410 500 V620Z"/>
+    <path fill="#b8392f" d="M232 506 L330 418 L428 506 L410 516 L330 446 L250 516Z"/>
+    <path fill="#ffffff" d="M298 620 V560 H362 V620Z"/>
+    <path fill="none" d="M298 560 L362 620 M362 560 L298 620"/>
+    <circle cx="330" cy="490" r="18" fill="#fff1b8"/>
+  </g>
+  <!-- molentje -->
+  <g stroke="#2b2233" stroke-width="6" stroke-linejoin="round">
+    <path fill="#f3ead8" d="M1180 600 L1195 470 H1225 L1240 600Z"/>
+    <g class="boerderij-molen"><path fill="#ffffff" d="M1210 470 L1215 395 L1235 400Z M1210 470 L1285 475 L1280 495Z M1210 470 L1205 545 L1185 540Z M1210 470 L1135 465 L1140 445Z"/></g>
+  </g>
+  <!-- weide -->
+  <path fill="url(#boerderij-weide)" d="M-200 720 Q300 660 800 700 T1800 690 V1200 H-200Z"/>
+  <!-- hekje -->
+  <g fill="#f0be7d" stroke="#2b2233" stroke-width="7" stroke-linejoin="round">
+    <path d="M-50 742 H1650 V766 H-50Z M-50 792 H1650 V816 H-50Z"/>
+    <path d="M40 720 h34 v120 h-34Z M220 714 h34 v126 h-34Z M400 712 h34 v128 h-34Z M1160 712 h34 v128 h-34Z M1340 714 h34 v126 h-34Z M1520 720 h34 v120 h-34Z"/>
+  </g>
+  <!-- bloemetjes -->
+  <g stroke="#2b2233" stroke-width="6">
+    <g class="boerderij-bloem"><path d="M150 960 V900" fill="none"/><circle cx="150" cy="890" r="22" fill="#ffb0d0"/><circle cx="150" cy="890" r="9" fill="#ffd84a"/></g>
+    <g class="boerderij-bloem b"><path d="M1450 970 V905" fill="none"/><circle cx="1450" cy="895" r="22" fill="#c9b4ff"/><circle cx="1450" cy="895" r="9" fill="#ffd84a"/></g>
+    <g class="boerderij-bloem b"><path d="M300 980 V930" fill="none"/><circle cx="300" cy="922" r="18" fill="#fff59e"/><circle cx="300" cy="922" r="7" fill="#ff9a2e"/></g>
+    <g class="boerderij-bloem"><path d="M1300 985 V935" fill="none"/><circle cx="1300" cy="927" r="18" fill="#ffb0d0"/><circle cx="1300" cy="927" r="7" fill="#ffd84a"/></g>
+  </g>
+</svg>
