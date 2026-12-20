@@ -1,0 +1,23 @@
+// Iconen (inline SVG) – dik en rond, goed herkenbaar voor kinderen.
+const s = (body: string, vb = '0 0 48 48') =>
+  `<svg viewBox="${vb}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+
+export const icons = {
+  play: s('<path d="M17 11 L37 24 L17 37 Z" fill="currentColor"/>'),
+  home: s('<path d="M8 23 L24 9 L40 23"/><path d="M13 20 V39 H35 V20" /><path d="M21 39 V29 H27 V39"/>'),
+  back: s('<path d="M28 10 L14 24 L28 38"/>'),
+  check: s('<path d="M10 25 L20 35 L39 14" stroke-width="7"/>'),
+  undo: s('<path d="M15 17 H30 A9 9 0 0 1 30 35 H18"/><path d="M21 10 L14 17 L21 24"/>'),
+  bucket: s('<path d="M10 22 L24 8 L38 22 L24 36 Z" fill="#fff"/><path d="M10 22 H38"/><path d="M40 28 C43 33 43 37 40 38 C37 37 37 33 40 28 Z" fill="currentColor" stroke-width="2.5"/>'),
+  brush: s('<path d="M30 8 L40 18 L24 32 L16 24 Z" fill="#fff"/><path d="M16 24 C9 25 9 33 7 40 C14 39 22 38 24 32" fill="currentColor"/>'),
+  eraser: s('<path d="M8 30 L26 12 L38 24 L22 40 H14 Z" fill="#fff"/><path d="M17 21 L29 33"/><path d="M22 40 H40"/>'),
+  palette: s('<path d="M24 7 C14 7 7 14 7 23 C7 33 15 40 23 40 C27 40 27 36 25 34 C23 31 25 28 29 28 H33 C38 28 41 25 41 21 C41 13 33 7 24 7 Z"/><circle cx="16" cy="22" r="2.5" fill="currentColor"/><circle cx="21" cy="15" r="2.5" fill="currentColor"/><circle cx="30" cy="15" r="2.5" fill="currentColor"/>'),
+  sparkle: s('<path d="M22 6 C23 16 26 20 36 22 C26 24 23 28 22 38 C21 28 18 24 8 22 C18 20 21 16 22 6 Z" fill="currentColor" stroke-width="2.5"/><path d="M38 30 C38.5 34 39.5 35.5 43 36 C39.5 36.5 38.5 38 38 42 C37.5 38 36.5 36.5 33 36 C36.5 35.5 37.5 34 38 30 Z" fill="currentColor" stroke-width="1.5"/>'),
+  replay: s('<path d="M38 24 A14 14 0 1 1 33 13"/><path d="M34 5 L34 14 L25 14"/>'),
+  plus: s('<path d="M24 10 V38 M10 24 H38" stroke-width="6"/>'),
+  gear: s('<circle cx="24" cy="24" r="6"/><path d="M24 6 V11 M24 37 V42 M6 24 H11 M37 24 H42 M11 11 L15 15 M33 33 L37 37 M11 37 L15 33 M33 15 L37 11"/>'),
+  star: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 L29.5 17 L43 18 L32.5 27 L36 41 L24 33.5 L12 41 L15.5 27 L5 18 L18.5 17 Z" fill="#ffd23f" stroke="#e8a400" stroke-width="3" stroke-linejoin="round"/></svg>',
+  images: s('<rect x="8" y="10" width="32" height="28" rx="5"/><circle cx="18" cy="20" r="3.5" fill="currentColor"/><path d="M10 35 L21 26 L28 32 L33 28 L40 34"/>'),
+  brushSmall: s('<circle cx="24" cy="24" r="6" fill="currentColor"/>'),
+  brushBig: s('<circle cx="24" cy="24" r="13" fill="currentColor"/>')
+};

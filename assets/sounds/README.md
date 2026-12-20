@@ -1,0 +1,100 @@
+# Geluiden voor Toverkleuren
+
+Zet een geluidsbestand in deze map met precies de bestandsnaam hieronder (zonder iets aan de code te veranderen).
+Toegestane formaten: `.mp3` (aanbevolen, werkt op iPhone en Android), `.m4a`, `.ogg` of `.wav`.
+Zolang een bestand ontbreekt, speelt de app een eenvoudig gesynthetiseerd geluidje als tijdelijke vervanging.
+
+Tips: kort (meestal onder 1 seconde), zonder stilte aan het begin, rustig volume (genormaliseerd rond -16 LUFS),
+mono is prima. Muziek mag langer zijn en wordt naadloos herhaald.
+
+## Algemeen
+
+| Bestandsnaam | Omschrijving |
+|---|---|
+| `muziek.mp3` | Vrolijke, rustige achtergrondmuziek die naadloos herhaalt (1–2 minuten) |
+| `knop.mp3` | Zacht 'pop'-tikje bij elke knop |
+| `kies.mp3` | Klein 'ting' bij het kiezen van een kleur, tab, thema of kleurplaat |
+| `tik.mp3` | Heel zacht tikje als je een vlak aantikt dat al die kleur heeft |
+| `plop.mp3` | Vrolijk 'plop' als een vlak zich vult met kleur |
+| `glitter.mp3` | Fonkelend belletjesgeluid bij glitter kiezen en glitter vullen |
+| `ongedaan.mp3` | Kort 'woesj terug' bij ongedaan maken |
+| `vinkje.mp3` | Blij oplopend deuntje bij het groene vinkje |
+| `tover.mp3` | Magische swoosh met glinstering tijdens de toverovergang (±1 s) |
+| `wauw.mp3` | Feestelijk 'tadaa!' met applaus/juichen bij het slot (±1,5 s) |
+| `bubbels.mp3` | Blub-blub van luchtbelletjes |
+| `knip.mp3` | Knip-knip van krabbenscharen |
+
+## Per dier of figuur (naam = `dier-<kleurplaat>`)
+
+Dit geluid klinkt bij de start van het tot leven komen (en waar het animatiebestand het noemt).
+
+| Bestandsnaam | Omschrijving |
+|---|---|
+| **Prinsessen** | |
+| `dier-prinses.mp3` | Zacht lachje / 'tralala' |
+| `dier-kasteel.mp3` | Fanfare-trompetje |
+| `dier-koets.mp3` | Paardenhoeven en wieltjes |
+| `dier-kikkerprins.mp3` | Kwaak met een 'boing' |
+| `dier-draakje.mp3` | Lief klein brulletje met vleugelgeklapper |
+| `dier-toverstaf.mp3` | Tovertingeltje |
+| `dier-theekransje.mp3` | Kopjes die tinkelen, inschenken |
+| `dier-troon.mp3` | Glinsterende harp-glissando |
+| `dier-bloementuin.mp3` | Vogeltjes en een zacht 'ooh' |
+| `dier-dansen.mp3` | Walsdeuntje |
+| **Jungle** | |
+| `dier-aap.mp3` | Oe-oe-aa-aa |
+| `dier-leeuw.mp3` | Vriendelijke (niet enge) brul |
+| `dier-olifant.mp3` | Trompetgeluid + waterspetter |
+| `dier-giraf.mp3` | Kauwen / zacht gesnuif |
+| `dier-papegaai.mp3` | Papegaai die 'Hallo!' zegt |
+| `dier-tijger.mp3` | Zachte grom en knipoog-'ting' |
+| `dier-slang.mp3` | Ssss |
+| `dier-krokodil.mp3` | Klap-klap van de bek |
+| `dier-luiaard.mp3` | Heel lome gaap |
+| `dier-kameleon.mp3` | Tong-'thwip' |
+| **Kinderboerderij** | |
+| `dier-koe.mp3` | Boe |
+| `dier-varken.mp3` | Knor knor |
+| `dier-schaap.mp3` | Mèèè + boing van de sprong |
+| `dier-geit.mp3` | Mekkeren |
+| `dier-kip.mp3` | Tok tok + piepende kuikens |
+| `dier-haan.mp3` | Kukeleku |
+| `dier-pony.mp3` | Hinniken + hoefjes |
+| `dier-ezel.mp3` | I-aa |
+| `dier-eend.mp3` | Kwak kwak + plonsjes |
+| `dier-trekker.mp3` | Vrolijk tuf-tuf-motortje |
+| **Huisdieren** | |
+| `dier-kat.mp3` | Spinnen + miauw |
+| `dier-hond.mp3` | Blije woef |
+| `dier-kitten.mp3` | Piepmiauw |
+| `dier-puppy.mp3` | Kefje + stuiterende bal |
+| `dier-hamster.mp3` | Rammelend rad, piepje |
+| `dier-konijn.mp3` | Snuffelen + hupjes |
+| `dier-cavia.mp3` | Wiek-wiek |
+| `dier-goudvis.mp3` | Blub + belletjes |
+| `dier-parkiet.mp3` | Fluitje |
+| `dier-schildpad.mp3` | Langzaam 'hmm' + plopje (kop komt uit schild) |
+| **Zee** | |
+| `dier-vis.mp3` | Blub-blub |
+| `dier-dolfijn.mp3` | Dolfijnengekwetter + plons |
+| `dier-walvis.mp3` | Diep walvisgezang + fontein |
+| `dier-octopus.mp3` | Wiebelig 'bloeb' |
+| `dier-zeepaardje.mp3` | Zacht tingelend deinen |
+| `dier-zeeschildpad.mp3` | Rustig zwemgeluid |
+| `dier-krab.mp3` | Klik-klak van pootjes |
+| `dier-kwal.mp3` | Zacht 'woeb-woeb' |
+| `dier-zeemeermin.mp3` | Lachje + staartplons |
+| `dier-zeester.mp3` | Schelp die opengaat + 'ting' van de parel |
+| **Eenhoorns en feeën** | |
+| `dier-eenhoorn.mp3` | Hinniken met glitterklank |
+| `dier-babyeenhoorn.mp3` | Klein hinnikje + ballonpiep |
+| `dier-wolkeenhoorn.mp3` | Zacht dromerig belletje |
+| `dier-pegasus.mp3` | Vleugelslagen + hinniken |
+| `dier-fee.mp3` | Tovergiechel en fladderen |
+| `dier-paddenstoel.mp3` | Deurtje dat kraakt + lichtjes-'ting' |
+| `dier-regenboog.mp3` | Wolkjes die giechelen |
+| `dier-vlinders.mp3` | Zacht gefladder |
+| `dier-taart.mp3` | 'Lang zal ze leven'-achtig deuntje (eigen melodie) + confettiknal |
+| `dier-slaapeenhoorn.mp3` | Slaapliedje-tingel + zacht snurken |
+
+De namen voor fase 3 kunnen nog licht veranderen; deze lijst wordt dan bijgewerkt.

@@ -1,0 +1,25 @@
+{
+  "titel": "Vis",
+  "volgorde": 1,
+  "geluid": "dier-vis",
+  "duur": 7,
+  "figuur": [
+    { "type": "zwem", "afstand": 170, "snelheid": 0.14 },
+    { "type": "zweef", "hoogte": 25, "snelheid": 0.7 }
+  ],
+  "delen": {
+    "staart": [{ "type": "wiebel", "hoek": 20, "snelheid": 2.6 }],
+    "rugvin": [{ "type": "wiebel", "hoek": 7, "snelheid": 1.6 }],
+    "buikvin": [{ "type": "wiebel", "hoek": 9, "snelheid": 1.8, "fase": 0.5 }],
+    "vin": [{ "type": "klapper", "hoek": 28, "snelheid": 3 }],
+    "oog": [{ "type": "knipper", "elke": 2.2 }],
+    "bellen": [{ "type": "zweef", "hoogte": 40, "snelheid": 0.5 }, { "type": "pulseer", "schaal": 0.08, "snelheid": 1.2 }]
+  },
+  "deeltjes": [
+    { "type": "belletjes", "bij": [760, 520], "deel": "figuur", "per_seconde": 3 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-vis" },
+    { "op": 3.6, "naam": "bubbels" }
+  ]
+}

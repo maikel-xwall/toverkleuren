@@ -1,0 +1,37 @@
+import { defineConfig } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
+
+export default defineConfig({
+  // Relatief pad: werkt op GitHub Pages (https://<gebruiker>.github.io/toverkleuren/) en lokaal.
+  base: './',
+  build: { target: 'es2020', assetsInlineLimit: 0 },
+  plugins: [
+    VitePWA({
+      registerType: 'autoUpdate',
+      injectRegister: false,
+      includeAssets: ['icons/*.png', 'icons/*.svg', 'splash/*.png'],
+      manifest: {
+        name: 'Toverkleuren',
+        short_name: 'Toverkleuren',
+        description: 'Kleur een kleurplaat in en zie hem tot leven komen!',
+        lang: 'nl',
+        start_url: './',
+        scope: './',
+        display: 'fullscreen',
+        orientation: 'any',
+        background_color: '#fff6ec',
+        theme_color: '#ffd6e8',
+        icons: [
+          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+        ]
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,mp3,m4a,ogg,wav,woff2,json}'],
+        maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
+        navigateFallback: 'index.html'
+      }
+    })
+  ]
+});

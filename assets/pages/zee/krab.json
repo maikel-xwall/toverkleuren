@@ -1,0 +1,32 @@
+{
+  "titel": "Krab",
+  "volgorde": 7,
+  "geluid": "dier-krab",
+  "duur": 7,
+  "figuur": [
+    { "type": "zwem", "afstand": 160, "snelheid": 0.22, "omdraaien": false, "deining": 0 },
+    { "type": "stuiter", "hoogte": 12, "snelheid": 2.6 }
+  ],
+  "delen": {
+    "schaar-links": [{ "type": "wiebel", "hoek": 10, "snelheid": 1.3 }],
+    "schaar-rechts": [{ "type": "wiebel", "hoek": 10, "snelheid": 1.3, "fase": 0.5 }],
+    "knip-links": [{ "type": "wiebel", "hoek": 16, "midden": -16, "snelheid": 2.2 }],
+    "knip-rechts": [{ "type": "wiebel", "hoek": 16, "midden": 16, "snelheid": 2.2, "fase": 0.3 }],
+    "poten-links": [{ "type": "wiebel", "hoek": 8, "snelheid": 5.2 }],
+    "poten-rechts": [{ "type": "wiebel", "hoek": 8, "snelheid": 5.2, "fase": 0.5 }],
+    "steel-links": [{ "type": "wiebel", "hoek": 9, "snelheid": 1.6 }],
+    "steel-rechts": [{ "type": "wiebel", "hoek": 9, "snelheid": 1.6, "fase": 0.4 }],
+    "oog-links": [{ "type": "knipper", "elke": 2.5 }],
+    "oog-rechts": [{ "type": "knipper", "elke": 2.5 }]
+  },
+  "deeltjes": [
+    { "type": "belletjes", "bij": [500, 470], "deel": "figuur", "per_seconde": 1.5 },
+    { "type": "sterren", "bij": [200, 270], "deel": "knip-links", "per_seconde": 1.5 },
+    { "type": "sterren", "bij": [800, 270], "deel": "knip-rechts", "per_seconde": 1.5 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-krab" },
+    { "op": 2.5, "naam": "knip" },
+    { "op": 4.6, "naam": "knip" }
+  ]
+}

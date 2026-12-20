@@ -1,0 +1,25 @@
+// Alle teksten van de app. De app is bewust zo veel mogelijk tekstloos (iconen + geluid).
+export const t = {
+  appNaam: 'Toverkleuren',
+  spelen: 'Spelen',
+  wauw: 'Wauw!',
+  terug: 'Terug',
+  thuis: 'Naar het begin',
+  vullen: 'Vullen',
+  penseel: 'Penseel',
+  gum: 'Gum',
+  ongedaan: 'Terug een stap',
+  klaar: 'Klaar!',
+  kleuren: 'Kleuren',
+  effecten: 'Effecten',
+  nieuweTekening: 'Nieuwe tekening',
+  nogEenKeer: 'Nog een keer kijken',
+  verderKleuren: 'Verder kleuren',
+  laden: 'Even geduld…',
+  instellingen: 'Instellingen',
+  mijnTekeningen: 'Mijn tekeningen',
+  glitter: { goud: 'Gouden glitter', zilver: 'Zilveren glitter', roze: 'Roze glitter', regenboog: 'Regenboogglitter' },
+  regenboog: 'Regenboog',
+  patroon: { stippen: 'Stippen', strepen: 'Streepjes', hartjes: 'Hartjes', sterren: 'Sterretjes' },
+  kleur: 'Kleur'
+} as const;

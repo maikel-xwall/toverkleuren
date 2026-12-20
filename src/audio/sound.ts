@@ -1,0 +1,152 @@
+// Geluid: speelt bestanden uit /assets/sounds/<naam>.(mp3|m4a|ogg|wav) als ze er zijn,
+// en anders een gesynthetiseerde tijdelijke versie (placeholder). Zie assets/sounds/README.md.
+import { settings } from '../store/save';
+
+const files = import.meta.glob('/assets/sounds/*.{mp3,m4a,ogg,wav}', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
+const fileByName = new Map<string, string>();
+for (const [p, url] of Object.entries(files)) fileByName.set(p.split('/').pop()!.replace(/\.[^.]+$/, ''), url);
+
+type Synth = (ac: AudioContext, out: AudioNode, t: number) => void;
+
+function tone(ac: AudioContext, out: AudioNode, t: number, f0: number, f1: number, dur: number, type: OscillatorType = 'sine', vol = 0.3) {
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(f0, t);
+  o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(out);
+  o.start(t); o.stop(t + dur + 0.05);
+}
+function noise(ac: AudioContext, out: AudioNode, t: number, dur: number, vol = 0.2, hp = 3000) {
+  const buf = ac.createBuffer(1, Math.ceil(ac.sampleRate * dur), ac.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  s.buffer = buf; f.type = 'highpass'; f.frequency.value = hp; g.gain.value = vol;
+  s.connect(f).connect(g).connect(out); s.start(t);
+}
+const notes = (ac: AudioContext, out: AudioNode, t: number, fs: number[], step: number, dur: number, type: OscillatorType = 'triangle', vol = 0.25) =>
+  fs.forEach((f, i) => tone(ac, out, t + i * step, f, f, dur, type, vol));
+
+const SYNTH: Record<string, Synth> = {
+  tik: (ac, o, t) => tone(ac, o, t, 700, 900, 0.07, 'sine', 0.25),
+  knop: (ac, o, t) => { tone(ac, o, t, 520, 780, 0.09, 'triangle', 0.25); },
+  plop: (ac, o, t) => { tone(ac, o, t, 260, 820, 0.12, 'sine', 0.4); },
+  glitter: (ac, o, t) => { for (let i = 0; i < 6; i++) tone(ac, o, t + i * 0.045, 1800 + Math.random() * 1600, 2600 + Math.random() * 1400, 0.18, 'sine', 0.12); noise(ac, o, t, 0.3, 0.05, 6000); },
+  ongedaan: (ac, o, t) => tone(ac, o, t, 700, 300, 0.16, 'triangle', 0.25),
+  kies: (ac, o, t) => notes(ac, o, t, [660, 990], 0.06, 0.12, 'sine', 0.2),
+  vinkje: (ac, o, t) => notes(ac, o, t, [523, 659, 784, 1047], 0.08, 0.25, 'triangle', 0.25),
+  tover: (ac, o, t) => { tone(ac, o, t, 300, 2400, 0.9, 'sine', 0.15); for (let i = 0; i < 10; i++) tone(ac, o, t + i * 0.07, 1200 + i * 180, 1600 + i * 200, 0.2, 'sine', 0.08); noise(ac, o, t, 0.9, 0.06, 5000); },
+  wauw: (ac, o, t) => { notes(ac, o, t, [523, 659, 784, 1047, 1319], 0.07, 0.35, 'square', 0.08); notes(ac, o, t, [262, 330, 392, 523], 0.07, 0.4, 'triangle', 0.2); noise(ac, o, t + 0.3, 0.6, 0.08, 4000); },
+  bubbels: (ac, o, t) => { for (let i = 0; i < 5; i++) tone(ac, o, t + i * 0.09, 300 + Math.random() * 300, 900 + Math.random() * 500, 0.08, 'sine', 0.25); },
+  knip: (ac, o, t) => { noise(ac, o, t, 0.05, 0.3, 2500); noise(ac, o, t + 0.12, 0.05, 0.3, 2500); },
+  'dier-vis': (ac, o, t) => { tone(ac, o, t, 250, 700, 0.15, 'sine', 0.35); tone(ac, o, t + 0.2, 300, 900, 0.15, 'sine', 0.35); },
+  'dier-krab': (ac, o, t) => { for (let i = 0; i < 4; i++) noise(ac, o, t + i * 0.1, 0.04, 0.35, 2000); tone(ac, o, t + 0.45, 500, 700, 0.15, 'square', 0.08); },
+  'dier-kwal': (ac, o, t) => { const g = ac.createGain(); g.gain.value = 1; g.connect(o); tone(ac, g, t, 400, 250, 0.5, 'sine', 0.3); tone(ac, g, t + 0.05, 600, 380, 0.45, 'sine', 0.15); },
+};
+/** Algemeen 'dierengeluid' voor figuren zonder eigen placeholder. */
+function generic(name: string): Synth {
+  let h = 0; for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const base = 300 + (h % 400);
+  return (ac, o, t) => { tone(ac, o, t, base, base * 1.5, 0.15, 'triangle', 0.25); tone(ac, o, t + 0.17, base * 1.2, base * 0.9, 0.2, 'triangle', 0.25); };
+}
+
+class Sound {
+  private ac: AudioContext | null = null;
+  private master!: GainNode;
+  private sfx!: GainNode;
+  private musicGain!: GainNode;
+  private buffers = new Map<string, Promise<AudioBuffer | null>>();
+  private musicTimer = 0;
+  private musicNode: AudioBufferSourceNode | null = null;
+  private nextNote = 0;
+  private step = 0;
+
+  /** Moet vanuit een tik worden aangeroepen (iOS/Android staan anders geen geluid toe). */
+  unlock() {
+    if (!this.ac) {
+      const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (!AC) return;
+      this.ac = new AC();
+      this.master = this.ac.createGain();
+      this.master.connect(this.ac.destination);
+      this.sfx = this.ac.createGain(); this.sfx.connect(this.master);
+      this.musicGain = this.ac.createGain(); this.musicGain.gain.value = 0.35; this.musicGain.connect(this.master);
+      this.applySettings();
+    }
+    if (this.ac.state === 'suspended') this.ac.resume();
+  }
+
+  applySettings() {
+    if (!this.ac) return;
+    this.sfx.gain.value = settings.get().geluid ? 1 : 0;
+    if (settings.get().muziek) this.startMusic(); else this.stopMusic();
+  }
+
+  private load(name: string): Promise<AudioBuffer | null> {
+    let p = this.buffers.get(name);
+    if (!p) {
+      const url = fileByName.get(name);
+      p = url && this.ac ? fetch(url).then(r => r.arrayBuffer()).then(b => this.ac!.decodeAudioData(b)).catch(() => null) : Promise.resolve(null);
+      this.buffers.set(name, p);
+    }
+    return p;
+  }
+
+  async play(name: string) {
+    if (!this.ac || !settings.get().geluid) return;
+    if (fileByName.has(name)) {
+      const buf = await this.load(name);
+      if (buf) { const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.sfx); s.start(); return; }
+    }
+    (SYNTH[name] ?? generic(name))(this.ac, this.sfx, this.ac.currentTime + 0.01);
+  }
+
+  /* ---------- achtergrondmuziek ---------- */
+  private async startMusic() {
+    if (!this.ac || this.musicTimer || this.musicNode) return;
+    if (fileByName.has('muziek')) {
+      const buf = await this.load('muziek');
+      if (buf && settings.get().muziek && !this.musicNode) {
+        const s = this.ac.createBufferSource(); s.buffer = buf; s.loop = true; s.connect(this.musicGain); s.start();
+        this.musicNode = s;
+        return;
+      }
+    }
+    // placeholder: een zacht, vrolijk deuntje
+    const mel = [523, 587, 659, 784, 659, 587, 523, 0, 587, 659, 698, 880, 784, 659, 587, 0, 523, 659, 784, 1047, 988, 784, 659, 0, 698, 659, 587, 523, 587, 523, 0, 0];
+    const bass = [131, 131, 196, 196, 147, 147, 196, 196];
+    this.nextNote = this.ac.currentTime + 0.1;
+    this.step = 0;
+    const beat = 0.28;
+    const tick = () => {
+      if (!this.ac) return;
+      while (this.nextNote < this.ac.currentTime + 0.6) {
+        const f = mel[this.step % mel.length];
+        if (f) tone(this.ac, this.musicGain, this.nextNote, f, f, beat * 0.9, 'sine', 0.12);
+        if (this.step % 4 === 0) tone(this.ac, this.musicGain, this.nextNote, bass[(this.step / 4) % bass.length], bass[(this.step / 4) % bass.length], beat * 3.5, 'triangle', 0.1);
+        this.nextNote += beat; this.step++;
+      }
+    };
+    tick();
+    this.musicTimer = window.setInterval(tick, 200);
+  }
+  private stopMusic() {
+    if (this.musicTimer) { clearInterval(this.musicTimer); this.musicTimer = 0; }
+    if (this.musicNode) { this.musicNode.stop(); this.musicNode = null; }
+  }
+  /** Muziek zachter tijdens het tot leven komen. */
+  duck(on: boolean) {
+    if (!this.ac) return;
+    this.musicGain.gain.setTargetAtTime(on ? 0.12 : 0.35, this.ac.currentTime, 0.2);
+  }
+  suspendAll(hidden: boolean) {
+    if (!this.ac) return;
+    if (hidden) this.ac.suspend(); else this.ac.resume();
+  }
+}
+
+export const sound = new Sound();
+document.addEventListener('visibilitychange', () => sound.suspendAll(document.hidden));

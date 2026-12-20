@@ -1,0 +1,27 @@
+{
+  "titel": "Kwal",
+  "volgorde": 8,
+  "geluid": "dier-kwal",
+  "duur": 7,
+  "figuur": [
+    { "type": "pulseer", "schaal": 0.07, "snelheid": 1.1, "plat": true },
+    { "type": "zweef", "hoogte": 70, "snelheid": 0.28 }
+  ],
+  "delen": {
+    "tentakel-1": [{ "type": "wiebel", "hoek": 10, "snelheid": 1.1, "fase": 0.0 }],
+    "tentakel-2": [{ "type": "wiebel", "hoek": 10, "snelheid": 1.1, "fase": 0.2 }],
+    "tentakel-3": [{ "type": "wiebel", "hoek": 10, "snelheid": 1.1, "fase": 0.4 }],
+    "tentakel-4": [{ "type": "wiebel", "hoek": 10, "snelheid": 1.1, "fase": 0.6 }],
+    "tentakel-5": [{ "type": "wiebel", "hoek": 10, "snelheid": 1.1, "fase": 0.8 }],
+    "oog-links": [{ "type": "knipper", "elke": 2.8 }],
+    "oog-rechts": [{ "type": "knipper", "elke": 2.8 }]
+  },
+  "deeltjes": [
+    { "type": "belletjes", "bij": [500, 300], "deel": "figuur", "per_seconde": 2 },
+    { "type": "sterren", "bij": [500, 250], "deel": "figuur", "per_seconde": 1.2 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-kwal" },
+    { "op": 3.8, "naam": "dier-kwal" }
+  ]
+}

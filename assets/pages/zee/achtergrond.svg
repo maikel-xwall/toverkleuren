@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <style>
+    .zee-golf { animation: zee-golf 4s ease-in-out infinite alternate; }
+    .zee-golf2 { animation: zee-golf 5s ease-in-out infinite alternate-reverse; }
+    .zee-wier { transform-box: fill-box; transform-origin: 50% 100%; animation: zee-wier 3s ease-in-out infinite alternate; }
+    .zee-wier.b { animation-duration: 3.8s; animation-delay: -1s; }
+    .zee-straal { animation: zee-straal 6s ease-in-out infinite alternate; }
+    @keyframes zee-golf { from { transform: translateX(-60px); } to { transform: translateX(60px); } }
+    @keyframes zee-wier { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+    @keyframes zee-straal { from { opacity: .15; } to { opacity: .4; } }
+  </style>
+  <defs>
+    <linearGradient id="zee-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fd3ff"/>
+      <stop offset="0.55" stop-color="#3fa6e8"/>
+      <stop offset="1" stop-color="#2a7cc7"/>
+    </linearGradient>
+    <linearGradient id="zee-zand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe3a3"/>
+      <stop offset="1" stop-color="#f5c97a"/>
+    </linearGradient>
+  </defs>
+  <rect x="-200" y="-100" width="2000" height="1200" fill="url(#zee-water)"/>
+  <g class="zee-straal" fill="#ffffff">
+    <path d="M300 -50 L420 -50 L260 1000 L120 1000Z"/>
+    <path d="M760 -50 L840 -50 L760 1000 L640 1000Z"/>
+    <path d="M1200 -50 L1300 -50 L1380 1000 L1240 1000Z"/>
+  </g>
+  <path class="zee-golf" fill="#a9e3ff" opacity=".7" d="M-200 40 Q-100 0 0 40 T200 40 T400 40 T600 40 T800 40 T1000 40 T1200 40 T1400 40 T1600 40 T1800 40 V-100 H-200Z"/>
+  <path class="zee-golf2" fill="#d4f1ff" opacity=".8" d="M-200 10 Q-100 -25 0 10 T200 10 T400 10 T600 10 T800 10 T1000 10 T1200 10 T1400 10 T1600 10 T1800 10 V-100 H-200Z"/>
+  <path fill="url(#zee-zand)" d="M-200 880 Q200 830 600 870 T1400 860 T1800 870 V1200 H-200Z"/>
+  <g stroke="#2b2233" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <path class="zee-wier" fill="#5fcf8a" d="M90 900 C60 800 130 760 100 670 C80 600 140 560 120 500 C170 560 150 620 170 680 C200 760 140 800 160 900Z"/>
+    <path class="zee-wier b" fill="#3fb877" d="M1440 900 C1400 790 1480 760 1450 650 C1430 590 1490 550 1470 470 C1530 540 1510 610 1520 670 C1550 760 1490 800 1510 900Z"/>
+    <path class="zee-wier b" fill="#7fe0a2" d="M1300 900 C1280 840 1330 820 1310 760 C1350 790 1350 840 1360 900Z"/>
+    <path fill="#ffb0c8" d="M260 905 a60 45 0 0 1 120 0Z"/>
+    <path fill="#c9b4ff" d="M1150 900 a45 34 0 0 1 90 0Z"/>
+  </g>
+</svg>

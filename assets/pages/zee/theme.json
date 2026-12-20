@@ -1,0 +1,8 @@
+{
+  "titel": "Zee",
+  "volgorde": 5,
+  "kleur": "#bfe6ff",
+  "tegel": "tegel.svg",
+  "achtergrond": "achtergrond.svg",
+  "deeltjes": [{ "type": "belletjes", "per_seconde": 2 }]
+}
