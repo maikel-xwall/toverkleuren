@@ -103,10 +103,8 @@ export function milaHoofd(a, o) {
       ellipse(x - 0.07 * r, y + 0.07 * r, 0.075 * r, 0.065 * r, 25), ellipse(x + 0.07 * r, y + 0.07 * r, 0.075 * r, 0.065 * r, -25), ellipse(x, y, 0.03 * r, 0.1 * r));
     a.region(p + 'schmink-links', vl(...P(-0.64, 0.64)), { fill: '#c79bff' });
     a.region(p + 'schmink-rechts', vl(...P(0.64, 0.64)), { fill: '#7fd3ff' });
-  } else {
-    a.region(p + 'wang-links', ellipse(...P(-0.64, 0.66), Math.max(0.18 * r, 27), Math.max(0.12 * r, 20)), { fill: WANG });
-    a.region(p + 'wang-rechts', ellipse(...P(0.64, 0.66), Math.max(0.18 * r, 27), Math.max(0.12 * r, 20)), { fill: WANG });
   }
+  // (geen blosjes op de wangen: op verzoek weggehaald)
   // neusje
   a.line(smooth([P(-0.06, 0.42), P(0, 0.46), P(0.06, 0.42)], false), { open: true, w: 8 });
   // mond
@@ -324,8 +322,6 @@ export function ouder(a, o) {
     a.region(p + 'pony', inter(ellipse(cx, cy - 0.02 * r, 0.92 * r, 1.04 * r), smooth([P(-1, 0.1), P(-0.85, -0.3), P(-0.4, -0.55), P(0.1, -0.5), P(0.55, -0.3), P(0.92, -0.05), P(1, -1.5), P(-1, -1.5)], true, 8)), { fill: o.haarKleur });
     for (const [x, y] of [[-0.5, 0.42], [-0.38, 0.5], [-0.58, 0.55], [0.5, 0.42], [0.38, 0.5], [0.58, 0.55]]) a.ink(circle(...P(x, y), 0.022 * r));
   }
-  a.region(p + 'wang-links', ellipse(...P(-0.52, 0.32), 0.14 * r, 0.1 * r), { fill: WANG });
-  a.region(p + 'wang-rechts', ellipse(...P(0.52, 0.32), 0.14 * r, 0.1 * r), { fill: WANG });
   // wenkbrauwen
   a.line(smooth([P(-0.52, -0.21), P(-0.35, -0.3), P(-0.18, -0.25)], false), { open: true, w: 9 });
   a.line(smooth([P(0.18, -0.25), P(0.35, -0.3), P(0.52, -0.21)], false), { open: true, w: 9 });
