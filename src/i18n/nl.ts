@@ -38,6 +38,7 @@ export const t = {
   nogGeenTekeningen: 'Nog geen tekeningen',
   versie: 'Versie',
   verhaal: 'Verhaaltje voorlezen',
+  testStem: 'Stem testen',
   kleurZin: (kleur: string) => `Wauw, jij koos veel ${kleur}!`,
   privacy: 'Geen account, geen advertenties, geen tracking. Alles blijft op dit apparaat.'
 } as const;

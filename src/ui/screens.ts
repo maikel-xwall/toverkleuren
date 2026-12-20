@@ -13,6 +13,7 @@ import { getPage } from '../content/catalog';
 import { isPainted } from '../engine/page';
 import { exportImage } from './export';
 import { settings } from '../store/save';
+import { testStem } from '../audio/verhaal';
 
 export function homeScreen(): Screen {
   const letters = [...t.appNaam].map((ch, i) => `<span style="--i:${i}">${ch}</span>`).join('');
@@ -107,12 +108,19 @@ export function settingsScreen(): Screen {
     return b;
   };
   const melding = h('p', { class: 'melding' });
+  const stemInfo = h('p', { class: 'melding' });
   const el = h('div', { class: 'screen kies instellingen' },
     h('div', { class: 'kop' }, button('rond', icons.home, () => navigate('#/'), { label: t.thuis }), h('h2', {}, t.instellingen)),
     h('div', { class: 'instel-lijst' },
       toggle('muziek', icons.music, t.muziek),
       toggle('geluid', icons.speaker, t.geluid),
       toggle('verhaal', icons.book, t.verhaal),
+      h('div', { class: 'stem-test' },
+        button('schakel', `<span class="schakel-icoon">${icons.speaker}</span><span>${t.testStem}</span>`, async () => {
+          stemInfo.textContent = '…';
+          stemInfo.textContent = await testStem();
+        }, { label: t.testStem }),
+        stemInfo),
       button('schakel', `<span class="schakel-icoon">${icons.images}</span><span>${t.beheren}</span>`, () => navigate('#/tekeningen/ouder'), { label: t.beheren }),
       h('div', { class: 'wis-blok' },
         holdButton('wis-knop', icons.trash, 3000, () => {
