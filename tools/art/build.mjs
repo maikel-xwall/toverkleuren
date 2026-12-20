@@ -9,9 +9,10 @@ const root = path.resolve(import.meta.dirname, '../..');
 const src = path.join(root, 'tools/art/pages');
 const only = process.argv[2];
 for (const theme of fs.readdirSync(src)) {
+  if (only && only !== theme && !fs.existsSync(path.join(src, theme, only + '.mjs'))) continue;
   const outDir = path.join(root, 'assets/pages', theme);
   fs.mkdirSync(outDir, { recursive: true });
-  for (const f of fs.readdirSync(path.join(src, theme)).filter(f => f.endsWith('.mjs'))) {
+  for (const f of fs.readdirSync(path.join(src, theme)).filter(f => f.endsWith('.mjs') && !f.startsWith('_'))) {
     const id = f.replace('.mjs', '');
     if (only && only !== id && only !== theme) continue;
     const mod = await import(pathToFileURL(path.join(src, theme, f)).href);
@@ -27,6 +28,7 @@ for (const theme of fs.readdirSync(src)) {
 
 // Themategels: ingekleurde kleurplaat op een gekleurde achtergrond (tools/art/pages/<thema>/tegel.json)
 for (const theme of fs.readdirSync(src)) {
+  if (only && only !== theme) continue;
   const cfg = path.join(src, theme, 'tegel.json');
   if (!fs.existsSync(cfg)) continue;
   const t = JSON.parse(fs.readFileSync(cfg, 'utf8'));
