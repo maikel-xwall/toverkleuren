@@ -12,6 +12,7 @@ import { icons } from './icons';
 import { button, bounce, h, wait } from './dom';
 import { KLEUREN, GLITTERS, PATRONEN } from './palette';
 import { navigate, type Screen } from './router';
+import { Hint } from './hint';
 
 const NS = 'http://www.w3.org/2000/svg';
 const UNDO_MAX = 50;
@@ -78,6 +79,34 @@ export function colorScreen(themeId: string, pageId: string): Screen {
 
   root.append(bg, tools, stageCell, panel, check, endBar, wauw, flash);
 
+  /* ---------- hulp voor kleine kinderen ---------- */
+  const hint = new Hint(root);
+  const paintedCount = () => view ? Object.keys(view.state.r).length : 0;
+  /** Midden van het grootste nog witte vlak (op het scherm). */
+  function emptyRegionPoint(): [number, number] | null {
+    if (!view) return null;
+    const empty = view.regionList.filter(r => !view!.state.r[r.id]).map(r => ({ r, b: r.path.getBoundingClientRect() }))
+      .sort((a, b) => b.b.width * b.b.height - a.b.width * a.b.height);
+    for (const { r, b } of empty.slice(0, 4)) {
+      const tries: [number, number][] = [[b.left + b.width / 2, b.top + b.height / 2]];
+      for (let i = 0; i < 40; i++) tries.push([b.left + b.width * (0.2 + Math.random() * 0.6), b.top + b.height * (0.2 + Math.random() * 0.6)]);
+      for (const [x, y] of tries) if (document.elementFromPoint(x, y) === r.path) return [x, y];
+    }
+    return null;
+  }
+  function showHint() {
+    if (alive && root.classList.contains('eind-zichtbaar')) { hint.play([endBar.querySelector<HTMLElement>('.eind-nieuw')!]); return; }
+    if (!view || alive || stroke) return;
+    if (paintedCount() < 3) {
+      const sw = swatches.querySelector<HTMLElement>('.gekozen') ?? swatches.querySelector<HTMLElement>('.swatch');
+      if (sw) { sw.scrollIntoView({ block: 'nearest', inline: 'nearest' }); hint.play([sw, emptyRegionPoint], 'stem-kleur'); }
+    } else hint.play([check], 'stem-vinkje');
+  }
+  const restartHint = () => { hint.stop(); hint.whenIdle(paintedCount() ? 10000 : 3000, showHint); };
+  root.addEventListener('pointerdown', restartHint, true);
+  restartHint();
+  const updateCheck = () => check.classList.toggle('wenkt', paintedCount() >= 3 && !alive);
+
   function showTab(which: 'kleuren' | 'effecten') {
     tab = which;
     tabColors.classList.toggle('actief', which === 'kleuren');
@@ -128,6 +157,7 @@ export function colorScreen(themeId: string, pageId: string): Screen {
     view.svg.addEventListener('pointerup', onPointerUp);
     view.svg.addEventListener('pointercancel', onPointerUp);
     updateUndo();
+    updateCheck();
     layout();
   });
 
@@ -262,12 +292,14 @@ export function colorScreen(themeId: string, pageId: string): Screen {
     const prev = pages.get(page!.key);
     pages.set(page!.key, { state: view.state, klaar: klaar ?? prev?.klaar ?? false, t: Date.now() });
   }
-  function scheduleSave() { dirty = true; clearTimeout(saveTimer); saveTimer = window.setTimeout(() => save(), 400); }
+  function scheduleSave() { updateCheck(); dirty = true; clearTimeout(saveTimer); saveTimer = window.setTimeout(() => save(), 400); }
 
   /* ---------- tot leven komen ---------- */
   async function comeAlive() {
     if (!view || alive) return;
     alive = true;
+    hint.stop();
+    check.classList.remove('wenkt');
     clearTimeout(saveTimer);
     save(true);
     sound.play('vinkje');
@@ -314,6 +346,7 @@ export function colorScreen(themeId: string, pageId: string): Screen {
     wauw.classList.remove('aan');
     root.classList.add('eind-zichtbaar');
     sound.duck(false);
+    hint.whenIdle(6000, showHint);
   }
   function replay() {
     root.classList.remove('eind-zichtbaar');
@@ -326,6 +359,8 @@ export function colorScreen(themeId: string, pageId: string): Screen {
     fx.clearParticles();
     root.classList.remove('eind-zichtbaar', 'leven', 'tover');
     layout();
+    updateCheck();
+    restartHint();
     sound.duck(false);
   }
 
@@ -334,6 +369,7 @@ export function colorScreen(themeId: string, pageId: string): Screen {
     mounted: layout,
     destroy() {
       destroyed = true;
+      hint.destroy();
       animator?.stop();
       if (view) { fx.untrackView(view); if (dirty) save(); }
       clearTimeout(saveTimer);

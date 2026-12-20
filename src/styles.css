@@ -195,3 +195,16 @@ img { -webkit-user-drag: none; }
   .tools { gap: 8px; padding-top: calc(8px + var(--safe-t)); padding-bottom: 8px; }
   .tools-spacer { display: none; }
 }
+
+/* ---------- wijzende hand (hulp voor kleine kinderen) ---------- */
+.hint-hand { position: fixed; left: 0; top: 0; width: 76px; height: 76px; z-index: 60; pointer-events: none; opacity: 0;
+  transition: transform .7s cubic-bezier(.4, 0, .2, 1), opacity .3s; filter: drop-shadow(0 6px 6px rgba(43, 34, 51, .25)); }
+.hint-hand svg { width: 100%; height: 100%; transform-origin: 30% 10%; transition: transform .2s; }
+.hint-hand.zichtbaar { opacity: 1; }
+.hint-hand.tik svg { transform: scale(.82) rotate(-6deg); }
+.hint-hand.tik::after { content: ''; position: absolute; left: 6px; top: -10px; width: 34px; height: 34px; border-radius: 50%; border: 5px solid #ffd23f; animation: rimpel .45s ease-out forwards; }
+@keyframes rimpel { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+.check.wenkt { animation: wenk 1.2s ease-in-out infinite; }
+@keyframes wenk { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); box-shadow: 0 7px 0 #1f9a4c, 0 0 0 14px rgba(53, 194, 107, .25); } }
+.tegel.uitnodig, .plaat.uitnodig { animation: uitnodig 2.8s ease-in-out infinite; }
+@keyframes uitnodig { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-3deg) scale(1.03); } 90% { transform: rotate(3deg) scale(1.03); } 95% { transform: rotate(-2deg); } }

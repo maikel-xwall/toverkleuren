@@ -1,0 +1,11 @@
+{
+  "titel": "Zeester en schelpen", "volgorde": 10, "geluid": "dier-zeester", "duur": 7,
+  "delen": {
+    "zeester": [{ "type": "draai", "rondjes": 1, "van": 0.3, "tot": 3.6 }, { "type": "stuiter", "hoogte": 40, "snelheid": 1.2 }],
+    "ogen": [{ "type": "knipper", "elke": 2.2 }],
+    "schelp-boven": [{ "type": "klapper", "hoek": -40, "snelheid": 0.15 }],
+    "schelpje": [{ "type": "wiebel", "hoek": 8, "snelheid": 1 }]
+  },
+  "deeltjes": [{ "type": "sterren", "bij": [720, 660], "per_seconde": 2, "van": 1.8, "tot": 5.2 }, { "type": "belletjes", "bij": [330, 300], "deel": "zeester", "per_seconde": 1.5 }],
+  "geluiden": [{ "op": 0.4, "naam": "dier-zeester" }, { "op": 3, "naam": "glitter" }]
+}

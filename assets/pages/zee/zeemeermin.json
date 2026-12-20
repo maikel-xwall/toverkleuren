@@ -1,0 +1,13 @@
+{
+  "titel": "Zeemeermin", "volgorde": 9, "geluid": "dier-zeemeermin", "duur": 7,
+  "figuur": [{ "type": "zweef", "hoogte": 35, "snelheid": 0.45 }, { "type": "wiebel", "hoek": 4, "snelheid": 0.45 }],
+  "delen": {
+    "staart": [{ "type": "wiebel", "hoek": 12, "snelheid": 1.1 }],
+    "vin": [{ "type": "wiebel", "hoek": 22, "snelheid": 1.1, "fase": 0.2 }],
+    "arm-rechts": [{ "type": "wiebel", "hoek": 22, "snelheid": 1.6 }],
+    "haar": [{ "type": "wiebel", "hoek": 3, "snelheid": 0.8 }],
+    "ogen": [{ "type": "knipper", "elke": 2.6 }]
+  },
+  "deeltjes": [{ "type": "hartjes", "bij": [660, 300], "deel": "arm-rechts", "per_seconde": 1.5 }, { "type": "belletjes", "bij": [640, 800], "deel": "vin", "per_seconde": 2 }],
+  "geluiden": [{ "op": 0.4, "naam": "dier-zeemeermin" }, { "op": 4, "naam": "bubbels" }]
+}

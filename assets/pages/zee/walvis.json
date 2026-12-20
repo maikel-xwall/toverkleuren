@@ -1,0 +1,12 @@
+{
+  "titel": "Walvis", "volgorde": 3, "geluid": "dier-walvis", "duur": 7,
+  "figuur": [{ "type": "zweef", "hoogte": 22, "snelheid": 0.35 }, { "type": "wiebel", "hoek": 3, "snelheid": 0.35 }],
+  "delen": {
+    "staart": [{ "type": "wiebel", "hoek": 16, "snelheid": 1.2 }],
+    "vin": [{ "type": "klapper", "hoek": 22, "snelheid": 1.4 }],
+    "oog": [{ "type": "knipper", "elke": 2.6 }],
+    "fontein": [{ "type": "pulseer", "schaal": 0.18, "snelheid": 2 }, { "type": "zweef", "hoogte": 22, "snelheid": 0.35 }]
+  },
+  "deeltjes": [{ "type": "druppels", "bij": [330, 140], "per_seconde": 10, "richting": 0, "kracht": 1.1 }],
+  "geluiden": [{ "op": 0.4, "naam": "dier-walvis" }, { "op": 3.5, "naam": "dier-walvis" }]
+}

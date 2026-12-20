@@ -24,6 +24,18 @@ mono is prima. Muziek mag langer zijn en wordt naadloos herhaald.
 | `bubbels.mp3` | Blub-blub van luchtbelletjes |
 | `knip.mp3` | Knip-knip van krabbenscharen |
 
+## Ingesproken hulpzinnen (optioneel, voor kinderen die nog niet lezen)
+
+Deze klinken samen met de wijzende hand als een kind even niet weet wat het moet doen. Zonder bestand blijft het stil.
+
+| Bestandsnaam | Omschrijving |
+|---|---|
+| `stem-spelen.mp3` | "Tik op de groene knop om te spelen!" |
+| `stem-thema.mp3` | "Kies maar een plaatje!" (themakeuze) |
+| `stem-plaat.mp3` | "Welke wil jij kleuren?" (kleurplaatkeuze) |
+| `stem-kleur.mp3` | "Kies een kleur en tik op de tekening!" |
+| `stem-vinkje.mp3` | "Klaar? Tik op het groene vinkje!" |
+
 ## Per dier of figuur (naam = `dier-<kleurplaat>`)
 
 Dit geluid klinkt bij de start van het tot leven komen (en waar het animatiebestand het noemt).

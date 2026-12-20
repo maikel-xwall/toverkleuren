@@ -1,0 +1,18 @@
+{
+  "titel": "Dolfijn", "volgorde": 2, "geluid": "dier-dolfijn", "duur": 7,
+  "figuur": [
+    { "type": "stuiter", "hoogte": 170, "snelheid": 0.42 },
+    { "type": "wiebel", "hoek": 14, "snelheid": 0.42, "fase": 0.25 }
+  ],
+  "delen": {
+    "staart": [{ "type": "wiebel", "hoek": 18, "snelheid": 2.4 }],
+    "vin": [{ "type": "klapper", "hoek": 25, "snelheid": 2 }],
+    "oog": [{ "type": "knipper", "elke": 2.4 }],
+    "water": [{ "type": "zweef", "hoogte": 10, "breedte": 30, "snelheid": 0.6 }]
+  },
+  "deeltjes": [
+    { "type": "druppels", "bij": [500, 770], "per_seconde": 6, "richting": 0, "kracht": 1 },
+    { "type": "sterren", "bij": [880, 380], "deel": "figuur", "per_seconde": 1.5 }
+  ],
+  "geluiden": [{ "op": 0.4, "naam": "dier-dolfijn" }, { "op": 3.0, "naam": "bubbels" }, { "op": 5.4, "naam": "dier-dolfijn" }]
+}

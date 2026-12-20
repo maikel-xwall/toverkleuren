@@ -8,6 +8,7 @@ import { button, h } from './dom';
 import { thumbnail } from './thumb';
 import { navigate, type Screen } from './router';
 import { parentGate, holdButton } from './gate';
+import { menuHint } from './hint';
 import { getPage } from '../content/catalog';
 import { isPainted } from '../engine/page';
 import { exportImage } from './export';
@@ -22,7 +23,8 @@ export function homeScreen(): Screen {
     button('rond galerij-knop', icons.images, () => navigate('#/tekeningen'), { label: t.mijnTekeningen }),
     button('rond klein instel-knop', icons.gear, async () => { if (await parentGate()) navigate('#/instellingen'); }, { label: t.instellingen })
   );
-  return { el };
+  const hint = menuHint(el, () => el.querySelector('.spelen'), 2500, 'stem-spelen');
+  return { el, destroy: () => hint.destroy() };
 }
 
 export function themesScreen(): Screen {
@@ -35,7 +37,9 @@ export function themesScreen(): Screen {
   const el = h('div', { class: 'screen kies' },
     h('div', { class: 'kop' }, button('rond', icons.home, () => navigate('#/'), { label: t.thuis })),
     grid);
-  return { el };
+  grid.querySelectorAll<HTMLElement>('.tegel').forEach((b, i) => { b.classList.add('uitnodig'); b.style.animationDelay = (i * 0.45) + 's'; });
+  const hint = menuHint(el, () => grid.querySelector('.tegel'), 4000, 'stem-thema');
+  return { el, destroy: () => hint.destroy() };
 }
 
 export function pagesScreen(themeId: string): Screen {
@@ -52,7 +56,9 @@ export function pagesScreen(themeId: string): Screen {
   }
   el.append(h('div', { class: 'kop' }, button('rond', icons.back, () => navigate('#/themas'), { label: t.terug }),
     h('img', { class: 'kop-tegel', src: th.tile, alt: '' })), grid);
-  return { el };
+  grid.querySelectorAll<HTMLElement>('.plaat').forEach((b, i) => { b.classList.add('uitnodig'); b.style.animationDelay = (i * 0.3) + 's'; });
+  const hint = menuHint(el, () => grid.querySelector('.plaat:not(:has(.ster))') ?? grid.querySelector('.plaat'), 4000, 'stem-plaat');
+  return { el, destroy: () => hint.destroy() };
 }
 
 /** Mijn tekeningen: alle tekeningen waar al in gekleurd is. In oudermodus: opslaan als afbeelding en wissen. */

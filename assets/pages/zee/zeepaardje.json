@@ -1,0 +1,12 @@
+{
+  "titel": "Zeepaardje", "volgorde": 5, "geluid": "dier-zeepaardje", "duur": 7,
+  "figuur": [{ "type": "zweef", "hoogte": 60, "snelheid": 0.45 }, { "type": "wiebel", "hoek": 6, "snelheid": 0.45, "fase": 0.25 }],
+  "delen": {
+    "rugvin": [{ "type": "klapper", "as": "x", "diepte": 0.45, "snelheid": 4 }],
+    "staart": [{ "type": "wiebel", "hoek": 10, "snelheid": 0.9 }],
+    "oog": [{ "type": "knipper", "elke": 2.5 }],
+    "bellen": [{ "type": "zweef", "hoogte": 45, "snelheid": 0.6 }, { "type": "pulseer", "schaal": 0.1, "snelheid": 1.4 }]
+  },
+  "deeltjes": [{ "type": "belletjes", "bij": [740, 285], "deel": "figuur", "per_seconde": 2 }, { "type": "toverstof", "bij": [520, 300], "deel": "figuur", "per_seconde": 2 }],
+  "geluiden": [{ "op": 0.4, "naam": "dier-zeepaardje" }, { "op": 4, "naam": "bubbels" }]
+}

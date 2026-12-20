@@ -14,6 +14,8 @@ const fs = require('fs'); const path = require('path');
   const p = await ctx.newPage();
   const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
   await p.goto(`http://localhost:${port}/`);
+  await p.waitForLoadState('load'); await p.waitForTimeout(500);
+  for (let i = 0; i < 5; i++) { try { await p.evaluate(() => 1); break; } catch { await p.waitForTimeout(800); } }
   await p.evaluate(([k, s]) => localStorage.setItem('toverkleuren:v1:page:' + k, JSON.stringify({ state: s, klaar: false, t: Date.now() })), [`${theme}/${id}`, state]);
   await p.goto(`http://localhost:${port}/#/kleur/${theme}/${id}`);
   await p.waitForTimeout(1800);

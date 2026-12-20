@@ -1,0 +1,13 @@
+{
+  "titel": "Zeeschildpad", "volgorde": 6, "geluid": "dier-zeeschildpad", "duur": 7,
+  "figuur": [{ "type": "zwem", "afstand": 120, "snelheid": 0.13, "deining": 15 }, { "type": "zweef", "hoogte": 20, "snelheid": 0.6 }],
+  "delen": {
+    "vin-voor": [{ "type": "klapper", "hoek": -32, "snelheid": 1.2 }],
+    "vin-voor-achter": [{ "type": "klapper", "hoek": 28, "snelheid": 1.2, "fase": 0.3 }],
+    "vin-achter": [{ "type": "wiebel", "hoek": 14, "snelheid": 1.2 }],
+    "kop": [{ "type": "wiebel", "hoek": 6, "snelheid": 0.7 }],
+    "oog": [{ "type": "knipper", "elke": 2.4 }]
+  },
+  "deeltjes": [{ "type": "belletjes", "bij": [880, 470], "deel": "figuur", "per_seconde": 2 }],
+  "geluiden": [{ "op": 0.4, "naam": "dier-zeeschildpad" }, { "op": 3.8, "naam": "bubbels" }]
+}

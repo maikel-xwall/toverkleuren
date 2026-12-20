@@ -1,0 +1,15 @@
+{
+  "titel": "Octopus", "volgorde": 4, "geluid": "dier-octopus", "duur": 7,
+  "figuur": [{ "type": "zweef", "hoogte": 35, "snelheid": 0.45 }, { "type": "pulseer", "schaal": 0.04, "snelheid": 0.9, "plat": true }],
+  "delen": {
+    "arm-1": [{ "type": "wiebel", "hoek": 14, "snelheid": 1.1, "fase": 0 }],
+    "arm-2": [{ "type": "wiebel", "hoek": 14, "snelheid": 1.1, "fase": 0.17 }],
+    "arm-3": [{ "type": "wiebel", "hoek": 14, "snelheid": 1.1, "fase": 0.33 }],
+    "arm-4": [{ "type": "wiebel", "hoek": 14, "snelheid": 1.1, "fase": 0.5 }],
+    "arm-5": [{ "type": "wiebel", "hoek": 14, "snelheid": 1.1, "fase": 0.67 }],
+    "arm-6": [{ "type": "wiebel", "hoek": 14, "snelheid": 1.1, "fase": 0.83 }],
+    "ogen": [{ "type": "knipper", "elke": 2.3 }]
+  },
+  "deeltjes": [{ "type": "belletjes", "bij": [500, 150], "deel": "figuur", "per_seconde": 2.5 }],
+  "geluiden": [{ "op": 0.4, "naam": "dier-octopus" }, { "op": 4, "naam": "bubbels" }]
+}

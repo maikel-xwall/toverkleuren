@@ -104,6 +104,7 @@ class Sound {
       const buf = await this.load(name);
       if (buf) { const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.sfx); s.start(); return; }
     }
+    if (name.startsWith('stem-')) return; // ingesproken hulpzinnen alleen als er een bestand is
     (SYNTH[name] ?? generic(name))(this.ac, this.sfx, this.ac.currentTime + 0.01);
   }
 
