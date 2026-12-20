@@ -1,0 +1,82 @@
+{
+  "titel": "Dino-eitje",
+  "verhaal": "Krak, krak! Wat zit er in dit ei? Een baby-dino! Alle dino's kwamen uit een ei, net als vogeltjes. Kijk, er liggen nog twee eitjes in het nest. Wie komt daar straks uit?",
+  "volgorde": 6,
+  "geluid": "dino-ei",
+  "duur": 7,
+  "figuur": [
+    {
+      "type": "wiebel",
+      "hoek": 5,
+      "snelheid": 1.4,
+      "tot": 3
+    },
+    {
+      "type": "stuiter",
+      "hoogte": 16,
+      "snelheid": 1.4,
+      "van": 3
+    }
+  ],
+  "delen": {
+    "kop": [
+      {
+        "type": "wiebel",
+        "hoek": 8,
+        "snelheid": 0.9
+      }
+    ],
+    "oog": [
+      {
+        "type": "knipper",
+        "elke": 2
+      }
+    ],
+    "wolk": [
+      {
+        "type": "zweef",
+        "hoogte": 10,
+        "breedte": 30,
+        "snelheid": 0.3
+      }
+    ],
+    "zon": [
+      {
+        "type": "draai",
+        "rondjes": 0.5
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "confetti",
+      "bij": [
+        500,
+        420
+      ],
+      "deel": "figuur",
+      "per_seconde": 3,
+      "van": 2.8,
+      "tot": 4.5
+    },
+    {
+      "type": "sterren",
+      "bij": [
+        500,
+        300
+      ],
+      "deel": "kop",
+      "per_seconde": 1.2
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "dino-ei"
+    },
+    {
+      "op": 2.9,
+      "naam": "dino-ei"
+    }
+  ]
+}

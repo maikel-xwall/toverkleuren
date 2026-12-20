@@ -1,0 +1,83 @@
+{
+  "titel": "Bus",
+  "verhaal": "Hier komt de bus! In de bus is plek voor heel veel mensen. Bij de bushalte stappen ze in en uit. Zie je de kinderen achter de ramen? Ze lachen naar jou. Zwaai jij naar ze?",
+  "volgorde": 6,
+  "geluid": "voertuig-bus",
+  "duur": 7,
+  "figuur": [
+    {
+      "type": "zwem",
+      "afstand": 40,
+      "snelheid": 0.15,
+      "omdraaien": false,
+      "deining": 0
+    },
+    {
+      "type": "stuiter",
+      "hoogte": 8,
+      "snelheid": 3
+    }
+  ],
+  "delen": {
+    "wiel-achter": [
+      {
+        "type": "draai",
+        "rondjes": 4,
+        "van": 0.2,
+        "tot": 6.8
+      }
+    ],
+    "wiel-voor": [
+      {
+        "type": "draai",
+        "rondjes": 4,
+        "van": 0.2,
+        "tot": 6.8
+      }
+    ],
+    "ogen": [
+      {
+        "type": "knipper",
+        "elke": 2.3
+      }
+    ],
+    "wolk": [
+      {
+        "type": "zweef",
+        "hoogte": 8,
+        "breedte": 40,
+        "snelheid": 0.3
+      }
+    ],
+    "wolk-2": [
+      {
+        "type": "zweef",
+        "hoogte": 6,
+        "breedte": 30,
+        "snelheid": 0.35,
+        "fase": 0.5
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "noten",
+      "bij": [
+        500,
+        320
+      ],
+      "deel": "figuur",
+      "per_seconde": 1.5
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "voertuig-bus"
+    },
+    {
+      "op": 3.8,
+      "naam": "voertuig-bus"
+    }
+  ]
+}

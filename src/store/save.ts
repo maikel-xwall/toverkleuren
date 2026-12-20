@@ -3,7 +3,7 @@ import type { PageState } from '../engine/types';
 
 const KEY = 'toverkleuren:v1:';
 export interface SavedPage { state: PageState; klaar: boolean; t: number }
-export interface Settings { muziek: boolean; geluid: boolean; verhaal: boolean }
+export interface Settings { muziek: boolean; geluid: boolean; verhaal: boolean; /** gekozen voorleesstem (voiceURI) */ stem?: string }
 
 function read<T>(k: string): T | null {
   try { const v = localStorage.getItem(KEY + k); return v ? JSON.parse(v) as T : null; } catch { return null; }

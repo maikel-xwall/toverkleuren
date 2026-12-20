@@ -1,0 +1,13 @@
+{
+  "titel": "Dino's",
+  "volgorde": 8,
+  "kleur": "#d2f4e4",
+  "tegel": "tegel.svg",
+  "achtergrond": "achtergrond.svg",
+  "deeltjes": [
+    {
+      "type": "blaadjes",
+      "per_seconde": 0.7
+    }
+  ]
+}

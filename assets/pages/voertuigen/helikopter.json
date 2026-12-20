@@ -1,0 +1,70 @@
+{
+  "titel": "Helikopter",
+  "verhaal": "Wop wop wop! De helikopter heeft een grote rotor op zijn dak. Die draait zo snel dat hij recht omhoog kan vliegen. Hij landt op de grote H. Kun jij rondjes draaien als een rotor?",
+  "volgorde": 5,
+  "geluid": "voertuig-helikopter",
+  "duur": 7,
+  "figuur": [
+    {
+      "type": "zweef",
+      "hoogte": 35,
+      "breedte": 10,
+      "snelheid": 0.35
+    }
+  ],
+  "delen": {
+    "rotor": [
+      {
+        "type": "klapper",
+        "as": "x",
+        "diepte": 0.85,
+        "snelheid": 5
+      }
+    ],
+    "staartrotor": [
+      {
+        "type": "draai",
+        "rondjes": 10,
+        "van": 0.2,
+        "tot": 6.8
+      }
+    ],
+    "ogen": [
+      {
+        "type": "knipper",
+        "elke": 2.3
+      }
+    ],
+    "wolk": [
+      {
+        "type": "zweef",
+        "hoogte": 8,
+        "breedte": 40,
+        "snelheid": 0.3
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "wolkjes",
+      "bij": [
+        520,
+        770
+      ],
+      "deel": "figuur",
+      "per_seconde": 2,
+      "richting": 180,
+      "kracht": 0.6
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "voertuig-helikopter"
+    },
+    {
+      "op": 3.8,
+      "naam": "voertuig-helikopter"
+    }
+  ]
+}

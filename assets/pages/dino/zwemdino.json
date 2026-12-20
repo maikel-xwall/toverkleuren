@@ -1,0 +1,132 @@
+{
+  "titel": "Zwemdino",
+  "verhaal": "Plons! Dit is Bubbel. Bubbel is een zwemmend reptiel uit de tijd van de dino's. Met vier grote vinnen zwemt ze door de zee. Ze komt boven om adem te halen. Kun jij ook zwemmen?",
+  "volgorde": 8,
+  "geluid": "dino-zwemdino",
+  "duur": 7,
+  "figuur": [
+    {
+      "type": "zwem",
+      "afstand": 110,
+      "snelheid": 0.14,
+      "deining": 14
+    }
+  ],
+  "delen": {
+    "vin-voor": [
+      {
+        "type": "klapper",
+        "hoek": 22,
+        "snelheid": 1.4
+      }
+    ],
+    "vin-achter": [
+      {
+        "type": "klapper",
+        "hoek": 22,
+        "snelheid": 1.4,
+        "fase": 0.5
+      }
+    ],
+    "vin-voor-2": [
+      {
+        "type": "klapper",
+        "hoek": -18,
+        "snelheid": 1.4,
+        "fase": 0.25
+      }
+    ],
+    "vin-achter-2": [
+      {
+        "type": "klapper",
+        "hoek": -18,
+        "snelheid": 1.4,
+        "fase": 0.75
+      }
+    ],
+    "nek": [
+      {
+        "type": "wiebel",
+        "hoek": 5,
+        "snelheid": 0.6
+      }
+    ],
+    "oog": [
+      {
+        "type": "knipper",
+        "elke": 2.4
+      }
+    ],
+    "wier": [
+      {
+        "type": "wiebel",
+        "hoek": 8,
+        "snelheid": 0.6
+      }
+    ],
+    "wier-2": [
+      {
+        "type": "wiebel",
+        "hoek": 8,
+        "snelheid": 0.6,
+        "fase": 0.3
+      }
+    ],
+    "wier-3": [
+      {
+        "type": "wiebel",
+        "hoek": 8,
+        "snelheid": 0.6,
+        "fase": 0.6
+      }
+    ],
+    "visje": [
+      {
+        "type": "zweef",
+        "hoogte": 12,
+        "breedte": -40,
+        "snelheid": 0.5
+      }
+    ],
+    "wolk": [
+      {
+        "type": "zweef",
+        "hoogte": 10,
+        "breedte": 30,
+        "snelheid": 0.3
+      }
+    ],
+    "zon": [
+      {
+        "type": "draai",
+        "rondjes": 0.5
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "belletjes",
+      "bij": [
+        790,
+        300
+      ],
+      "deel": "nek",
+      "per_seconde": 3
+    },
+    {
+      "type": "belletjes",
+      "bij": [
+        760,
+        690
+      ],
+      "deel": "visje",
+      "per_seconde": 1
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "dino-zwemdino"
+    }
+  ]
+}

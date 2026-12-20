@@ -1,0 +1,109 @@
+{
+  "titel": "Slaap lekker",
+  "verhaal": "Ssst... Dino Dot is moe. Ze heeft de hele dag gespeeld. Nu slaapt ze onder een groot blad, terwijl de maan en de sterren schijnen. Welterusten, Dot! Kun jij ook heel zachtjes snurken?",
+  "volgorde": 9,
+  "geluid": "dino-slapen",
+  "duur": 7,
+  "figuur": [
+    {
+      "type": "pulseer",
+      "schaal": 0.03,
+      "snelheid": 0.4
+    }
+  ],
+  "delen": {
+    "kop": [
+      {
+        "type": "wiebel",
+        "hoek": 3,
+        "snelheid": 0.4
+      }
+    ],
+    "maan": [
+      {
+        "type": "wiebel",
+        "hoek": 6,
+        "snelheid": 0.3
+      },
+      {
+        "type": "zweef",
+        "hoogte": 10,
+        "snelheid": 0.3
+      }
+    ],
+    "ster-1": [
+      {
+        "type": "pulseer",
+        "schaal": 0.2,
+        "snelheid": 1,
+        "fase": 0.2
+      }
+    ],
+    "ster-2": [
+      {
+        "type": "pulseer",
+        "schaal": 0.2,
+        "snelheid": 1.1,
+        "fase": 0.4
+      }
+    ],
+    "ster-3": [
+      {
+        "type": "pulseer",
+        "schaal": 0.2,
+        "snelheid": 1.2000000000000002,
+        "fase": 0.6000000000000001
+      }
+    ],
+    "ster-4": [
+      {
+        "type": "pulseer",
+        "schaal": 0.2,
+        "snelheid": 1.3,
+        "fase": 0.8
+      }
+    ],
+    "ster-5": [
+      {
+        "type": "pulseer",
+        "schaal": 0.2,
+        "snelheid": 1.4,
+        "fase": 1
+      }
+    ],
+    "wolk": [
+      {
+        "type": "zweef",
+        "hoogte": 6,
+        "breedte": 30,
+        "snelheid": 0.25
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "zzz",
+      "bij": [
+        780,
+        620
+      ],
+      "deel": "kop",
+      "per_seconde": 0.9
+    },
+    {
+      "type": "toverstof",
+      "bij": [
+        180,
+        170
+      ],
+      "deel": "maan",
+      "per_seconde": 1.2
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "dino-slapen"
+    }
+  ]
+}

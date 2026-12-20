@@ -1,0 +1,75 @@
+{
+  "titel": "Vliegtuig",
+  "verhaal": "Zoem, daar vliegt het vliegtuig! De propeller draait heel snel rond. Zo komt het vliegtuig hoog in de lucht, tussen de wolken. Spreid je armen maar wijd. Vlieg jij ook mee?",
+  "volgorde": 4,
+  "geluid": "voertuig-vliegtuig",
+  "duur": 7,
+  "figuur": [
+    {
+      "type": "zweef",
+      "hoogte": 28,
+      "breedte": 30,
+      "snelheid": 0.4
+    },
+    {
+      "type": "wiebel",
+      "hoek": 3,
+      "snelheid": 0.5
+    }
+  ],
+  "delen": {
+    "propeller": [
+      {
+        "type": "draai",
+        "rondjes": 14,
+        "van": 0.2,
+        "tot": 6.8
+      }
+    ],
+    "wolk-1": [
+      {
+        "type": "zweef",
+        "hoogte": 8,
+        "breedte": 50,
+        "snelheid": 0.3
+      }
+    ],
+    "wolk-2": [
+      {
+        "type": "zweef",
+        "hoogte": 8,
+        "breedte": 50,
+        "snelheid": 0.25,
+        "fase": 0.5
+      }
+    ],
+    "ogen": [
+      {
+        "type": "knipper",
+        "elke": 2.3
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "wolkjes",
+      "bij": [
+        110,
+        480
+      ],
+      "deel": "figuur",
+      "per_seconde": 2,
+      "richting": -90
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "voertuig-vliegtuig"
+    },
+    {
+      "op": 3.8,
+      "naam": "voertuig-vliegtuig"
+    }
+  ]
+}

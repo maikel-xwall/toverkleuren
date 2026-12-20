@@ -1,0 +1,95 @@
+{
+  "titel": "Zeilboot",
+  "verhaal": "Ahoi! De zeilboot deint op de golven. De wind blaast in het zeil, en zo vaart de boot vooruit. Op een boot draag je altijd een zwemvest. Kun jij blazen als de wind? Foeoe!",
+  "volgorde": 8,
+  "geluid": "voertuig-boot",
+  "duur": 7,
+  "figuur": [
+    {
+      "type": "zweef",
+      "hoogte": 18,
+      "breedte": 25,
+      "snelheid": 0.45
+    },
+    {
+      "type": "wiebel",
+      "hoek": 4,
+      "snelheid": 0.45
+    }
+  ],
+  "delen": {
+    "vlag": [
+      {
+        "type": "wiebel",
+        "hoek": 12,
+        "snelheid": 2.2
+      }
+    ],
+    "ogen": [
+      {
+        "type": "knipper",
+        "elke": 2.3
+      }
+    ],
+    "visje": [
+      {
+        "type": "stuiter",
+        "hoogte": 90,
+        "snelheid": 0.5
+      }
+    ],
+    "visje-2": [
+      {
+        "type": "zwem",
+        "afstand": 60,
+        "snelheid": 0.25
+      }
+    ],
+    "wolk": [
+      {
+        "type": "zweef",
+        "hoogte": 8,
+        "breedte": 40,
+        "snelheid": 0.3
+      }
+    ],
+    "wolk-2": [
+      {
+        "type": "zweef",
+        "hoogte": 6,
+        "breedte": 30,
+        "snelheid": 0.35,
+        "fase": 0.5
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "belletjes",
+      "bij": [
+        500,
+        850
+      ],
+      "per_seconde": 2
+    },
+    {
+      "type": "druppels",
+      "bij": [
+        150,
+        840
+      ],
+      "deel": "visje",
+      "per_seconde": 2
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "voertuig-boot"
+    },
+    {
+      "op": 3.8,
+      "naam": "voertuig-boot"
+    }
+  ]
+}

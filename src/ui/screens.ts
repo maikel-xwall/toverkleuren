@@ -13,7 +13,7 @@ import { getPage } from '../content/catalog';
 import { isPainted } from '../engine/page';
 import { exportImage } from './export';
 import { settings } from '../store/save';
-import { testStem, zeg } from '../audio/verhaal';
+import { testStem, volgendeStem, zeg } from '../audio/verhaal';
 import { beloning } from '../store/save';
 import { STICKERS, stickerSvg } from '../engine/stickers';
 import { stickerOpen, voortgang } from './beloning';
@@ -40,6 +40,8 @@ export function themesScreen(): Screen {
     b.style.setProperty('--kleur', th.spec.kleur ?? '#fff');
     grid.append(b);
   }
+  // altijd 3 naast elkaar; zoveel rijen als nodig (bij 9 thema's: 3 × 3)
+  grid.style.setProperty('--rijen', String(Math.ceil(allThemes().length / 3)));
   const el = h('div', { class: 'screen kies' },
     h('div', { class: 'kop' }, button('rond', icons.home, () => navigate('#/'), { label: t.thuis })),
     grid);
@@ -145,6 +147,10 @@ export function settingsScreen(): Screen {
           stemInfo.textContent = '…';
           stemInfo.textContent = await testStem();
         }, { label: t.testStem }),
+        button('schakel', `<span class="schakel-icoon">${icons.speaker}</span><span>${t.andereStem}</span>`, async () => {
+          stemInfo.textContent = '…';
+          stemInfo.textContent = await volgendeStem();
+        }, { label: t.andereStem }),
         stemInfo),
       button('schakel', `<span class="schakel-icoon">${icons.images}</span><span>${t.beheren}</span>`, () => navigate('#/tekeningen/ouder'), { label: t.beheren }),
       h('div', { class: 'wis-blok' },

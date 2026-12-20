@@ -1,0 +1,68 @@
+{
+  "titel": "Langnek",
+  "verhaal": "Hap, hap! Dit is Langnek. Met zijn lange nek kan hij bij de hoogste blaadjes in de boom. Langnek eet alleen maar planten, de hele dag door! Wat eet jij het liefst?",
+  "volgorde": 2,
+  "geluid": "dino-brachiosaurus",
+  "duur": 7,
+  "figuur": [
+    {
+      "type": "pulseer",
+      "schaal": 0.015,
+      "snelheid": 0.6
+    }
+  ],
+  "delen": {
+    "nek": [
+      {
+        "type": "wiebel",
+        "hoek": 5,
+        "snelheid": 0.55,
+        "midden": -2
+      }
+    ],
+    "staart": [
+      {
+        "type": "wiebel",
+        "hoek": 12,
+        "snelheid": 0.9
+      }
+    ],
+    "oog": [
+      {
+        "type": "knipper",
+        "elke": 2.6
+      }
+    ],
+    "wolk": [
+      {
+        "type": "zweef",
+        "hoogte": 10,
+        "breedte": 30,
+        "snelheid": 0.3
+      }
+    ],
+    "zon": [
+      {
+        "type": "draai",
+        "rondjes": 0.5
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "blaadjes",
+      "bij": [
+        800,
+        270
+      ],
+      "deel": "nek",
+      "per_seconde": 1.6
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "dino-brachiosaurus"
+    }
+  ]
+}

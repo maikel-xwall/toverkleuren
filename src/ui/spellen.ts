@@ -10,13 +10,11 @@ import { button, bounce, h } from './dom';
 import { navigate, type Screen } from './router';
 import { geefStempel } from './beloning';
 import { menuHint } from './hint';
+import { DIEREN, DOELKLEUREN, GETAL, KLEUR_DINGEN, TEL_DINGEN, TEL_RONDES, een, hoofd } from './spelData';
 
 const RONDES = 5;
-const hoofd = (s: string) => s[0].toUpperCase() + s.slice(1);
-const een = (naam: string) => naam.replace(/^(de|het) /, 'een ');
 const schud = <T>(a: T[]) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const kies = <T>(a: T[]) => a[Math.floor(Math.random() * a.length)];
-const GETAL = ['nul', 'één', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien'];
 
 /* ---------- menu ---------- */
 export function spellenScreen(): Screen {
@@ -112,11 +110,6 @@ export function spelScreen(soort: string): Screen {
 }
 
 /* ---------- 1. kleuren ---------- */
-const DOELKLEUREN = [
-  { naam: 'rood', c: '#ff4d4d' }, { naam: 'oranje', c: '#ff8a3d' }, { naam: 'geel', c: '#ffd23f' }, { naam: 'groen', c: '#2fb36b' },
-  { naam: 'blauw', c: '#2f7fe0' }, { naam: 'paars', c: '#7b5cff' }, { naam: 'roze', c: '#ff6fb5' }, { naam: 'bruin', c: '#8b5a3c' }
-];
-const KLEUR_DINGEN = ['ster', 'hart', 'bloem', 'vlinder', 'ballon', 'vis', 'appel', 'auto', 'kroon', 'cupcake', 'wolk', 'diamant'];
 
 function kleurenSpel(v: Veld) {
   const dingen = schud(KLEUR_DINGEN);
@@ -164,8 +157,6 @@ function kleurenSpel(v: Veld) {
 }
 
 /* ---------- 2. tellen ---------- */
-const TEL_DINGEN = ['ster', 'hart', 'appel', 'vis', 'ballon', 'bloem', 'vlinder', 'auto'];
-const TEL_RONDES = [{ n: 2, afl: 0 }, { n: 3, afl: 0 }, { n: 4, afl: 2 }, { n: 3, afl: 3 }, { n: 5, afl: 3 }];
 
 function telSpel(v: Veld) {
   let ronde = 0;
@@ -225,15 +216,6 @@ function telSpel(v: Veld) {
 }
 
 /* ---------- 3. dierengeluiden ---------- */
-const DIEREN = [
-  { id: 'koe', naam: 'de koe', geluid: 'boe' }, { id: 'varken', naam: 'het varken', geluid: 'knor knor' },
-  { id: 'schaap', naam: 'het schaap', geluid: 'mèèè' }, { id: 'kip', naam: 'de kip', geluid: 'tok tok tok' },
-  { id: 'haan', naam: 'de haan', geluid: 'kukeleku' }, { id: 'eend', naam: 'de eend', geluid: 'kwak kwak' },
-  { id: 'ezel', naam: 'de ezel', geluid: 'ia ia' }, { id: 'hond', naam: 'de hond', geluid: 'woef woef' },
-  { id: 'kat', naam: 'de kat', geluid: 'miauw' }, { id: 'leeuw', naam: 'de leeuw', geluid: 'roaar' },
-  { id: 'olifant', naam: 'de olifant', geluid: 'toeteroe' }, { id: 'aap', naam: 'de aap', geluid: 'oe oe aa aa' },
-  { id: 'slang', naam: 'de slang', geluid: 'sssss' }
-];
 
 function dierenSpel(v: Veld) {
   const volgorde = schud(DIEREN);

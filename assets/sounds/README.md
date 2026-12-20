@@ -119,6 +119,28 @@ Dit geluid klinkt bij de start van het tot leven komen (en waar het animatiebest
 | `dier-mila-papa.mp3` | Fototoestel-klik en gelach |
 | `dier-mila-mama.mp3` | Zacht 'mwah!' kusje |
 | `dier-mila-eekhoorn.mp3` | Ritselende blaadjes en een piepje |
+| **Voertuigen** (naam = `voertuig-<kleurplaat>`) | |
+| `voertuig-brandweerauto.mp3` | Sirene 'tatoe-tata' + waterspuit |
+| `voertuig-politieauto.mp3` | Korte politiesirene + vrolijk motortje |
+| `voertuig-trein.mp3` | Tsjoek-tsjoek + fluit 'tuut tuut' |
+| `voertuig-vliegtuig.mp3` | Zoemende propeller die voorbij vliegt |
+| `voertuig-helikopter.mp3` | Wop-wop-wop van de rotor |
+| `voertuig-bus.mp3` | Toeter + deuren die 'pssst' opengaan |
+| `voertuig-graafmachine.mp3` | Brommende motor + zand dat valt |
+| `voertuig-boot.mp3` | Golfjes, wind in het zeil, scheepstoeter |
+| `voertuig-raket.mp3` | Aftellen-piepjes + 'woesj' van de lancering |
+| `voertuig-fiets.mp3` | Fietsbel 'tring tring' + zoevende wielen |
+| **Dino's** (naam = `dino-<kleurplaat>`) | |
+| `dino-trex.mp3` | Klein, grappig 'roaaar!' met gestamp |
+| `dino-brachiosaurus.mp3` | Ritselende blaadjes en smakkend gekauw |
+| `dino-triceratops.mp3` | Vrolijk gesnuif en drie 'tok-tok-tok'-tikjes |
+| `dino-stegosaurus.mp3` | Zware, blije stapjes 'boem-boem' |
+| `dino-pterodactylus.mp3` | Grote vleugelslagen en een hoog kreetje |
+| `dino-ei.mp3` | Krakend eitje 'krak-krak' + piepje |
+| `dino-vulkaan.mp3` | Zacht borrelend 'blub-blub' en 'poef!' |
+| `dino-zwemdino.mp3` | Plons en opborrelende belletjes |
+| `dino-slapen.mp3` | Zacht snurken en krekeltjes |
+| `dino-familie.mp3` | Lief gebrom van mama en een piepje van de baby |
 
 De namen voor fase 3 kunnen nog licht veranderen; deze lijst wordt dan bijgewerkt.
 

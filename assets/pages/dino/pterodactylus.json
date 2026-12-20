@@ -1,0 +1,85 @@
+{
+  "titel": "Vliegende dino",
+  "verhaal": "Kijk, wie vliegt daar? Dit is Ptero. Ptero is geen dino, maar een vliegend reptiel uit de tijd van de dino's. Met zijn grote vleugels zweeft hij door de lucht. Fladder jij mee?",
+  "volgorde": 5,
+  "geluid": "dino-pterodactylus",
+  "duur": 7,
+  "figuur": [
+    {
+      "type": "zweef",
+      "hoogte": 36,
+      "breedte": 70,
+      "snelheid": 0.4
+    }
+  ],
+  "delen": {
+    "vleugel-links": [
+      {
+        "type": "klapper",
+        "hoek": 28,
+        "snelheid": 2.2
+      }
+    ],
+    "vleugel-rechts": [
+      {
+        "type": "klapper",
+        "hoek": -28,
+        "snelheid": 2.2
+      }
+    ],
+    "kop": [
+      {
+        "type": "wiebel",
+        "hoek": 6,
+        "snelheid": 0.8
+      }
+    ],
+    "oog": [
+      {
+        "type": "knipper",
+        "elke": 2.2
+      }
+    ],
+    "wolk": [
+      {
+        "type": "zweef",
+        "hoogte": 10,
+        "breedte": 30,
+        "snelheid": 0.3
+      }
+    ],
+    "wolk-2": [
+      {
+        "type": "zweef",
+        "hoogte": 8,
+        "breedte": -30,
+        "snelheid": 0.35
+      }
+    ],
+    "zon": [
+      {
+        "type": "draai",
+        "rondjes": 0.5
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "wolkjes",
+      "bij": [
+        500,
+        520
+      ],
+      "deel": "figuur",
+      "per_seconde": 1.2,
+      "richting": 180,
+      "kracht": 0.6
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "dino-pterodactylus"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "titel": "Brandweerauto",
+  "verhaal": "Tatoe-tata, tatoe-tata! Daar komt de brandweerauto. De brandweer blust brand met water uit de lange slang. Met de hoge ladder helpen ze mensen naar beneden. Kun jij de sirene nadoen? Tatoe-tata!",
+  "volgorde": 1,
+  "geluid": "voertuig-brandweerauto",
+  "duur": 7,
+  "figuur": [
+    {
+      "type": "zwem",
+      "afstand": 40,
+      "snelheid": 0.15,
+      "omdraaien": false,
+      "deining": 0
+    },
+    {
+      "type": "stuiter",
+      "hoogte": 8,
+      "snelheid": 3
+    }
+  ],
+  "delen": {
+    "wiel-achter": [
+      {
+        "type": "draai",
+        "rondjes": 4,
+        "van": 0.2,
+        "tot": 6.8
+      }
+    ],
+    "wiel-voor": [
+      {
+        "type": "draai",
+        "rondjes": 4,
+        "van": 0.2,
+        "tot": 6.8
+      }
+    ],
+    "zwaailicht": [
+      {
+        "type": "pulseer",
+        "schaal": 0.18,
+        "snelheid": 3
+      }
+    ],
+    "ladder": [
+      {
+        "type": "wiebel",
+        "hoek": 3,
+        "snelheid": 0.8
+      }
+    ],
+    "spuit": [
+      {
+        "type": "wiebel",
+        "hoek": 8,
+        "snelheid": 1.2
+      }
+    ],
+    "ogen": [
+      {
+        "type": "knipper",
+        "elke": 2.3
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "druppels",
+      "bij": [
+        722,
+        595
+      ],
+      "deel": "spuit",
+      "per_seconde": 10,
+      "richting": 35,
+      "kracht": 1.4
+    },
+    {
+      "type": "sterren",
+      "bij": [
+        790,
+        280
+      ],
+      "deel": "zwaailicht",
+      "per_seconde": 2
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "voertuig-brandweerauto"
+    },
+    {
+      "op": 3.8,
+      "naam": "voertuig-brandweerauto"
+    }
+  ]
+}

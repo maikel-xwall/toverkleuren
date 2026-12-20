@@ -1,0 +1,74 @@
+{
+  "titel": "Triceratops",
+  "verhaal": "Dit is Tri, de triceratops. Zijn naam betekent: gezicht met drie hoorns! Tel je mee? Eén, twee, drie! Achter zijn kop zit een grote, ronde kraag. Kun jij zijn hoorns aanwijzen?",
+  "volgorde": 3,
+  "geluid": "dino-triceratops",
+  "duur": 7,
+  "figuur": [
+    {
+      "type": "zwem",
+      "afstand": 40,
+      "snelheid": 0.18,
+      "omdraaien": false,
+      "deining": 8
+    }
+  ],
+  "delen": {
+    "kop": [
+      {
+        "type": "wiebel",
+        "hoek": 7,
+        "snelheid": 0.9
+      }
+    ],
+    "staart": [
+      {
+        "type": "wiebel",
+        "hoek": 14,
+        "snelheid": 1.2
+      }
+    ],
+    "oog": [
+      {
+        "type": "knipper",
+        "elke": 2.3
+      }
+    ],
+    "wolk": [
+      {
+        "type": "zweef",
+        "hoogte": 10,
+        "breedte": 30,
+        "snelheid": 0.3
+      }
+    ],
+    "zon": [
+      {
+        "type": "draai",
+        "rondjes": 0.5
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "sterren",
+      "bij": [
+        740,
+        380
+      ],
+      "deel": "kop",
+      "per_seconde": 1.6,
+      "van": 0.8
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "dino-triceratops"
+    },
+    {
+      "op": 3.8,
+      "naam": "dino-triceratops"
+    }
+  ]
+}

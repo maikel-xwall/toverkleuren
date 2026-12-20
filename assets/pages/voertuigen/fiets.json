@@ -1,0 +1,90 @@
+{
+  "titel": "Fiets",
+  "verhaal": "Tring tring! Hier is de fiets met een mandje vol bloemen. De fiets heeft twee wielen. Trap met je voeten, dan draaien de wielen rond. Op de fiets draag je een helm. Heb jij een helm?",
+  "volgorde": 10,
+  "geluid": "voertuig-fiets",
+  "duur": 7,
+  "figuur": [
+    {
+      "type": "zwem",
+      "afstand": 40,
+      "snelheid": 0.15,
+      "omdraaien": false,
+      "deining": 0
+    },
+    {
+      "type": "stuiter",
+      "hoogte": 8,
+      "snelheid": 3
+    }
+  ],
+  "delen": {
+    "wiel-achter": [
+      {
+        "type": "draai",
+        "rondjes": 4,
+        "van": 0.2,
+        "tot": 6.8
+      }
+    ],
+    "wiel-voor": [
+      {
+        "type": "draai",
+        "rondjes": 4,
+        "van": 0.2,
+        "tot": 6.8
+      }
+    ],
+    "trapper": [
+      {
+        "type": "draai",
+        "rondjes": 3,
+        "van": 0.2,
+        "tot": 6.8
+      }
+    ],
+    "bel": [
+      {
+        "type": "wiebel",
+        "hoek": 15,
+        "snelheid": 4
+      }
+    ],
+    "ogen": [
+      {
+        "type": "knipper",
+        "elke": 2.3
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "blaadjes",
+      "bij": [
+        815,
+        250
+      ],
+      "deel": "figuur",
+      "per_seconde": 1.5
+    },
+    {
+      "type": "noten",
+      "bij": [
+        640,
+        270
+      ],
+      "deel": "figuur",
+      "per_seconde": 1
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "voertuig-fiets"
+    },
+    {
+      "op": 3.8,
+      "naam": "voertuig-fiets"
+    }
+  ]
+}

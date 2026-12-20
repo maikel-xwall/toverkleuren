@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <style>
+    .vt-wolk { animation: vt-wolk 11s ease-in-out infinite alternate; }
+    .vt-wolk.b { animation-duration: 14s; animation-delay: -6s; }
+    .vt-zon { transform-box: fill-box; transform-origin: 50% 50%; animation: vt-zon 20s linear infinite; }
+    .vt-boom { transform-box: fill-box; transform-origin: 50% 100%; animation: vt-boom 3.2s ease-in-out infinite alternate; }
+    .vt-boom.b { animation-delay: -1.6s; }
+    .vt-ballon { transform-box: fill-box; transform-origin: 50% 100%; animation: vt-ballon 4.5s ease-in-out infinite alternate; }
+    .vt-licht { animation: vt-licht 4s steps(1) infinite; }
+    @keyframes vt-wolk { from { transform: translateX(-60px); } to { transform: translateX(60px); } }
+    @keyframes vt-zon { to { transform: rotate(360deg); } }
+    @keyframes vt-boom { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+    @keyframes vt-ballon { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-30px) rotate(3deg); } }
+    @keyframes vt-licht { 0% { fill: #ff5a5a; } 45% { fill: #ffd23f; } 55% { fill: #7fd36b; } }
+  </style>
+  <defs>
+    <linearGradient id="vt-lucht" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fd6ff"/>
+      <stop offset="0.6" stop-color="#d6efff"/>
+      <stop offset="1" stop-color="#f4fbff"/>
+    </linearGradient>
+  </defs>
+  <rect x="-200" y="-100" width="2000" height="1200" fill="url(#vt-lucht)"/>
+  <g class="vt-zon" stroke="#2b2233" stroke-width="5">
+    <circle cx="1400" cy="150" r="70" fill="#ffe45c"/>
+    <g fill="#ffb03c"><ellipse cx="1400" cy="50" rx="12" ry="22"/><ellipse cx="1400" cy="250" rx="12" ry="22"/><ellipse cx="1300" cy="150" rx="22" ry="12"/><ellipse cx="1500" cy="150" rx="22" ry="12"/></g>
+  </g>
+  <g fill="#ffffff" opacity=".92">
+    <g class="vt-wolk"><circle cx="300" cy="200" r="55"/><circle cx="365" cy="172" r="70"/><circle cx="435" cy="202" r="50"/><rect x="300" y="200" width="135" height="55" rx="27"/></g>
+    <g class="vt-wolk b"><circle cx="950" cy="130" r="45"/><circle cx="1005" cy="105" r="60"/><circle cx="1065" cy="135" r="42"/><rect x="950" y="130" width="115" height="47" rx="23"/></g>
+  </g>
+  <g class="vt-ballon" stroke="#2b2233" stroke-width="5" stroke-linejoin="round">
+    <path fill="none" d="M150 470 q-12 50 4 110"/>
+    <ellipse cx="150" cy="410" rx="48" ry="60" fill="#ff8cc6"/>
+  </g>
+  <!-- heuvels -->
+  <path fill="#c4efa8" d="M-200 640 Q200 520 600 610 T1400 580 T1800 600 V1200 H-200Z"/>
+  <!-- huisjes in de verte -->
+  <g stroke="#2b2233" stroke-width="5" stroke-linejoin="round">
+    <rect x="520" y="560" width="110" height="110" fill="#ffe3a3"/><path d="M505 565 L575 500 L645 565Z" fill="#ff8c6b"/><rect x="555" y="595" width="40" height="40" fill="#bfe9ff"/>
+    <rect x="660" y="580" width="90" height="90" fill="#ffc2e2"/><path d="M648 585 L705 530 L762 585Z" fill="#c79bff"/><rect x="688" y="610" width="34" height="34" fill="#bfe9ff"/>
+    <rect x="1000" y="570" width="100" height="100" fill="#d6f0ff"/><path d="M988 575 L1050 515 L1112 575Z" fill="#ffb03c"/><rect x="1032" y="600" width="36" height="36" fill="#fff59e"/>
+  </g>
+  <g stroke="#2b2233" stroke-width="5">
+    <g class="vt-boom"><rect x="378" y="600" width="24" height="80" fill="#b07a4a"/><circle cx="390" cy="580" r="50" fill="#7fd36b"/></g>
+    <g class="vt-boom b"><rect x="1218" y="590" width="24" height="90" fill="#b07a4a"/><circle cx="1230" cy="565" r="55" fill="#7fd36b"/></g>
+    <!-- stoplicht -->
+    <rect x="1340" y="600" width="16" height="140" fill="#9a94a8"/>
+    <rect x="1318" y="520" width="60" height="110" rx="16" fill="#4a4458"/>
+    <circle class="vt-licht" cx="1348" cy="575" r="20" fill="#ff5a5a"/>
+  </g>
+  <!-- gras en weg -->
+  <path fill="#a6e07c" d="M-200 690 Q300 650 800 680 T1800 670 V1200 H-200Z"/>
+  <rect x="-200" y="760" width="2000" height="440" fill="#b5afc4"/>
+  <rect x="-200" y="750" width="2000" height="18" fill="#e8e4f0"/>
+  <g fill="#ffffff"><rect x="-100" y="860" width="140" height="18" rx="9"/><rect x="200" y="860" width="140" height="18" rx="9"/><rect x="500" y="860" width="140" height="18" rx="9"/><rect x="800" y="860" width="140" height="18" rx="9"/><rect x="1100" y="860" width="140" height="18" rx="9"/><rect x="1400" y="860" width="140" height="18" rx="9"/><rect x="1700" y="860" width="140" height="18" rx="9"/></g>
+</svg>

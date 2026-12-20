@@ -1,0 +1,54 @@
+// Alle zinnen die de app hardop kan zeggen. Alleen voor tools/stem/maak.mjs (niet in de app zelf geladen):
+// die neemt ze vooraf op met een natuurlijke stem. Pas je een zin in de app aan? Draai dan het script opnieuw;
+// zinnen zonder opname leest de stem van het apparaat voor, dus er gaat niets stuk.
+import { t } from '../i18n/nl';
+import { STICKERS } from '../engine/stickers';
+import { KLEUREN, PATRONEN } from '../ui/palette';
+import { DIEREN, DOELKLEUREN, GETAL, KLEUR_DINGEN, TEL_DINGEN, TEL_RONDES, een, hoofd } from '../ui/spelData';
+import { stickerById } from '../engine/stickers';
+import { TESTZIN, zinnen } from './zinnen';
+
+export function alleZinnen(): string[] {
+  const out = new Set<string>();
+  const add = (tekst: string) => { for (const z of zinnen(tekst)) out.add(z); };
+
+  add(TESTZIN);
+  // verhaaltjes
+  const paginas = import.meta.glob('/assets/pages/*/*.json', { eager: true, import: 'default' }) as Record<string, { verhaal?: string }>;
+  for (const [p, d] of Object.entries(paginas)) if (!p.endsWith('theme.json') && d.verhaal) add(d.verhaal);
+  // "Wauw, jij koos veel rood!"
+  for (const k of KLEUREN) if (k.naam !== 'wit' && !k.naam.startsWith('huidskleur')) add(t.kleurZin(k.naam));
+  for (const n of ['glitter', 'regenboogkleuren', ...PATRONEN]) add(t.kleurZin(n));
+
+  // beloningen en stickers
+  add(t.stickerOpSlot); add(t.cadeauZin); add(t.nieuweStickers); add(t.spelKlaar);
+  for (let n = 1; n <= 150; n++) add(t.boekjeZin(n));
+  for (const s of STICKERS) add(s.naam.replace(/^./, c => c.toUpperCase()) + '!');
+
+  // kleurenspel
+  for (const id of KLEUR_DINGEN) {
+    const ding = stickerById.get(id)!;
+    for (const k of DOELKLEUREN) {
+      add(`Maak ${ding.naam} ${k.naam}!`);
+      add(`Ja! ${hoofd(ding.naam)} is ${k.naam}!`);
+      add(`Dat is ${k.naam}. Kies ${k.naam}!`);
+    }
+  }
+  // telspel
+  const maxN = Math.max(...TEL_RONDES.map(r => r.n + r.afl));
+  for (let i = 1; i <= maxN; i++) add(`${hoofd(GETAL[i])}!`);
+  for (const id of TEL_DINGEN) {
+    const d = stickerById.get(id)!;
+    add(`Tik op alle ${d.meer}! Tel je mee?`);
+    add(`Dat is ${een(d.naam)}.`);
+    for (const r of TEL_RONDES) add(`${hoofd(GETAL[r.n])} ${r.n === 1 ? d.naam.replace(/^(de|het) /, '') : d.meer}! Goed zo!`);
+  }
+  // dierenspel
+  add('Welk dier hoor je?');
+  for (const d of DIEREN) {
+    add(`Wie zegt: ${d.geluid}?`);
+    add(`Ja! ${hoofd(d.naam)} zegt ${d.geluid}!`);
+    add(`Dat is ${d.naam}. ${hoofd(d.naam)} zegt ${d.geluid}.`);
+  }
+  return [...out];
+}

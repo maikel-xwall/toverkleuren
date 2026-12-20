@@ -1,0 +1,115 @@
+{
+  "titel": "Raket",
+  "verhaal": "Drie, twee, een... lancering! De raket vliegt met een grote vlam de ruimte in. Daar is het donker en zie je de sterren en de maan. Tel jij mee af? Drie, twee, een, woesj!",
+  "volgorde": 9,
+  "geluid": "voertuig-raket",
+  "duur": 7,
+  "figuur": [
+    {
+      "type": "zweef",
+      "hoogte": 30,
+      "breedte": 8,
+      "snelheid": 0.5
+    },
+    {
+      "type": "wiebel",
+      "hoek": 2,
+      "snelheid": 1
+    }
+  ],
+  "delen": {
+    "vlam": [
+      {
+        "type": "pulseer",
+        "schaal": 0.15,
+        "snelheid": 5
+      }
+    ],
+    "ogen": [
+      {
+        "type": "knipper",
+        "elke": 2.3
+      }
+    ],
+    "ster-1": [
+      {
+        "type": "pulseer",
+        "schaal": 0.2,
+        "snelheid": 0.9,
+        "fase": 0.15
+      }
+    ],
+    "ster-2": [
+      {
+        "type": "pulseer",
+        "schaal": 0.2,
+        "snelheid": 0.9,
+        "fase": 0.3
+      }
+    ],
+    "ster-3": [
+      {
+        "type": "pulseer",
+        "schaal": 0.2,
+        "snelheid": 0.9,
+        "fase": 0.44999999999999996
+      }
+    ],
+    "ster-4": [
+      {
+        "type": "pulseer",
+        "schaal": 0.2,
+        "snelheid": 0.9,
+        "fase": 0.6
+      }
+    ],
+    "ster-5": [
+      {
+        "type": "pulseer",
+        "schaal": 0.2,
+        "snelheid": 0.9,
+        "fase": 0.75
+      }
+    ],
+    "ster-6": [
+      {
+        "type": "pulseer",
+        "schaal": 0.2,
+        "snelheid": 0.9,
+        "fase": 0.8999999999999999
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "sterren",
+      "bij": [
+        500,
+        940
+      ],
+      "deel": "vlam",
+      "per_seconde": 5,
+      "richting": 180
+    },
+    {
+      "type": "toverstof",
+      "bij": [
+        500,
+        900
+      ],
+      "deel": "figuur",
+      "per_seconde": 3,
+      "richting": 180
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "voertuig-raket"
+    },
+    {
+      "op": 3.8,
+      "naam": "voertuig-raket"
+    }
+  ]
+}

@@ -39,6 +39,7 @@ export const t = {
   versie: 'Versie',
   verhaal: 'Verhaaltje voorlezen',
   testStem: 'Stem testen',
+  andereStem: 'Reservestem van het apparaat',
   kleurZin: (kleur: string) => `Wauw, jij koos veel ${kleur}!`,
   stickers: 'Stickers',
   stickerOpSlot: 'Deze sticker zit nog in een cadeautje. Maak meer tekeningen af!',

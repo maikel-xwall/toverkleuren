@@ -1,0 +1,8 @@
+{
+  "titel": "Voertuigen",
+  "volgorde": 7,
+  "kleur": "#cfe9ff",
+  "tegel": "tegel.svg",
+  "achtergrond": "achtergrond.svg",
+  "deeltjes": [{ "type": "wolkjes", "per_seconde": 0.5 }]
+}

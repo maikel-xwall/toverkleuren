@@ -1,0 +1,80 @@
+// Neemt alle zinnen van de app op met een natuurlijke (neurale) Nederlandse stem, zodat het voorlezen
+// menselijker klinkt dan de standaardstem van het apparaat. Alles gebeurt vooraf; de app speelt alleen mp3's af.
+//
+//   pip install piper-tts                       (eenmalig; ffmpeg moet ook geïnstalleerd zijn)
+//   node tools/stem/maak.mjs --model <stem.onnx> [--spreker 0] [--tempo 1.1] [--opnieuw]
+//
+// Stemmen: https://huggingface.co/rhasspy/piper-voices (map nl/). Zie tools/stem/README.md.
+// Schrijft public/stem/<code>.mp3 (één bestand per zin), src/audio/stem-index.json
+// en de hulpzinnen assets/sounds/stem-*.mp3.
+import { createServer } from 'vite';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
+const model = arg('model');
+if (!model) { console.error('Geef een stem op: --model <pad naar .onnx>'); process.exit(1); }
+const spreker = arg('spreker', '0'), tempo = arg('tempo', '1.1');
+const stemNaam = `${path.basename(model, '.onnx')}#${spreker}@${tempo}`;
+
+// Zelfde code als zinCode() in src/audio/verhaal.ts
+function zinCode(zin) {
+  const s = zin.trim().replace(/\s+/g, ' ');
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return (h >>> 0).toString(36);
+}
+// Uitspraakhulpjes: wat er gezegd wordt mag iets anders zijn dan wat er als ondertitel staat.
+const uitspraak = z => z
+  .replace(/mèèè/g, 'mèh èh èh')
+  .replace(/sssss/g, 'sss sss')
+  .replace(/roaar/g, 'roaaar')
+  .replace(/\bia ia\b/g, 'ie-aa, ie-aa');
+
+// Hulpzinnen bij het wijzende handje (zie assets/sounds/README.md)
+const HULP = {
+  'stem-spelen': 'Tik op de groene knop om te spelen!',
+  'stem-thema': 'Kies maar een plaatje!',
+  'stem-plaat': 'Welke wil jij kleuren?',
+  'stem-kleur': 'Kies een kleur, en tik op de tekening!',
+  'stem-vinkje': 'Klaar? Tik op het groene vinkje!'
+};
+
+const server = await createServer({ root, server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
+const { alleZinnen } = await server.ssrLoadModule('/src/audio/alleZinnen.ts');
+const zinnen = alleZinnen();
+await server.close();
+
+const uit = path.join(root, 'public/stem');
+fs.mkdirSync(uit, { recursive: true });
+const indexPad = path.join(root, 'src/audio/stem-index.json');
+const oud = fs.existsSync(indexPad) ? JSON.parse(fs.readFileSync(indexPad, 'utf8')) : { stem: '' };
+const opnieuw = process.argv.includes('--opnieuw') || oud.stem !== stemNaam;
+
+const items = zinnen.map(z => ({ code: zinCode(z), tekst: uitspraak(z), doel: path.join(uit, zinCode(z) + '.mp3') }));
+for (const [naam, tekst] of Object.entries(HULP)) items.push({ code: naam, tekst, doel: path.join(root, 'assets/sounds', naam + '.mp3') });
+const te_doen = items.filter(it => opnieuw || !fs.existsSync(it.doel));
+console.log(`${zinnen.length} zinnen, ${te_doen.length} op te nemen met ${stemNaam}`);
+
+if (te_doen.length) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'stem-'));
+  fs.writeFileSync(path.join(tmp, 'lijst.json'), JSON.stringify(te_doen));
+  execFileSync('python3', [path.join(root, 'tools/stem/piper_maak.py'), path.join(tmp, 'lijst.json'), tmp, model, spreker, tempo], { stdio: 'inherit' });
+  // stilte aan begin en eind weg (dan sluiten zinnen mooi aan), mono mp3 met een lage bitrate: spraak blijft helder
+  const stilte = 'silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse,apad=pad_dur=0.06';
+  for (const it of te_doen) {
+    execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', path.join(tmp, it.code + '.wav'), '-af', stilte, '-ac', '1', '-ar', '22050', '-b:a', '32k', it.doel]);
+  }
+  fs.rmSync(tmp, { recursive: true, force: true });
+}
+
+// opruimen: opnames van zinnen die niet meer bestaan
+const codes = new Set(items.map(i => i.code));
+for (const f of fs.readdirSync(uit)) if (f.endsWith('.mp3') && !codes.has(f.slice(0, -4))) fs.rmSync(path.join(uit, f));
+const lijst = zinnen.map(zinCode).sort();
+fs.writeFileSync(indexPad, JSON.stringify({ stem: stemNaam, zinnen: lijst }) + '\n');
+console.log(`Klaar: ${lijst.length} opnames in public/stem`);

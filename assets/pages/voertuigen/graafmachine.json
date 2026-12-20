@@ -1,0 +1,107 @@
+{
+  "titel": "Graafmachine",
+  "verhaal": "Kijk eens wat een sterke graafmachine! Met zijn lange arm schept hij zand. Zo maakt hij een gat in de grond, voor een nieuw huis. Hij rijdt op rupsbanden. Wat zou jij graven?",
+  "volgorde": 7,
+  "geluid": "voertuig-graafmachine",
+  "duur": 7,
+  "figuur": [
+    {
+      "type": "wiebel",
+      "hoek": 1.2,
+      "snelheid": 2
+    },
+    {
+      "type": "stuiter",
+      "hoogte": 5,
+      "snelheid": 2
+    }
+  ],
+  "delen": {
+    "arm": [
+      {
+        "type": "wiebel",
+        "hoek": 12,
+        "midden": -4,
+        "snelheid": 0.6
+      }
+    ],
+    "bak": [
+      {
+        "type": "wiebel",
+        "hoek": 18,
+        "snelheid": 0.6,
+        "fase": 0.25
+      }
+    ],
+    "rol-1": [
+      {
+        "type": "draai",
+        "rondjes": 2,
+        "van": 0.2,
+        "tot": 6.8
+      }
+    ],
+    "rol-2": [
+      {
+        "type": "draai",
+        "rondjes": 2,
+        "van": 0.2,
+        "tot": 6.8
+      }
+    ],
+    "rol-3": [
+      {
+        "type": "draai",
+        "rondjes": 2,
+        "van": 0.2,
+        "tot": 6.8
+      }
+    ],
+    "rol-4": [
+      {
+        "type": "draai",
+        "rondjes": 2,
+        "van": 0.2,
+        "tot": 6.8
+      }
+    ],
+    "ogen": [
+      {
+        "type": "knipper",
+        "elke": 2.3
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "wolkjes",
+      "bij": [
+        168,
+        365
+      ],
+      "deel": "figuur",
+      "per_seconde": 1.5,
+      "richting": -20
+    },
+    {
+      "type": "blaadjes",
+      "bij": [
+        860,
+        720
+      ],
+      "deel": "bak",
+      "per_seconde": 2,
+      "richting": 160
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "voertuig-graafmachine"
+    },
+    {
+      "op": 3.8,
+      "naam": "voertuig-graafmachine"
+    }
+  ]
+}

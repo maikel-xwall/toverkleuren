@@ -4,25 +4,58 @@
 // 3. Geen Nederlandse stem of geluid uit? Dan alleen ondertitels, in leestempo.
 import { settings } from '../store/save';
 import { sound } from './sound';
+import stemIndex from './stem-index.json';
+import { TESTZIN, zinnen } from './zinnen';
+export { TESTZIN };
+
+// Ingesproken zinnen (een natuurlijke neurale stem, vooraf opgenomen): public/stem/<code>.mp3.
+// Zinnen zonder opname leest de stem van het apparaat voor.
+const opgenomen = new Set<string>(stemIndex.zinnen);
+/** Vaste code per zin (FNV-1a), dezelfde als in tools/stem/maak.mjs. */
+export function zinCode(zin: string): string {
+  const s = zin.trim().replace(/\s+/g, ' ');
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return (h >>> 0).toString(36);
+}
+const opname = (zin: string) => { const c = zinCode(zin); return opgenomen.has(c) ? `stem/${c}.mp3` : null; };
 
 export interface Verteller { klaar: Promise<void>; stop(): void }
 
 const synth: SpeechSynthesis | undefined = typeof speechSynthesis !== 'undefined' ? speechSynthesis : undefined;
 
-export function zinnen(tekst: string): string[] {
-  return (tekst.match(/[^.!?]+[.!?]*/g) ?? []).map(z => z.trim()).filter(Boolean);
+export { zinnen };
+
+// Hoe "menselijk" een stem meestal klinkt: neurale/natuurlijke stemmen eerst, robotachtige nieuwigheidsstemmen achteraan.
+const stemScore = (v: SpeechSynthesisVoice) =>
+  (v.lang.toLowerCase().replace('_', '-').includes('nl-nl') ? 2 : 0) +
+  (/natural|neural|online|premium|enhanced|verbeterd|siri/i.test(v.name) ? 8 : 0) +
+  (/google/i.test(v.name) ? 4 : 0) +
+  (/eloquence|eddy|flo\b|grandma|grandpa|oma|opa|reed|rocko|sandy|shelley|espeak|compact/i.test(v.name) ? -10 : 0);
+
+/** Alle Nederlandse stemmen op dit apparaat, de natuurlijkst klinkende eerst. */
+export function nlStemmen(): SpeechSynthesisVoice[] {
+  if (!synth) return [];
+  return synth.getVoices()
+    .filter(v => v.lang.replace('_', '-').toLowerCase().startsWith('nl'))
+    .sort((a, b) => stemScore(b) - stemScore(a));
 }
 
 function nlStem(): SpeechSynthesisVoice | null | undefined {
   if (!synth) return null;
-  const all = synth.getVoices();
-  if (!all.length) return undefined; // nog niet geladen: laat de browser zelf kiezen met lang=nl-NL
-  const nl = all.filter(v => v.lang.replace('_', '-').toLowerCase().startsWith('nl'));
+  if (!synth.getVoices().length) return undefined; // nog niet geladen: laat de browser zelf kiezen met lang=nl-NL
+  const nl = nlStemmen();
   if (!nl.length) return null;
-  const score = (v: SpeechSynthesisVoice) =>
-    (v.lang.toLowerCase().includes('nl-nl') ? 4 : 0) + (v.localService ? 2 : 0) +
-    (/premium|enhanced|siri|google|neural|natural/i.test(v.name) ? 3 : 0);
-  return nl.sort((a, b) => score(b) - score(a))[0];
+  const gekozen = settings.get().stem;
+  return nl.find(v => v.voiceURI === gekozen) ?? nl[0];
+}
+
+// Rustig tempo en de natuurlijke toonhoogte van de stem: een verhoogde toon klinkt al snel als een robot.
+const TEMPO = 0.9, TOON = 1.0;
+function stel(u: SpeechSynthesisUtterance, stem: SpeechSynthesisVoice | null | undefined) {
+  u.lang = stem?.lang ?? 'nl-NL';
+  if (stem) u.voice = stem;
+  u.rate = TEMPO; u.pitch = TOON;
 }
 synth?.addEventListener?.('voiceschanged', () => synth.getVoices());
 synth?.getVoices();
@@ -40,19 +73,36 @@ function stemmenGeladen(ms = 1500): Promise<void> {
 const lopend = new Set<SpeechSynthesisUtterance>();
 
 /** Voor de ouders: laat de stem iets zeggen en vertel welke stem gevonden is. */
-export async function testStem(): Promise<string> {
+
+export async function testStem(apparaat = false): Promise<string> {
+  if (!apparaat && zinnen(TESTZIN).every(z => opname(z))) {
+    await zeg(TESTZIN);
+    return 'Stem: natuurlijke voorleesstem (zit in de app, werkt ook offline).';
+  }
   if (!synth) return 'Deze browser kan niet voorlezen.';
   // direct vanuit de tik spreken (anders blokkeert de browser het)
-  const u = new SpeechSynthesisUtterance('Hallo! Ik lees de verhaaltjes voor.');
-  u.lang = 'nl-NL'; u.rate = 0.92; u.pitch = 1.15;
-  const stem0 = nlStem(); if (stem0) { u.voice = stem0; u.lang = stem0.lang; }
+  const u = new SpeechSynthesisUtterance(TESTZIN);
+  stel(u, nlStem());
+  if (synth.speaking || synth.pending) synth.cancel();
   lopend.add(u); u.onend = u.onerror = () => lopend.delete(u);
   synth.speak(u);
   await stemmenGeladen();
   const stem = nlStem();
-  if (stem) return `Stem: ${stem.name}`;
+  if (stem) { const n = nlStemmen().length; return `Stem: ${stem.name}${n > 1 ? ` (${nlStemmen().indexOf(stem) + 1} van ${n})` : ''}`; }
   if (stem === null) return 'Geen Nederlandse stem gevonden. Zet in de instellingen van je telefoon bij Tekst-naar-spraak de taal op Nederlands.';
   return 'Stem van het apparaat (Nederlands).';
+}
+
+/** Voor de ouders: kies de volgende Nederlandse stem en laat hem meteen iets zeggen. */
+export async function volgendeStem(): Promise<string> {
+  await stemmenGeladen();
+  const nl = nlStemmen();
+  if (nl.length > 1) {
+    const nu = nlStem();
+    const i = nu ? nl.indexOf(nu) : -1;
+    settings.set({ stem: nl[(i + 1) % nl.length].voiceURI });
+  }
+  return testStem(true);
 }
 
 /** iOS laat spraak alleen toe als de eerste zin vanuit een tik start: roep dit aan in een tik-handler. */
@@ -96,20 +146,36 @@ export function vertel(tekst: string, bestand: string, onZin: (zin: string | nul
       if (gestopt) { r?.stop(); return; }
       if (r) { stopBron = r.stop; ondertitels(r.duur); return; }
     }
-    if (geluidAan && synth) await stemmenGeladen();
+    const allesOpgenomen = delen.every(z => opname(z));
+    if (geluidAan && synth && !allesOpgenomen) await stemmenGeladen();
     if (gestopt) return;
     const stem = nlStem();
-    if (!geluidAan || !synth || stem === null) { ondertitels(); return; }
-    if (synth.speaking || synth.pending) synth.cancel();
-    let i = 0, mislukt = 0;
-    const volgende = () => {
+    if (!geluidAan || (!allesOpgenomen && (!synth || stem === null))) { ondertitels(); return; }
+    if (synth && (synth.speaking || synth.pending)) synth.cancel();
+    let i = 0, mislukt = 0, stopOpname: (() => void) | null = null;
+    delen.forEach(z => { const u = opname(z); if (u) sound.laadUrl(u); });
+    const volgende = async () => {
       if (gestopt) return;
       if (i >= delen.length) { klaarZetten(); return; }
       const zin = delen[i++];
+      const url = opname(zin);
+      if (url) {
+        const r = await sound.speelUrl(url);
+        if (gestopt) { r?.stop(); return; }
+        if (r) {
+          onZin(zin);
+          stopOpname = r.stop;
+          // vangnet voor als 'ended' uitblijft
+          await Promise.race([r.klaar, new Promise(res => setTimeout(res, (r.duur + 1) * 1000))]);
+          stopOpname = null;
+          later(/[!?]$/.test(zin) ? 0.3 : 0.2, volgende);
+          return;
+        }
+        if (!synth || stem === null) { ondertitels(undefined, i - 1); return; }
+      }
+      if (!synth) { ondertitels(undefined, i - 1); return; }
       const u = new SpeechSynthesisUtterance(zin);
-      u.lang = stem?.lang ?? 'nl-NL';
-      if (stem) u.voice = stem;
-      u.rate = 0.92; u.pitch = 1.15;
+      stel(u, stem);
       let klaarMet = false, gestart = false;
       const begin = performance.now();
       const door = () => {
@@ -118,10 +184,10 @@ export function vertel(tekst: string, bestand: string, onZin: (zin: string | nul
         klaarMet = true; clearTimeout(nood);
         // klaar in een flits zonder te beginnen = er klonk niets: één keer opnieuw proberen, daarna alleen ondertitels
         if (!gestart && performance.now() - begin < leesduur(zin) * 250) {
-          if (++mislukt <= 1) { i--; later(0.4, volgende); return; }
+          if (++mislukt <= 1) { i--; later(0.4, () => void volgende()); return; }
           ondertitels(undefined, i - 1); return;
         }
-        later(0.25, volgende);
+        later(/[!?]$/.test(zin) ? 0.5 : 0.4, () => void volgende());
       };
       // vangnet: sommige browsers sturen nooit 'end'
       const nood = window.setTimeout(door, (leesduur(zin) * 1.8 + 2) * 1000);
@@ -134,8 +200,8 @@ export function vertel(tekst: string, bestand: string, onZin: (zin: string | nul
       // Chrome op Android blijft soms 'gepauzeerd' hangen
       if (synth.paused) synth.resume();
     };
-    stopBron = () => synth.cancel();
-    volgende();
+    stopBron = () => { stopOpname?.(); synth?.cancel(); };
+    void volgende();
   })();
 
   return {

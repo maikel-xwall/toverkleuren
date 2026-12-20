@@ -1,0 +1,96 @@
+{
+  "titel": "Trein",
+  "verhaal": "Tsjoek tsjoek, tuut tuut! De trein rijdt over de rails. Hij trekt een wagon vol vrolijke blokken. Tel jij mee? Een geel blok, een roze bal en een groene punt. Hoeveel wielen zie jij?",
+  "volgorde": 3,
+  "geluid": "voertuig-trein",
+  "duur": 7,
+  "figuur": [
+    {
+      "type": "zwem",
+      "afstand": 50,
+      "snelheid": 0.15,
+      "omdraaien": false,
+      "deining": 0
+    },
+    {
+      "type": "stuiter",
+      "hoogte": 5,
+      "snelheid": 4
+    }
+  ],
+  "delen": {
+    "wiel-1": [
+      {
+        "type": "draai",
+        "rondjes": 5,
+        "van": 0.2,
+        "tot": 6.8
+      }
+    ],
+    "wiel-2": [
+      {
+        "type": "draai",
+        "rondjes": 5,
+        "van": 0.2,
+        "tot": 6.8
+      }
+    ],
+    "wiel-3": [
+      {
+        "type": "draai",
+        "rondjes": 4,
+        "van": 0.2,
+        "tot": 6.8
+      }
+    ],
+    "wiel-4": [
+      {
+        "type": "draai",
+        "rondjes": 5,
+        "van": 0.2,
+        "tot": 6.8
+      }
+    ],
+    "schoorsteen": [
+      {
+        "type": "pulseer",
+        "schaal": 0.08,
+        "snelheid": 2.5
+      }
+    ],
+    "ogen": [
+      {
+        "type": "knipper",
+        "elke": 2.3
+      }
+    ],
+    "zon": [
+      {
+        "type": "draai",
+        "rondjes": 0.5
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "wolkjes",
+      "bij": [
+        810,
+        350
+      ],
+      "deel": "schoorsteen",
+      "per_seconde": 3,
+      "richting": -25
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "voertuig-trein"
+    },
+    {
+      "op": 3.8,
+      "naam": "voertuig-trein"
+    }
+  ]
+}

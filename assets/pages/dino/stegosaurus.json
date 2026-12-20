@@ -1,0 +1,69 @@
+{
+  "titel": "Stegosaurus",
+  "verhaal": "Dit is Steggie, de stegosaurus. Op haar rug staan grote platen. Aan haar staart zitten stekels, daarmee hield ze gevaarlijke dieren op afstand. Hoeveel platen kun jij tellen op haar rug?",
+  "volgorde": 4,
+  "geluid": "dino-stegosaurus",
+  "duur": 7,
+  "figuur": [
+    {
+      "type": "zwem",
+      "afstand": 35,
+      "snelheid": 0.16,
+      "omdraaien": false,
+      "deining": 6
+    }
+  ],
+  "delen": {
+    "kop": [
+      {
+        "type": "wiebel",
+        "hoek": 6,
+        "snelheid": 0.8
+      }
+    ],
+    "staart": [
+      {
+        "type": "wiebel",
+        "hoek": 16,
+        "snelheid": 1
+      }
+    ],
+    "oog": [
+      {
+        "type": "knipper",
+        "elke": 2.5
+      }
+    ],
+    "wolk": [
+      {
+        "type": "zweef",
+        "hoogte": 10,
+        "breedte": 30,
+        "snelheid": 0.3
+      }
+    ],
+    "zon": [
+      {
+        "type": "draai",
+        "rondjes": 0.5
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "blaadjes",
+      "bij": [
+        500,
+        760
+      ],
+      "deel": "figuur",
+      "per_seconde": 1
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "dino-stegosaurus"
+    }
+  ]
+}

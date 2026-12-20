@@ -1,0 +1,74 @@
+{
+  "titel": "Vulkaan",
+  "verhaal": "Poef, poef! Kijk eens naar de vulkaan. Er komen rookwolkjes uit. Een vulkaan is een berg met heel heet, gesmolten steen erin. Dino Pip zwaait vanaf een veilige plek. Zwaai jij mee?",
+  "volgorde": 7,
+  "geluid": "dino-vulkaan",
+  "duur": 7,
+  "figuur": [
+    {
+      "type": "stuiter",
+      "hoogte": 12,
+      "snelheid": 1
+    }
+  ],
+  "delen": {
+    "arm": [
+      {
+        "type": "wiebel",
+        "hoek": 20,
+        "snelheid": 1.6,
+        "midden": -6
+      }
+    ],
+    "kop": [
+      {
+        "type": "wiebel",
+        "hoek": 6,
+        "snelheid": 0.8
+      }
+    ],
+    "staart": [
+      {
+        "type": "wiebel",
+        "hoek": 12,
+        "snelheid": 1
+      }
+    ],
+    "oog": [
+      {
+        "type": "knipper",
+        "elke": 2.4
+      }
+    ],
+    "rook": [
+      {
+        "type": "zweef",
+        "hoogte": 14,
+        "breedte": 20,
+        "snelheid": 0.4
+      },
+      {
+        "type": "pulseer",
+        "schaal": 0.05,
+        "snelheid": 0.8
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "wolkjes",
+      "bij": [
+        750,
+        300
+      ],
+      "per_seconde": 1.4,
+      "kracht": 0.7
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "dino-vulkaan"
+    }
+  ]
+}

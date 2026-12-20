@@ -93,10 +93,24 @@ class Sound {
     if (settings.get().muziek) this.startMusic(); else this.stopMusic();
   }
 
-  private load(name: string): Promise<AudioBuffer | null> {
+  /** Een bestand op een vast adres (zoals een ingesproken zin) afspelen, met duur en stopknop. */
+  async speelUrl(url: string): Promise<{ duur: number; stop: () => void; klaar: Promise<void> } | null> {
+    if (!this.ac) return null;
+    if (this.ac.state === 'suspended') { try { await this.ac.resume(); } catch { /* geen tik gehad */ } }
+    const buf = await this.load(url, url);
+    if (!buf) return null;
+    const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.sfx);
+    const klaar = new Promise<void>(r => { s.onended = () => r(); });
+    s.start();
+    return { duur: buf.duration, klaar, stop: () => { try { s.stop(); } catch { /* al klaar */ } } };
+  }
+  /** Alvast ophalen en klaarzetten, zodat de volgende zin zonder pauze begint. */
+  laadUrl(url: string) { if (this.ac) void this.load(url, url); }
+
+  private load(name: string, directUrl?: string): Promise<AudioBuffer | null> {
     let p = this.buffers.get(name);
     if (!p) {
-      const url = fileByName.get(name);
+      const url = directUrl ?? fileByName.get(name);
       p = url && this.ac ? fetch(url).then(r => r.arrayBuffer()).then(b => this.ac!.decodeAudioData(b)).catch(() => null) : Promise.resolve(null);
       this.buffers.set(name, p);
     }

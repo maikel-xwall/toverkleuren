@@ -1,0 +1,117 @@
+{
+  "titel": "Mama en baby",
+  "verhaal": "Dit is mama dino met haar baby. Dino-mama's legden eitjes in een nest. Sommige mama's pasten daarna heel goed op hun kleintjes. Kijk, een knuffel! Wie geef jij vandaag een dikke knuffel?",
+  "volgorde": 10,
+  "geluid": "dino-familie",
+  "duur": 7,
+  "delen": {
+    "mama-nek": [
+      {
+        "type": "wiebel",
+        "hoek": 5,
+        "snelheid": 0.6,
+        "midden": 2
+      }
+    ],
+    "mama-oog": [
+      {
+        "type": "knipper",
+        "elke": 2.6
+      }
+    ],
+    "baby": [
+      {
+        "type": "stuiter",
+        "hoogte": 22,
+        "snelheid": 1.2
+      }
+    ],
+    "baby-kop": [
+      {
+        "type": "wiebel",
+        "hoek": 8,
+        "snelheid": 1.2
+      }
+    ],
+    "baby-oog": [
+      {
+        "type": "knipper",
+        "elke": 2
+      }
+    ],
+    "hart-1": [
+      {
+        "type": "pulseer",
+        "schaal": 0.15,
+        "snelheid": 1.1,
+        "fase": 0.3
+      },
+      {
+        "type": "zweef",
+        "hoogte": 10,
+        "snelheid": 0.5,
+        "fase": 0.3
+      }
+    ],
+    "hart-2": [
+      {
+        "type": "pulseer",
+        "schaal": 0.15,
+        "snelheid": 1.1,
+        "fase": 0.6
+      },
+      {
+        "type": "zweef",
+        "hoogte": 10,
+        "snelheid": 0.5,
+        "fase": 0.6
+      }
+    ],
+    "hart-3": [
+      {
+        "type": "pulseer",
+        "schaal": 0.15,
+        "snelheid": 1.1,
+        "fase": 0.8999999999999999
+      },
+      {
+        "type": "zweef",
+        "hoogte": 10,
+        "snelheid": 0.5,
+        "fase": 0.8999999999999999
+      }
+    ],
+    "wolk": [
+      {
+        "type": "zweef",
+        "hoogte": 10,
+        "breedte": 30,
+        "snelheid": 0.3
+      }
+    ],
+    "zon": [
+      {
+        "type": "draai",
+        "rondjes": 0.5
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "hartjes",
+      "bij": [
+        720,
+        480
+      ],
+      "deel": "figuur",
+      "per_seconde": 1.6,
+      "van": 0.6
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "dino-familie"
+    }
+  ]
+}

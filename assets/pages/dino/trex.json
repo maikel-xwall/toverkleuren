@@ -1,0 +1,89 @@
+{
+  "titel": "T-rex",
+  "verhaal": "Stamp, stamp! Dit is Rex, de kleine T-rex. Dino's leefden heel lang geleden. Een T-rex had grote tanden, maar hele korte armpjes! Kun jij net zo hard brullen als Rex? Roaaar!",
+  "volgorde": 1,
+  "geluid": "dino-trex",
+  "duur": 7,
+  "figuur": [
+    {
+      "type": "stuiter",
+      "hoogte": 34,
+      "snelheid": 1.1
+    }
+  ],
+  "delen": {
+    "kop": [
+      {
+        "type": "wiebel",
+        "hoek": 8,
+        "snelheid": 1.1,
+        "midden": -4
+      }
+    ],
+    "staart": [
+      {
+        "type": "wiebel",
+        "hoek": 14,
+        "snelheid": 1.1
+      }
+    ],
+    "arm": [
+      {
+        "type": "wiebel",
+        "hoek": 22,
+        "snelheid": 2.6
+      }
+    ],
+    "arm-achter": [
+      {
+        "type": "wiebel",
+        "hoek": 18,
+        "snelheid": 2.6,
+        "fase": 0.5
+      }
+    ],
+    "oog": [
+      {
+        "type": "knipper",
+        "elke": 2.4
+      }
+    ],
+    "wolk": [
+      {
+        "type": "zweef",
+        "hoogte": 10,
+        "breedte": 30,
+        "snelheid": 0.3
+      }
+    ],
+    "zon": [
+      {
+        "type": "draai",
+        "rondjes": 0.5
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "sterren",
+      "bij": [
+        770,
+        410
+      ],
+      "deel": "kop",
+      "per_seconde": 2,
+      "van": 0.6,
+      "tot": 5.5
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "dino-trex"
+    },
+    {
+      "op": 3.6,
+      "naam": "dino-trex"
+    }
+  ]
+}

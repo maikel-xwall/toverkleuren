@@ -1,0 +1,81 @@
+{
+  "titel": "Politieauto",
+  "verhaal": "Kijk, de politieauto! De zwaailichten op het dak flitsen blauw. De agent helpt mensen en zorgt dat iedereen veilig is. In de auto doe je altijd je gordel om. Doe jij dat ook?",
+  "volgorde": 2,
+  "geluid": "voertuig-politieauto",
+  "duur": 7,
+  "figuur": [
+    {
+      "type": "zwem",
+      "afstand": 50,
+      "snelheid": 0.15,
+      "omdraaien": false,
+      "deining": 0
+    },
+    {
+      "type": "stuiter",
+      "hoogte": 8,
+      "snelheid": 3
+    }
+  ],
+  "delen": {
+    "wiel-achter": [
+      {
+        "type": "draai",
+        "rondjes": 5,
+        "van": 0.2,
+        "tot": 6.8
+      }
+    ],
+    "wiel-voor": [
+      {
+        "type": "draai",
+        "rondjes": 5,
+        "van": 0.2,
+        "tot": 6.8
+      }
+    ],
+    "zwaailicht": [
+      {
+        "type": "pulseer",
+        "schaal": 0.15,
+        "snelheid": 4
+      }
+    ],
+    "ogen": [
+      {
+        "type": "knipper",
+        "elke": 2.3
+      }
+    ],
+    "wolk": [
+      {
+        "type": "zweef",
+        "hoogte": 8,
+        "breedte": 40,
+        "snelheid": 0.3
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "sterren",
+      "bij": [
+        470,
+        280
+      ],
+      "deel": "zwaailicht",
+      "per_seconde": 3
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "voertuig-politieauto"
+    },
+    {
+      "op": 3.8,
+      "naam": "voertuig-politieauto"
+    }
+  ]
+}

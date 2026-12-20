@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <style>
+    .dino-rook { transform-box: fill-box; transform-origin: 50% 100%; animation: dino-rook 6s ease-out infinite; opacity: 0; }
+    .dino-rook.b { animation-delay: -2s; }
+    .dino-rook.c { animation-delay: -4s; }
+    .dino-palm { transform-box: fill-box; transform-origin: 50% 100%; animation: dino-wieg 4s ease-in-out infinite alternate; }
+    .dino-palm.b { animation-duration: 5s; animation-delay: -2s; }
+    .dino-varen { transform-box: fill-box; transform-origin: 50% 100%; animation: dino-wieg 3s ease-in-out infinite alternate; }
+    .dino-varen.b { animation-duration: 3.6s; animation-delay: -1.4s; }
+    .dino-wolk { animation: dino-wolk 12s ease-in-out infinite alternate; }
+    .dino-wolk.b { animation-duration: 15s; animation-delay: -6s; }
+    .dino-zon { transform-box: fill-box; transform-origin: 50% 50%; animation: dino-zon 5s ease-in-out infinite alternate; }
+    .dino-vogel { animation: dino-vogel 14s linear infinite; }
+    @keyframes dino-rook { 0% { opacity: 0; transform: translate(0, 0) scale(.5); } 20% { opacity: .9; } 100% { opacity: 0; transform: translate(60px, -260px) scale(1.6); } }
+    @keyframes dino-wieg { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+    @keyframes dino-wolk { from { transform: translateX(-60px); } to { transform: translateX(60px); } }
+    @keyframes dino-zon { from { transform: scale(1); } to { transform: scale(1.06); } }
+    @keyframes dino-vogel { from { transform: translate(-300px, 0); } 50% { transform: translate(900px, -40px); } to { transform: translate(2000px, 0); } }
+  </style>
+  <defs>
+    <linearGradient id="dino-lucht" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9f1ff"/>
+      <stop offset="0.6" stop-color="#e9fbe9"/>
+      <stop offset="1" stop-color="#fff4d2"/>
+    </linearGradient>
+    <linearGradient id="dino-grond" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9ee07f"/>
+      <stop offset="1" stop-color="#5cbf6a"/>
+    </linearGradient>
+  </defs>
+  <rect x="-200" y="-100" width="2000" height="1200" fill="url(#dino-lucht)"/>
+  <circle class="dino-zon" cx="260" cy="170" r="85" fill="#ffe680"/>
+  <g class="dino-wolk" fill="#ffffff" opacity=".9">
+    <circle cx="560" cy="150" r="46"/><circle cx="610" cy="130" r="58"/><circle cx="665" cy="155" r="42"/><rect x="540" y="150" width="140" height="44" rx="22"/>
+  </g>
+  <g class="dino-wolk b" fill="#ffffff" opacity=".8">
+    <circle cx="1350" cy="120" r="38"/><circle cx="1395" cy="100" r="50"/><circle cx="1440" cy="124" r="36"/><rect x="1330" y="118" width="130" height="38" rx="19"/>
+  </g>
+  <!-- vliegend reptieltje in de verte -->
+  <path class="dino-vogel" fill="none" stroke="#7a6b8f" stroke-width="7" stroke-linecap="round" d="M0 260 q25 -22 50 0 q25 -22 50 0"/>
+  <!-- rookwolkjes van de vulkaan -->
+  <g fill="#ffffff">
+    <circle class="dino-rook" cx="1100" cy="330" r="40"/>
+    <circle class="dino-rook b" cx="1110" cy="330" r="34"/>
+    <circle class="dino-rook c" cx="1090" cy="330" r="44"/>
+  </g>
+  <!-- verre bergen en vulkaan -->
+  <path fill="#c6e6d8" d="M-200 700 L150 470 L380 640 L620 500 L860 690 L-200 760Z"/>
+  <path fill="#d9b99a" d="M880 720 L1040 380 L1160 380 L1330 720Z"/>
+  <path fill="#ffa25c" d="M1023 418 L1040 380 L1160 380 L1177 418 Q1160 436 1145 410 Q1128 448 1110 412 Q1090 440 1074 412 Q1056 436 1040 414Z"/>
+  <path fill="#c6e6d8" d="M1250 720 L1450 520 L1800 720Z"/>
+  <!-- heuvels -->
+  <g fill="#b4e59a">
+    <ellipse cx="200" cy="760" rx="420" ry="120"/><ellipse cx="800" cy="780" rx="420" ry="110"/><ellipse cx="1400" cy="760" rx="420" ry="120"/>
+  </g>
+  <!-- palmbomen -->
+  <g class="dino-palm" stroke="#2b2233" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#c98a4b" d="M150 900 C150 780 165 680 200 560 L222 566 C190 690 178 790 182 900Z"/>
+    <path fill="#5fc45a" d="M210 560 C150 510 90 520 50 560 C100 540 150 545 210 575Z M210 560 C270 505 330 515 370 555 C320 538 270 545 214 576Z M210 560 C180 490 140 470 110 470 C150 495 180 525 205 572Z M212 560 C250 490 290 475 320 478 C280 500 250 530 218 572Z"/>
+  </g>
+  <g class="dino-palm b" stroke="#2b2233" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#c98a4b" d="M1460 920 C1460 800 1445 700 1410 600 L1388 606 C1420 710 1432 810 1428 920Z"/>
+    <path fill="#5fc45a" d="M1400 600 C1340 550 1280 560 1240 600 C1290 580 1340 585 1400 615Z M1400 600 C1460 545 1520 555 1560 595 C1510 578 1460 585 1404 616Z M1400 600 C1370 530 1330 510 1300 510 C1340 535 1370 565 1395 612Z M1402 600 C1440 530 1480 515 1510 518 C1470 540 1440 570 1408 612Z"/>
+  </g>
+  <!-- grond -->
+  <path fill="url(#dino-grond)" stroke="#2b2233" stroke-width="8" d="M-200 880 Q150 840 450 872 T1050 866 T1800 860 V1200 H-200Z"/>
+  <!-- varens -->
+  <g class="dino-varen" fill="#4fae52" stroke="#2b2233" stroke-width="6" stroke-linejoin="round">
+    <path d="M60 960 C40 880 20 840 -10 810 C40 830 70 880 75 960Z M75 960 C80 870 100 820 130 790 C125 850 105 900 92 960Z"/>
+  </g>
+  <g class="dino-varen b" fill="#4fae52" stroke="#2b2233" stroke-width="6" stroke-linejoin="round">
+    <path d="M1540 960 C1520 880 1500 840 1470 810 C1520 830 1550 880 1555 960Z M1555 960 C1560 870 1580 820 1610 790 C1605 850 1585 900 1572 960Z"/>
+  </g>
+  <g fill="#ffffff" opacity=".7"><circle cx="620" cy="930" r="10"/><circle cx="980" cy="950" r="8"/><circle cx="1250" cy="925" r="9"/></g>
+</svg>
