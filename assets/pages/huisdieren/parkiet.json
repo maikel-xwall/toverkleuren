@@ -1,0 +1,27 @@
+{
+  "titel": "Parkiet",
+  "volgorde": 9,
+  "geluid": "dier-parkiet",
+  "duur": 7,
+  "figuur": [{ "type": "wiebel", "hoek": 5, "snelheid": 0.45 }],
+  "delen": {
+    "vogel": [
+      { "type": "wiebel", "hoek": 7, "snelheid": 1.6 },
+      { "type": "stuiter", "hoogte": 30, "snelheid": 1.6, "van": 0.8, "tot": 2.6 },
+      { "type": "stuiter", "hoogte": 30, "snelheid": 1.6, "van": 4.2, "tot": 6.0 }
+    ],
+    "snavel": [{ "type": "klapper", "as": "y", "diepte": 0.3, "snelheid": 3, "van": 0.4, "tot": 6.4 }],
+    "vleugel-links": [{ "type": "klapper", "hoek": 22, "snelheid": 1.6, "van": 0.8, "tot": 2.6 }, { "type": "klapper", "hoek": 22, "snelheid": 1.6, "van": 4.2, "tot": 6.0 }],
+    "vleugel-rechts": [{ "type": "klapper", "hoek": -22, "snelheid": 1.6, "van": 0.8, "tot": 2.6 }, { "type": "klapper", "hoek": -22, "snelheid": 1.6, "van": 4.2, "tot": 6.0 }],
+    "staart": [{ "type": "wiebel", "hoek": 10, "snelheid": 1.6, "fase": 0.5 }],
+    "ogen": [{ "type": "knipper", "elke": 2.3 }]
+  },
+  "deeltjes": [
+    { "type": "noten", "bij": [540, 430], "deel": "vogel", "per_seconde": 2.5, "richting": 30 },
+    { "type": "blaadjes", "bij": [400, 620], "deel": "vogel", "per_seconde": 0.4 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-parkiet" },
+    { "op": 3.8, "naam": "dier-parkiet" }
+  ]
+}

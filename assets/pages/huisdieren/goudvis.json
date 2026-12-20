@@ -1,0 +1,26 @@
+{
+  "titel": "Goudvis",
+  "volgorde": 8,
+  "geluid": "dier-goudvis",
+  "duur": 7,
+  "figuur": [],
+  "delen": {
+    "goudvis": [
+      { "type": "zwem", "afstand": 90, "snelheid": 0.22, "deining": 10 },
+      { "type": "zweef", "hoogte": 45, "snelheid": 0.33 }
+    ],
+    "staart": [{ "type": "wiebel", "hoek": 18, "snelheid": 2.6 }],
+    "vin": [{ "type": "klapper", "hoek": 25, "snelheid": 2.8 }],
+    "oog": [{ "type": "knipper", "elke": 2.6 }],
+    "plant": [{ "type": "wiebel", "hoek": 8, "snelheid": 0.6 }],
+    "plant-2": [{ "type": "wiebel", "hoek": 8, "snelheid": 0.6, "fase": 0.4 }]
+  },
+  "deeltjes": [
+    { "type": "belletjes", "bij": [650, 570], "deel": "goudvis", "per_seconde": 2.5 },
+    { "type": "belletjes", "bij": [620, 800], "per_seconde": 0.8 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-goudvis" },
+    { "op": 3.8, "naam": "bubbels" }
+  ]
+}

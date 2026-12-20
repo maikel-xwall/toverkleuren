@@ -1,0 +1,24 @@
+{
+  "titel": "Kat",
+  "volgorde": 1,
+  "geluid": "dier-kat",
+  "duur": 7,
+  "figuur": [
+    { "type": "pulseer", "schaal": 0.018, "snelheid": 4.5 },
+    { "type": "zweef", "hoogte": 10, "snelheid": 0.6 }
+  ],
+  "delen": {
+    "kop": [{ "type": "wiebel", "hoek": 7, "snelheid": 0.45 }],
+    "staart": [{ "type": "wiebel", "hoek": 12, "midden": -4, "snelheid": 0.7 }],
+    "staartpunt": [{ "type": "wiebel", "hoek": 30, "midden": -10, "snelheid": 0.7, "fase": 0.25 }],
+    "ogen": [{ "type": "knipper", "elke": 2.3 }]
+  },
+  "deeltjes": [
+    { "type": "hartjes", "bij": [500, 220], "deel": "kop", "per_seconde": 1.4 },
+    { "type": "zzz", "bij": [640, 300], "deel": "kop", "per_seconde": 0.5, "van": 3, "tot": 6.3 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-kat" },
+    { "op": 4.0, "naam": "dier-kat" }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "titel": "Huisdieren",
+  "volgorde": 4,
+  "kleur": "#ffe3cc",
+  "tegel": "tegel.svg",
+  "achtergrond": "achtergrond.svg",
+  "deeltjes": [{ "type": "hartjes", "per_seconde": 0.5 }]
+}

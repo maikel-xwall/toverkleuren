@@ -1,0 +1,30 @@
+{
+  "titel": "Cavia",
+  "volgorde": 7,
+  "geluid": "dier-cavia",
+  "duur": 7,
+  "figuur": [
+    { "type": "wiebel", "hoek": 6, "snelheid": 1.3 },
+    { "type": "stuiter", "hoogte": 35, "snelheid": 3, "van": 0.4, "tot": 1.4 },
+    { "type": "stuiter", "hoogte": 35, "snelheid": 3, "van": 2.6, "tot": 3.6 },
+    { "type": "stuiter", "hoogte": 35, "snelheid": 3, "van": 4.8, "tot": 5.8 },
+    { "type": "pulseer", "schaal": 0.03, "snelheid": 2, "plat": true }
+  ],
+  "delen": {
+    "mondje": [{ "type": "pulseer", "schaal": 0.35, "snelheid": 3 }],
+    "oor-links": [{ "type": "wiebel", "hoek": 15, "snelheid": 2 }],
+    "oor-rechts": [{ "type": "wiebel", "hoek": 15, "snelheid": 2, "fase": 0.5 }],
+    "ogen": [{ "type": "knipper", "elke": 2.1 }]
+  },
+  "deeltjes": [
+    { "type": "noten", "bij": [500, 300], "deel": "figuur", "per_seconde": 3, "van": 0.4, "tot": 1.4 },
+    { "type": "noten", "bij": [500, 300], "deel": "figuur", "per_seconde": 3, "van": 2.6, "tot": 3.6 },
+    { "type": "noten", "bij": [500, 300], "deel": "figuur", "per_seconde": 3, "van": 4.8, "tot": 5.8 },
+    { "type": "hartjes", "bij": [500, 600], "deel": "figuur", "per_seconde": 0.6 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-cavia" },
+    { "op": 2.6, "naam": "dier-cavia" },
+    { "op": 4.8, "naam": "dier-cavia" }
+  ]
+}

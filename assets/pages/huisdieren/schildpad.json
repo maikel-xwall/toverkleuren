@@ -1,0 +1,27 @@
+{
+  "titel": "Schildpad",
+  "volgorde": 10,
+  "geluid": "dier-schildpad",
+  "duur": 7,
+  "figuur": [
+    { "type": "stuiter", "hoogte": 8, "snelheid": 1.2, "van": 2.2, "tot": 6.6 }
+  ],
+  "delen": {
+    "kop": [
+      { "type": "wiebel", "hoek": 0, "dx": 90, "dy": -20, "van": 1.0, "tot": 6.7 },
+      { "type": "wiebel", "hoek": 7, "snelheid": 0.8, "van": 1.8, "tot": 6.3 }
+    ],
+    "oog": [{ "type": "knipper", "elke": 2.2, "fase": 0.5 }],
+    "poot-voor": [{ "type": "wiebel", "hoek": 12, "snelheid": 1.2, "van": 2.2, "tot": 6.6 }],
+    "poot-achter": [{ "type": "wiebel", "hoek": 12, "snelheid": 1.2, "fase": 0.5, "van": 2.2, "tot": 6.6 }],
+    "staartje": [{ "type": "wiebel", "hoek": 15, "snelheid": 1.5 }]
+  },
+  "deeltjes": [
+    { "type": "sterren", "bij": [740, 540], "per_seconde": 4, "van": 1.0, "tot": 1.8 },
+    { "type": "hartjes", "bij": [450, 300], "deel": "figuur", "per_seconde": 0.8, "van": 2.0 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-schildpad" },
+    { "op": 4.2, "naam": "dier-schildpad" }
+  ]
+}

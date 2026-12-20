@@ -1,0 +1,33 @@
+{
+  "titel": "Hond",
+  "volgorde": 2,
+  "geluid": "dier-hond",
+  "duur": 7,
+  "figuur": [
+    { "type": "stuiter", "hoogte": 30, "snelheid": 2.4, "van": 0.6, "tot": 1.8 },
+    { "type": "stuiter", "hoogte": 30, "snelheid": 2.4, "van": 3.6, "tot": 4.8 },
+    { "type": "zweef", "hoogte": 8, "snelheid": 0.7 }
+  ],
+  "delen": {
+    "staart": [{ "type": "wiebel", "hoek": 24, "snelheid": 3.2 }],
+    "kop": [
+      { "type": "wiebel", "hoek": 6, "snelheid": 0.5 },
+      { "type": "klapper", "hoek": -8, "snelheid": 2.4, "van": 0.6, "tot": 1.8 },
+      { "type": "klapper", "hoek": -8, "snelheid": 2.4, "van": 3.6, "tot": 4.8 }
+    ],
+    "oor-links": [{ "type": "wiebel", "hoek": 10, "snelheid": 1.6 }],
+    "oor-rechts": [{ "type": "wiebel", "hoek": 10, "snelheid": 1.6, "fase": 0.5 }],
+    "bek": [{ "type": "klapper", "as": "y", "diepte": 0.5, "snelheid": 2.4, "van": 0.6, "tot": 1.8 },
+            { "type": "klapper", "as": "y", "diepte": 0.5, "snelheid": 2.4, "van": 3.6, "tot": 4.8 }],
+    "ogen": [{ "type": "knipper", "elke": 2.4 }]
+  },
+  "deeltjes": [
+    { "type": "wolkjes", "bij": [730, 480], "deel": "kop", "per_seconde": 3, "van": 0.6, "tot": 1.8, "richting": 70 },
+    { "type": "wolkjes", "bij": [730, 480], "deel": "kop", "per_seconde": 3, "van": 3.6, "tot": 4.8, "richting": 70 },
+    { "type": "hartjes", "bij": [760, 640], "deel": "staart", "per_seconde": 1 }
+  ],
+  "geluiden": [
+    { "op": 0.6, "naam": "dier-hond" },
+    { "op": 3.6, "naam": "dier-hond" }
+  ]
+}

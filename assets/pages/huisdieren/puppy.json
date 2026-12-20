@@ -1,0 +1,25 @@
+{
+  "titel": "Puppy",
+  "volgorde": 4,
+  "geluid": "dier-puppy",
+  "duur": 7,
+  "figuur": [
+    { "type": "stuiter", "hoogte": 14, "snelheid": 1.4 }
+  ],
+  "delen": {
+    "bal": [{ "type": "stuiter", "hoogte": 260, "snelheid": 1.4 }],
+    "kop": [{ "type": "wiebel", "hoek": 7, "midden": 3, "snelheid": 0.7 }],
+    "staart": [{ "type": "wiebel", "hoek": 26, "snelheid": 3.4 }],
+    "oor-links": [{ "type": "wiebel", "hoek": 12, "snelheid": 1.4 }],
+    "oor-rechts": [{ "type": "wiebel", "hoek": 12, "snelheid": 1.4, "fase": 0.5 }],
+    "ogen": [{ "type": "knipper", "elke": 2.2 }]
+  },
+  "deeltjes": [
+    { "type": "sterren", "bij": [770, 915], "per_seconde": 2 },
+    { "type": "hartjes", "bij": [390, 240], "deel": "kop", "per_seconde": 0.8 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-puppy" },
+    { "op": 3.8, "naam": "dier-puppy" }
+  ]
+}

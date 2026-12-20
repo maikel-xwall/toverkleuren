@@ -1,0 +1,22 @@
+{
+  "titel": "Hamster",
+  "volgorde": 5,
+  "geluid": "dier-hamster",
+  "duur": 7,
+  "figuur": [],
+  "delen": {
+    "rad": [{ "type": "draai", "rondjes": 3, "van": 0.3, "tot": 6.8 }],
+    "hamster": [{ "type": "stuiter", "hoogte": 12, "snelheid": 4 }],
+    "poten-voor": [{ "type": "wiebel", "hoek": 35, "snelheid": 4 }],
+    "poten-achter": [{ "type": "wiebel", "hoek": 35, "snelheid": 4, "fase": 0.5 }],
+    "oog": [{ "type": "knipper", "elke": 2.5 }]
+  },
+  "deeltjes": [
+    { "type": "sterren", "bij": [300, 620], "deel": "hamster", "per_seconde": 2, "richting": -80 },
+    { "type": "druppels", "bij": [560, 500], "deel": "hamster", "per_seconde": 0.8, "van": 3 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-hamster" },
+    { "op": 4.2, "naam": "dier-hamster" }
+  ]
+}
