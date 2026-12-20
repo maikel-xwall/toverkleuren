@@ -1,0 +1,25 @@
+{
+  "titel": "Dansen",
+  "volgorde": 10,
+  "geluid": "dier-dansen",
+  "duur": 7,
+  "figuur": [
+    { "type": "zwem", "afstand": 35, "snelheid": 0.35, "deining": 0, "van": 0.6, "tot": 6.5 },
+    { "type": "stuiter", "hoogte": 16, "snelheid": 1.4 }
+  ],
+  "delen": {
+    "rok": [{ "type": "pulseer", "schaal": 0.08, "snelheid": 1.4, "plat": true }],
+    "prinses": [{ "type": "wiebel", "hoek": 4, "snelheid": 0.7 }],
+    "prins": [{ "type": "wiebel", "hoek": 4, "snelheid": 0.7, "fase": 0.5 }],
+    "prinses-ogen": [{ "type": "knipper", "elke": 2.5 }],
+    "prins-ogen": [{ "type": "knipper", "elke": 2.5, "fase": 0.4 }]
+  },
+  "deeltjes": [
+    { "type": "noten", "bij": [500, 250], "deel": "figuur", "per_seconde": 2.2 },
+    { "type": "hartjes", "bij": [500, 470], "deel": "figuur", "per_seconde": 1 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-dansen" },
+    { "op": 3.5, "naam": "dier-dansen" }
+  ]
+}

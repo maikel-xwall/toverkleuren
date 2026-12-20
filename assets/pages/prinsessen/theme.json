@@ -1,0 +1,11 @@
+{
+  "titel": "Prinsessen",
+  "volgorde": 1,
+  "kleur": "#ffd6ec",
+  "tegel": "tegel.svg",
+  "achtergrond": "achtergrond.svg",
+  "deeltjes": [
+    { "type": "hartjes", "per_seconde": 0.7 },
+    { "type": "toverstof", "per_seconde": 1.2 }
+  ]
+}

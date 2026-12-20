@@ -1,0 +1,30 @@
+{
+  "titel": "Koets",
+  "volgorde": 3,
+  "geluid": "dier-koets",
+  "duur": 7,
+  "figuur": [
+    { "type": "zwem", "afstand": 40, "snelheid": 0.15, "omdraaien": false, "deining": 0 },
+    { "type": "stuiter", "hoogte": 10, "snelheid": 2.6 }
+  ],
+  "delen": {
+    "wiel-achter": [{ "type": "draai", "rondjes": 3 }],
+    "wiel-voor": [{ "type": "draai", "rondjes": 3.5 }],
+    "poot-voor-1": [{ "type": "wiebel", "hoek": 18, "snelheid": 2.6 }],
+    "poot-voor-2": [{ "type": "wiebel", "hoek": 18, "snelheid": 2.6, "fase": 0.5 }],
+    "poot-achter-1": [{ "type": "wiebel", "hoek": 16, "snelheid": 2.6, "fase": 0.5 }],
+    "poot-achter-2": [{ "type": "wiebel", "hoek": 16, "snelheid": 2.6 }],
+    "kop": [{ "type": "wiebel", "hoek": 6, "snelheid": 1.3 }],
+    "staart": [{ "type": "wiebel", "hoek": 14, "snelheid": 1.8 }],
+    "kroontje": [{ "type": "wiebel", "hoek": 6, "snelheid": 2.6 }],
+    "oog": [{ "type": "knipper", "elke": 2.6 }]
+  },
+  "deeltjes": [
+    { "type": "toverstof", "bij": [185, 780], "deel": "figuur", "per_seconde": 4, "richting": -70, "kracht": 0.8 },
+    { "type": "sterren", "bij": [305, 230], "deel": "kroontje", "per_seconde": 1 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-koets" },
+    { "op": 3.8, "naam": "dier-koets" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "titel": "Kasteel",
+  "volgorde": 2,
+  "geluid": "dier-kasteel",
+  "duur": 7,
+  "figuur": [{ "type": "pulseer", "schaal": 0.025, "snelheid": 0.8 }],
+  "delen": {
+    "vlag-links": [{ "type": "wiebel", "hoek": 9, "snelheid": 1.8 }, { "type": "klapper", "as": "y", "diepte": 0.25, "snelheid": 2.2 }],
+    "vlag-midden": [{ "type": "wiebel", "hoek": 9, "snelheid": 1.8, "fase": 0.3 }, { "type": "klapper", "as": "y", "diepte": 0.25, "snelheid": 2.2, "fase": 0.3 }],
+    "vlag-rechts": [{ "type": "wiebel", "hoek": 9, "snelheid": 1.8, "fase": 0.6 }, { "type": "klapper", "as": "y", "diepte": 0.25, "snelheid": 2.2, "fase": 0.6 }],
+    "raam-links": [{ "type": "pulseer", "schaal": 0.14, "snelheid": 1.3 }],
+    "raam-rechts": [{ "type": "pulseer", "schaal": 0.14, "snelheid": 1.3, "fase": 0.5 }],
+    "raam-boven": [{ "type": "pulseer", "schaal": 0.18, "snelheid": 1.6, "fase": 0.25 }],
+    "ogen": [{ "type": "knipper", "elke": 2.3 }],
+    "deur": [{ "type": "klapper", "as": "x", "diepte": 0.15, "snelheid": 0.6, "van": 3, "tot": 5.5 }]
+  },
+  "deeltjes": [
+    { "type": "toverstof", "bij": [230, 560], "deel": "raam-links", "per_seconde": 2.5 },
+    { "type": "toverstof", "bij": [770, 560], "deel": "raam-rechts", "per_seconde": 2.5 },
+    { "type": "sterren", "bij": [500, 395], "deel": "raam-boven", "per_seconde": 2 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-kasteel" },
+    { "op": 3.5, "naam": "dier-kasteel" }
+  ]
+}

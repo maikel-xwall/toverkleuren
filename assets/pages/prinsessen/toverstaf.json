@@ -1,0 +1,22 @@
+{
+  "titel": "Toverstaf",
+  "volgorde": 6,
+  "geluid": "dier-toverstaf",
+  "duur": 7,
+  "figuur": [{ "type": "zweef", "hoogte": 12, "snelheid": 0.7 }],
+  "delen": {
+    "arm": [{ "type": "wiebel", "hoek": 14, "midden": -4, "snelheid": 1.1 }],
+    "ster": [{ "type": "pulseer", "schaal": 0.15, "snelheid": 2 }, { "type": "draai", "rondjes": 2, "van": 1.5, "tot": 5.5 }],
+    "haar": [{ "type": "pulseer", "schaal": 0.03, "snelheid": 1.1 }],
+    "tiara": [{ "type": "wiebel", "hoek": 5, "snelheid": 1.5 }],
+    "ogen": [{ "type": "knipper", "elke": 2.4 }]
+  },
+  "deeltjes": [
+    { "type": "sterren", "bij": [805, 150], "deel": "ster", "per_seconde": 4 },
+    { "type": "toverstof", "bij": [805, 150], "deel": "ster", "per_seconde": 6 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-toverstaf" },
+    { "op": 3.4, "naam": "dier-toverstaf" }
+  ]
+}

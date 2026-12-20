@@ -1,0 +1,26 @@
+{
+  "titel": "Draakje",
+  "volgorde": 5,
+  "geluid": "dier-draakje",
+  "duur": 7,
+  "figuur": [{ "type": "zweef", "hoogte": 22, "snelheid": 0.6 }],
+  "delen": {
+    "vleugel-links": [{ "type": "klapper", "hoek": 26, "snelheid": 2.2 }],
+    "vleugel-rechts": [{ "type": "klapper", "hoek": -26, "snelheid": 2.2 }],
+    "staart": [{ "type": "wiebel", "hoek": 12, "snelheid": 1.4 }],
+    "kop": [
+      { "type": "wiebel", "hoek": 5, "snelheid": 0.7 },
+      { "type": "pulseer", "schaal": 0.06, "snelheid": 0.5, "van": 1.6, "tot": 5 }
+    ],
+    "ogen": [{ "type": "knipper", "elke": 2.5 }]
+  },
+  "deeltjes": [
+    { "type": "hartjes", "bij": [500, 440], "deel": "kop", "per_seconde": 7, "van": 2, "tot": 4.6, "kracht": 1.2 },
+    { "type": "wolkjes", "bij": [500, 440], "deel": "kop", "per_seconde": 2.5, "van": 2, "tot": 4.4 },
+    { "type": "hartjes", "bij": [865, 680], "deel": "staart", "per_seconde": 0.6 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-draakje" },
+    { "op": 2, "naam": "dier-draakje" }
+  ]
+}

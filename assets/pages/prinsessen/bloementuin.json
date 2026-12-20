@@ -1,0 +1,26 @@
+{
+  "titel": "Bloementuin",
+  "volgorde": 9,
+  "geluid": "dier-bloementuin",
+  "duur": 7,
+  "figuur": [],
+  "delen": {
+    "bloem-links": [{ "type": "pulseer", "schaal": 0.14, "snelheid": 0.9 }, { "type": "wiebel", "hoek": 6, "snelheid": 0.7 }],
+    "bloem-rechts": [{ "type": "pulseer", "schaal": 0.14, "snelheid": 0.9, "fase": 0.4 }, { "type": "wiebel", "hoek": 6, "snelheid": 0.7, "fase": 0.5 }],
+    "bloem-klein": [{ "type": "pulseer", "schaal": 0.18, "snelheid": 1.2, "fase": 0.2 }],
+    "vlinder-links": [{ "type": "klapper", "as": "x", "diepte": 0.6, "snelheid": 3 }, { "type": "zweef", "hoogte": 40, "breedte": 60, "snelheid": 0.5 }],
+    "vlinder-rechts": [{ "type": "klapper", "as": "x", "diepte": 0.6, "snelheid": 3.2 }, { "type": "zweef", "hoogte": 40, "breedte": -60, "snelheid": 0.45, "fase": 0.3 }],
+    "rok": [{ "type": "wiebel", "hoek": 4, "snelheid": 0.9 }],
+    "bloemenkrans": [{ "type": "wiebel", "hoek": 5, "snelheid": 1.2 }],
+    "ogen": [{ "type": "knipper", "elke": 2.4 }]
+  },
+  "deeltjes": [
+    { "type": "toverstof", "bij": [185, 520], "deel": "bloem-links", "per_seconde": 2 },
+    { "type": "toverstof", "bij": [815, 490], "deel": "bloem-rechts", "per_seconde": 2 },
+    { "type": "blaadjes", "bij": [500, 200], "per_seconde": 0.8 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-bloementuin" },
+    { "op": 3.8, "naam": "dier-bloementuin" }
+  ]
+}

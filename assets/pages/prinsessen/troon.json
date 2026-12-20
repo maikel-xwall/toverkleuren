@@ -1,0 +1,24 @@
+{
+  "titel": "Troon",
+  "volgorde": 8,
+  "geluid": "dier-troon",
+  "duur": 7,
+  "figuur": [],
+  "delen": {
+    "kroon": [
+      { "type": "zweef", "hoogte": 30, "snelheid": 0.55, "dy": -25 },
+      { "type": "wiebel", "hoek": 6, "snelheid": 0.8 },
+      { "type": "pulseer", "schaal": 0.05, "snelheid": 1.4 }
+    ],
+    "troon": [{ "type": "pulseer", "schaal": 0.02, "snelheid": 0.8, "plat": true }],
+    "ogen": [{ "type": "knipper", "elke": 2.4 }]
+  },
+  "deeltjes": [
+    { "type": "sterren", "bij": [500, 150], "deel": "kroon", "per_seconde": 3 },
+    { "type": "toverstof", "bij": [500, 250], "deel": "kroon", "per_seconde": 5, "richting": 180, "kracht": 0.6 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-troon" },
+    { "op": 3.8, "naam": "dier-troon" }
+  ]
+}

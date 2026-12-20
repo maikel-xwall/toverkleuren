@@ -1,0 +1,27 @@
+{
+  "titel": "Prinses",
+  "volgorde": 1,
+  "geluid": "dier-prinses",
+  "duur": 7,
+  "figuur": [
+    { "type": "zwem", "afstand": 25, "snelheid": 0.45, "deining": 0, "van": 0.8, "tot": 6.4 },
+    { "type": "stuiter", "hoogte": 14, "snelheid": 1.8 }
+  ],
+  "delen": {
+    "rok": [
+      { "type": "pulseer", "schaal": 0.09, "snelheid": 1.8, "plat": true },
+      { "type": "wiebel", "hoek": 5, "snelheid": 0.9 }
+    ],
+    "haar": [{ "type": "wiebel", "hoek": 5, "snelheid": 0.9, "fase": 0.3 }],
+    "kroon": [{ "type": "wiebel", "hoek": 7, "snelheid": 1.6 }],
+    "ogen": [{ "type": "knipper", "elke": 2.4 }]
+  },
+  "deeltjes": [
+    { "type": "toverstof", "bij": [500, 860], "deel": "rok", "per_seconde": 5 },
+    { "type": "hartjes", "bij": [500, 300], "deel": "figuur", "per_seconde": 1.2, "van": 1.5 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-prinses" },
+    { "op": 4.2, "naam": "dier-prinses" }
+  ]
+}

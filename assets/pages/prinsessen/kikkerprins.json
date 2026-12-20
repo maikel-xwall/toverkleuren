@@ -1,0 +1,22 @@
+{
+  "titel": "Kikkerprins",
+  "volgorde": 4,
+  "geluid": "dier-kikkerprins",
+  "duur": 7,
+  "figuur": [{ "type": "stuiter", "hoogte": 110, "snelheid": 0.75 }],
+  "delen": {
+    "kroon": [{ "type": "wiebel", "hoek": 14, "snelheid": 2.4 }],
+    "been-links": [{ "type": "klapper", "hoek": -14, "snelheid": 0.75 }],
+    "been-rechts": [{ "type": "klapper", "hoek": 14, "snelheid": 0.75 }],
+    "oog-links": [{ "type": "knipper", "elke": 2.2 }],
+    "oog-rechts": [{ "type": "knipper", "elke": 2.2 }]
+  },
+  "deeltjes": [
+    { "type": "sterren", "bij": [500, 200], "deel": "kroon", "per_seconde": 1.5 },
+    { "type": "hartjes", "bij": [500, 480], "deel": "figuur", "per_seconde": 1.2, "van": 2 }
+  ],
+  "geluiden": [
+    { "op": 0.4, "naam": "dier-kikkerprins" },
+    { "op": 4, "naam": "dier-kikkerprins" }
+  ]
+}
