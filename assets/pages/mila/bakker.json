@@ -1,0 +1,63 @@
+{
+  "titel": "Mila de bakker",
+  "verhaal": "Mila is vandaag de bakker! Eerst wast ze haar handen goed, met water en zeep. Dan bakt ze drie lekkere koekjes. Tel maar mee: één, twee, drie! Wat zou jij willen bakken?",
+  "volgorde": 4,
+  "geluid": "dier-mila-bakker",
+  "duur": 7,
+  "figuur": [
+    {
+      "type": "stuiter",
+      "hoogte": 10,
+      "snelheid": 1
+    },
+    {
+      "type": "wiebel",
+      "hoek": 3,
+      "snelheid": 0.8
+    }
+  ],
+  "delen": {
+    "muts": [
+      {
+        "type": "wiebel",
+        "hoek": 8,
+        "snelheid": 1.5
+      }
+    ],
+    "ogen": [
+      {
+        "type": "knipper",
+        "elke": 2.4
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "wolkjes",
+      "bij": [
+        360,
+        620
+      ],
+      "deel": "figuur",
+      "per_seconde": 1.5
+    },
+    {
+      "type": "hartjes",
+      "bij": [
+        880,
+        470
+      ],
+      "per_seconde": 1
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "dier-mila-bakker"
+    },
+    {
+      "op": 3.8,
+      "naam": "dier-mila-bakker"
+    }
+  ]
+}

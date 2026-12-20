@@ -1,0 +1,72 @@
+{
+  "titel": "Zwemmen",
+  "verhaal": "Mila is aan zee! Eerst smeert mama haar in met zonnebrandcrème, tegen de felle zon. Op haar badpak staan rode kersjes. Mila zwemt alleen als er een grote mens bij is. Zwem jij ook graag?",
+  "volgorde": 7,
+  "geluid": "dier-mila-zwemmen",
+  "duur": 7,
+  "figuur": [
+    {
+      "type": "stuiter",
+      "hoogte": 30,
+      "snelheid": 1.1
+    }
+  ],
+  "delen": {
+    "ogen": [
+      {
+        "type": "knipper",
+        "elke": 2.4
+      }
+    ],
+    "strik": [
+      {
+        "type": "wiebel",
+        "hoek": 10,
+        "snelheid": 1.4
+      }
+    ],
+    "zon": [
+      {
+        "type": "draai",
+        "rondjes": 0.5
+      }
+    ],
+    "wolk": [
+      {
+        "type": "zweef",
+        "hoogte": 8,
+        "breedte": 40,
+        "snelheid": 0.3
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "druppels",
+      "bij": [
+        465,
+        700
+      ],
+      "deel": "figuur",
+      "per_seconde": 3
+    },
+    {
+      "type": "belletjes",
+      "bij": [
+        800,
+        650
+      ],
+      "per_seconde": 2
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "dier-mila-zwemmen"
+    },
+    {
+      "op": 3.8,
+      "naam": "dier-mila-zwemmen"
+    }
+  ]
+}

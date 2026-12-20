@@ -1,0 +1,74 @@
+{
+  "titel": "In de bergen",
+  "verhaal": "Mila is in de bergen. Die bergen zijn zo hoog dat er sneeuw op de top ligt, zelfs in de zomer! Mila heeft een lantaarntje mee, voor als het donker wordt. Zwaai jij ook?",
+  "volgorde": 6,
+  "geluid": "dier-mila-bergen",
+  "duur": 7,
+  "figuur": [],
+  "delen": {
+    "arm-zwaai": [
+      {
+        "type": "wiebel",
+        "hoek": 22,
+        "snelheid": 1.6,
+        "midden": -6,
+        "fase": 0
+      }
+    ],
+    "lantaarn": [
+      {
+        "type": "wiebel",
+        "hoek": 10,
+        "snelheid": 1
+      }
+    ],
+    "wolken": [
+      {
+        "type": "zweef",
+        "hoogte": 8,
+        "breedte": 45,
+        "snelheid": 0.25
+      }
+    ],
+    "zon": [
+      {
+        "type": "pulseer",
+        "schaal": 0.06,
+        "snelheid": 0.8
+      }
+    ],
+    "ogen": [
+      {
+        "type": "knipper",
+        "elke": 2.4
+      }
+    ],
+    "strik": [
+      {
+        "type": "wiebel",
+        "hoek": 10,
+        "snelheid": 1.4
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "blaadjes",
+      "bij": [
+        500,
+        300
+      ],
+      "per_seconde": 1.2
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "dier-mila-bergen"
+    },
+    {
+      "op": 3.8,
+      "naam": "dier-mila-bergen"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "titel": "Mila de fee",
+  "verhaal": "Mila is een fee, met vlindertjes op haar wangen. Ze zwaait met haar toverstaf en er komt toverstof uit. Mila heeft vier vleugels, net als een vlinder. Tel jij ze mee?",
+  "volgorde": 5,
+  "geluid": "dier-mila-fee",
+  "duur": 7,
+  "figuur": [
+    {
+      "type": "zweef",
+      "hoogte": 22,
+      "snelheid": 0.6
+    }
+  ],
+  "delen": {
+    "vleugel-links": [
+      {
+        "type": "klapper",
+        "as": "x",
+        "diepte": 0.25,
+        "snelheid": 2.2
+      }
+    ],
+    "vleugel-rechts": [
+      {
+        "type": "klapper",
+        "as": "x",
+        "diepte": 0.25,
+        "snelheid": 2.2
+      }
+    ],
+    "arm-toverstaf": [
+      {
+        "type": "wiebel",
+        "hoek": 14,
+        "snelheid": 1.3,
+        "midden": -4
+      }
+    ],
+    "ster": [
+      {
+        "type": "draai",
+        "rondjes": 2,
+        "van": 1,
+        "tot": 5.5
+      }
+    ],
+    "ogen": [
+      {
+        "type": "knipper",
+        "elke": 2.4
+      }
+    ],
+    "strik": [
+      {
+        "type": "wiebel",
+        "hoek": 10,
+        "snelheid": 1.4
+      }
+    ],
+    "vlinder": [
+      {
+        "type": "zweef",
+        "hoogte": 25,
+        "breedte": 30,
+        "snelheid": 0.6
+      }
+    ],
+    "ster-lucht": [
+      {
+        "type": "pulseer",
+        "schaal": 0.15,
+        "snelheid": 1.4
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "toverstof",
+      "bij": [
+        800,
+        257
+      ],
+      "deel": "arm-toverstaf",
+      "per_seconde": 7
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "dier-mila-fee"
+    },
+    {
+      "op": 3.8,
+      "naam": "glitter"
+    }
+  ]
+}

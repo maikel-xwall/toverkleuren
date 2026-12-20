@@ -108,6 +108,17 @@ Dit geluid klinkt bij de start van het tot leven komen (en waar het animatiebest
 | `dier-vlinders.mp3` | Zacht gefladder |
 | `dier-taart.mp3` | 'Lang zal ze leven'-achtig deuntje (eigen melodie) + confettiknal |
 | `dier-slaapeenhoorn.mp3` | Slaapliedje-tingel + zacht snurken |
+| **Mila** (naam = `dier-mila-<kleurplaat>`) | |
+| `dier-mila-mila.mp3` | Blij 'Hoi!' met een giecheltje |
+| `dier-mila-draaimolen.mp3` | Draaiorgel-deuntje |
+| `dier-mila-theekopje.mp3` | 'Wiii!' en kopjes die tinkelen |
+| `dier-mila-bakker.mp3` | Ovenbelletje 'ting!' |
+| `dier-mila-fee.mp3` | Tovertingeltje met vleugelgefladder |
+| `dier-mila-bergen.mp3` | Vogeltjes en een echo 'joehoe!' |
+| `dier-mila-zwemmen.mp3` | Golfjes en een plons |
+| `dier-mila-papa.mp3` | Fototoestel-klik en gelach |
+| `dier-mila-mama.mp3` | Zacht 'mwah!' kusje |
+| `dier-mila-eekhoorn.mp3` | Ritselende blaadjes en een piepje |
 
 De namen voor fase 3 kunnen nog licht veranderen; deze lijst wordt dan bijgewerkt.
 

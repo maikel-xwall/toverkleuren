@@ -13,7 +13,10 @@ import { getPage } from '../content/catalog';
 import { isPainted } from '../engine/page';
 import { exportImage } from './export';
 import { settings } from '../store/save';
-import { testStem } from '../audio/verhaal';
+import { testStem, zeg } from '../audio/verhaal';
+import { beloning } from '../store/save';
+import { STICKERS, stickerSvg } from '../engine/stickers';
+import { stickerOpen, voortgang } from './beloning';
 
 export function homeScreen(): Screen {
   const letters = [...t.appNaam].map((ch, i) => `<span style="--i:${i}">${ch}</span>`).join('');
@@ -21,7 +24,9 @@ export function homeScreen(): Screen {
     h('div', { class: 'home-deco', html: '<i></i><i></i><i></i><i></i><i></i><i></i>' }),
     h('h1', { class: 'logo', html: letters, 'aria-label': t.appNaam }),
     button('spelen', `${icons.play}<span>${t.spelen}</span>`, () => { sound.applySettings(); navigate('#/themas'); }, { label: t.spelen }),
+    button('spelletjes-knop', `${icons.spel}<span>${t.spelletjes}</span>`, () => { sound.applySettings(); navigate('#/spelletjes'); }, { label: t.spelletjes }),
     button('rond galerij-knop', icons.images, () => navigate('#/tekeningen'), { label: t.mijnTekeningen }),
+    button('rond boekje-knop', icons.medaille, () => navigate('#/boekje'), { label: t.boekje }),
     button('rond klein instel-knop', icons.gear, async () => { if (await parentGate()) navigate('#/instellingen'); }, { label: t.instellingen })
   );
   const hint = menuHint(el, () => el.querySelector('.spelen'), 2500, 'stem-spelen');
@@ -91,6 +96,26 @@ export function galleryScreen(mode?: string): Screen {
   return { el };
 }
 
+/** Mijn boekje: stempels, voortgang naar het volgende cadeautje en de verzamelde stickers. */
+export function boekjeScreen(): Screen {
+  const n = beloning.aantal();
+  const stk = h('div', { class: 'boekje-stickers' });
+  for (const s of STICKERS) {
+    const open = stickerOpen(s.pak);
+    const b = button('boekje-sticker' + (open ? '' : ' op-slot'), stickerSvg(s.id, open ? undefined : '#d9d2e0', 80) + (open ? '' : `<span class="slotje">${icons.lock}</span>`),
+      () => zeg(open ? s.naam.replace(/^./, c => c.toUpperCase()) + '!' : t.stickerOpSlot), { label: s.naam, sound: 'kies' });
+    stk.append(b);
+  }
+  const el = h('div', { class: 'screen kies boekje' },
+    h('div', { class: 'kop' }, button('rond', icons.home, () => navigate('#/'), { label: t.thuis }), h('div', { class: 'kop-icoon', html: icons.medaille })),
+    h('div', { class: 'boekje-inhoud' },
+      h('div', { class: 'boekje-stempels' },
+        button('grote-stempel', `${icons.star}<b>${n}</b>`, () => zeg(t.boekjeZin(n)), { label: t.boekjeZin(n), sound: 'stempel' }),
+        voortgang(n)),
+      stk));
+  return { el };
+}
+
 /** Instellingen (alleen na de ouderpoort). */
 export function settingsScreen(): Screen {
   const toggle = (key: 'muziek' | 'geluid' | 'verhaal', icon: string, label: string) => {
@@ -125,6 +150,7 @@ export function settingsScreen(): Screen {
       h('div', { class: 'wis-blok' },
         holdButton('wis-knop', icons.trash, 3000, () => {
           for (const it of pages.all()) pages.remove(it.key);
+          beloning.wis();
           melding.textContent = t.gewist;
         }, t.allesWissen),
         h('div', {}, h('strong', {}, t.allesWissen), h('p', {}, t.allesWissenUitleg))),

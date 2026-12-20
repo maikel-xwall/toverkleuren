@@ -149,3 +149,13 @@ export function vertel(tekst: string, bestand: string, onZin: (zin: string | nul
     }
   };
 }
+
+/** Korte gesproken zin (spelletjes). Een nieuwe zin onderbreekt de vorige. */
+let huidig: Verteller | null = null;
+export function zeg(tekst: string, onZin: (zin: string | null) => void = () => {}): Promise<void> {
+  huidig?.stop();
+  const v = vertel(tekst, '', onZin);
+  huidig = v;
+  return v.klaar;
+}
+export function stilte() { huidig?.stop(); huidig = null; }

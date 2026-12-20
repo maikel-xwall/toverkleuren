@@ -10,7 +10,9 @@ export type Paint =
 
 export interface Stroke { p: Paint | { k: 'gum' }; w: number; pts: number[] }
 export interface RegionState { f?: Paint; s?: Stroke[] }
-export interface PageState { r: Record<string, RegionState> }
+/** Een geplakte sticker: soort, plek (0..1000), schaal en draaiing. */
+export interface StickerState { s: string; x: number; y: number; sc: number; r: number }
+export interface PageState { r: Record<string, RegionState>; st?: StickerState[] }
 
 /** Een beweging uit de bouwstenenbibliotheek. Zie docs/KLEURPLAAT-FORMAAT.md */
 export interface Move {

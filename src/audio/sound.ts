@@ -45,6 +45,11 @@ const SYNTH: Record<string, Synth> = {
   wauw: (ac, o, t) => { notes(ac, o, t, [523, 659, 784, 1047, 1319], 0.07, 0.35, 'square', 0.08); notes(ac, o, t, [262, 330, 392, 523], 0.07, 0.4, 'triangle', 0.2); noise(ac, o, t + 0.3, 0.6, 0.08, 4000); },
   bubbels: (ac, o, t) => { for (let i = 0; i < 5; i++) tone(ac, o, t + i * 0.09, 300 + Math.random() * 300, 900 + Math.random() * 500, 0.08, 'sine', 0.25); },
   knip: (ac, o, t) => { noise(ac, o, t, 0.05, 0.3, 2500); noise(ac, o, t + 0.12, 0.05, 0.3, 2500); },
+  stempel: (ac, o, t) => { tone(ac, o, t, 180, 60, 0.15, 'sine', 0.5); noise(ac, o, t, 0.08, 0.2, 1200); notes(ac, o, t + 0.15, [784, 1047], 0.08, 0.2, 'triangle', 0.2); },
+  cadeau: (ac, o, t) => { notes(ac, o, t, [392, 523, 659, 784, 1047, 1319, 1568], 0.06, 0.3, 'triangle', 0.18); noise(ac, o, t + 0.1, 0.5, 0.08, 5000); },
+  goed: (ac, o, t) => notes(ac, o, t, [659, 784, 1047], 0.09, 0.22, 'triangle', 0.25),
+  fout: (ac, o, t) => { tone(ac, o, t, 330, 260, 0.18, 'triangle', 0.2); tone(ac, o, t + 0.2, 260, 200, 0.22, 'triangle', 0.2); },
+  pop: (ac, o, t) => { tone(ac, o, t, 500, 1300, 0.08, 'sine', 0.35); noise(ac, o, t, 0.04, 0.1, 3000); },
   'dier-vis': (ac, o, t) => { tone(ac, o, t, 250, 700, 0.15, 'sine', 0.35); tone(ac, o, t + 0.2, 300, 900, 0.15, 'sine', 0.35); },
   'dier-krab': (ac, o, t) => { for (let i = 0; i < 4; i++) noise(ac, o, t + i * 0.1, 0.04, 0.35, 2000); tone(ac, o, t + 0.45, 500, 700, 0.15, 'square', 0.08); },
   'dier-kwal': (ac, o, t) => { const g = ac.createGain(); g.gain.value = 1; g.connect(o); tone(ac, g, t, 400, 250, 0.5, 'sine', 0.3); tone(ac, g, t + 0.05, 600, 380, 0.45, 'sine', 0.15); },
@@ -118,6 +123,34 @@ class Sound {
     return { duur: buf.duration, stop: () => { try { s.stop(); } catch { /* al klaar */ } } };
   }
 
+  /**
+   * Dansliedje na het tot leven komen. Speelt assets/sounds/liedje-<thema>.mp3 of liedje.mp3 als die er is,
+   * anders een vrolijk gesynthetiseerd deuntje. Geeft tempo en duur terug zodat de tekening op de maat kan dansen.
+   */
+  async liedje(thema: string): Promise<{ bpm: number; duur: number; stop: () => void }> {
+    const bpm = 132, beat = 60 / bpm;
+    if (!this.ac || !settings.get().geluid) return { bpm, duur: 16 * beat, stop: () => {} };
+    for (const naam of [`liedje-${thema}`, 'liedje']) {
+      if (fileByName.has(naam)) { const r = await this.speelLang(naam); if (r) return { bpm, ...r }; }
+    }
+    const ac = this.ac, out = this.sfx;
+    const keuze = [...thema].reduce((a, c) => a + c.charCodeAt(0), 0) % LIEDJES.length;
+    const mel = LIEDJES[keuze];
+    const t0 = ac.currentTime + 0.05;
+    const g = ac.createGain(); g.gain.value = 1; g.connect(out);
+    mel.forEach((f, i) => {
+      const t = t0 + i * beat / 2;
+      if (f) tone(ac, g, t, f, f, beat * 0.45, 'square', 0.07), tone(ac, g, t, f * 2, f * 2, beat * 0.3, 'sine', 0.05);
+      if (i % 2 === 0) {
+        const b = [131, 165, 196, 175][Math.floor(i / 8) % 4];
+        tone(ac, g, t, b, b, beat * 0.5, 'triangle', 0.16);           // bas
+        if (i % 4 === 0) tone(ac, g, t, 120, 45, 0.12, 'sine', 0.35); // trommel
+        else noise(ac, g, t, 0.06, 0.12, 6000);                        // tik
+      }
+    });
+    return { bpm, duur: mel.length * beat / 2, stop: () => { g.gain.setTargetAtTime(0, ac.currentTime, 0.05); } };
+  }
+
   /* ---------- achtergrondmuziek ---------- */
   private async startMusic() {
     if (!this.ac || this.musicTimer || this.musicNode) return;
@@ -161,6 +194,13 @@ class Sound {
     if (hidden) this.ac.suspend(); else this.ac.resume();
   }
 }
+
+// drie korte, vrolijke deuntjes (achtste noten, 0 = rust)
+const LIEDJES: number[][] = [
+  [523, 523, 659, 784, 880, 784, 659, 0, 587, 587, 698, 880, 784, 698, 587, 0, 523, 659, 784, 1047, 988, 880, 784, 0, 659, 784, 659, 587, 523, 0, 523, 0],
+  [392, 523, 523, 659, 523, 659, 784, 0, 698, 659, 587, 659, 523, 0, 392, 0, 440, 523, 587, 659, 698, 784, 880, 0, 784, 659, 587, 494, 523, 0, 523, 0],
+  [659, 0, 659, 784, 659, 523, 587, 0, 698, 0, 698, 880, 698, 587, 659, 0, 784, 880, 784, 659, 587, 659, 523, 0, 587, 659, 587, 494, 523, 0, 0, 0]
+];
 
 export const sound = new Sound();
 document.addEventListener('visibilitychange', () => sound.suspendAll(document.hidden));

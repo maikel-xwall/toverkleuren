@@ -1,0 +1,82 @@
+{
+  "titel": "Mila",
+  "verhaal": "Dit is Mila! Mila heeft een bril met twee rondjes. Daarmee ziet ze alles heel goed. Op haar broekje staan twee bloemetjes. Tel maar mee: één, twee! Mila zwaait naar jou. Zwaai jij ook?",
+  "volgorde": 1,
+  "geluid": "dier-mila-mila",
+  "duur": 7,
+  "figuur": [
+    {
+      "type": "stuiter",
+      "hoogte": 12,
+      "snelheid": 1.2
+    }
+  ],
+  "delen": {
+    "arm-zwaai": [
+      {
+        "type": "wiebel",
+        "hoek": 22,
+        "snelheid": 1.6,
+        "midden": -6,
+        "fase": 0
+      }
+    ],
+    "ogen": [
+      {
+        "type": "knipper",
+        "elke": 2.4
+      }
+    ],
+    "strik": [
+      {
+        "type": "wiebel",
+        "hoek": 10,
+        "snelheid": 1.4
+      }
+    ],
+    "wolk": [
+      {
+        "type": "zweef",
+        "hoogte": 10,
+        "breedte": 30,
+        "snelheid": 0.3
+      }
+    ],
+    "vlinder": [
+      {
+        "type": "zweef",
+        "hoogte": 30,
+        "breedte": 40,
+        "snelheid": 0.5
+      }
+    ],
+    "zon": [
+      {
+        "type": "draai",
+        "rondjes": 0.5
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "hartjes",
+      "bij": [
+        500,
+        300
+      ],
+      "deel": "figuur",
+      "per_seconde": 1.4,
+      "van": 0.8
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "dier-mila-mila"
+    },
+    {
+      "op": 3.8,
+      "naam": "dier-mila-mila"
+    }
+  ]
+}

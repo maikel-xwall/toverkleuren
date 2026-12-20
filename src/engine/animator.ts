@@ -77,11 +77,17 @@ export class Animator {
   /** Wanneer de beweging uitdooft; kan langer dan `duration` (tijdens een verhaaltje). */
   private end: number;
   onDone: (() => void) | null = null;
+  /** Wordt om de twee tellen aangeroepen tijdens het dansen (voor muzieknootjes). */
+  opTel: (() => void) | null = null;
 
   constructor(private view: PageView, private spec: AnimSpec, private theme?: ThemeSpec) {
     this.duration = spec.duur ?? 7;
     this.end = this.duration;
   }
+  private dansVan = -1;
+  private dansBpm = 120;
+  /** Dansen op de maat (vanaf nu), bovenop de gewone bewegingen. */
+  dans(bpm: number) { this.dansVan = this.t; this.dansBpm = bpm; }
   /** Blijf bewegen tot eindig() wordt aangeroepen. */
   houdVast() { this.end = 1e6; }
   /** Rustig uitdoven (minstens tot de gewone duur). */
@@ -90,6 +96,7 @@ export class Animator {
   start() {
     this.t = 0;
     this.end = this.duration;
+    this.dansVan = -1;
     this.running = true;
     this.emitAcc.clear();
     this.soundsDone.clear();
@@ -110,8 +117,9 @@ export class Animator {
     const moves: Record<string, Move[]> = { ...(this.spec.delen ?? {}) };
     if (this.spec.figuur) moves.figuur = [...(moves.figuur ?? []), ...this.spec.figuur];
     for (const part of this.view.parts.values()) {
-      const list = moves[part.name];
-      if (!list) { part.local = IDENTITY; continue; }
+      const list = moves[part.name] ?? [];
+      const danst = part.name === 'figuur' && this.dansVan >= 0;
+      if (!list.length && !danst) { part.local = IDENTITY; continue; }
       const pose: Pose = { tx: 0, ty: 0, rot: 0, sx: 1, sy: 1 };
       for (const m of list) {
         const van = m.van ?? 0, tot = m.tot ?? D;
@@ -119,6 +127,17 @@ export class Animator {
         const lt = (m.tot !== undefined ? Math.min(t, tot) : t) - van;
         const e = m.van !== undefined || m.tot !== undefined ? smoothstep(van, van + 0.4, t) * (1 - smoothstep(tot - 0.4, tot, t)) * env : env;
         applyMove(m, lt, e, tot - van, pose);
+      }
+      if (danst && t >= this.dansVan) {
+        // op de maat: hupje op elke tel, heen-en-weer per maat
+        const tel = (t - this.dansVan) * this.dansBpm / 60;
+        const k = smoothstep(this.dansVan, this.dansVan + 0.5, t) * env;
+        const hup = Math.abs(Math.sin(Math.PI * tel));
+        pose.ty -= hup * 34 * k;
+        pose.rot += Math.sin(Math.PI * tel / 2) * 7 * k;
+        pose.sx *= 1 + (1 - hup) * 0.05 * k;
+        pose.sy *= 1 - (1 - hup) * 0.05 * k;
+        if (Math.floor(tel) !== Math.floor(tel - dt * this.dansBpm / 60) && Math.floor(tel) % 2 === 0) this.opTel?.();
       }
       part.local = poseMatrix(pose, part.pivot[0], part.pivot[1]);
     }

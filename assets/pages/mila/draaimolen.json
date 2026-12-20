@@ -1,0 +1,86 @@
+{
+  "titel": "Draaimolen",
+  "verhaal": "Mila zit op een paardje in de draaimolen. Het paardje gaat op en neer, en rond en rond. Mila houdt de paal goed vast, dan is het veilig. Welke kleur krijgt jouw paardje?",
+  "volgorde": 2,
+  "geluid": "dier-mila-draaimolen",
+  "duur": 7,
+  "figuur": [],
+  "delen": {
+    "paard": [
+      {
+        "type": "zweef",
+        "hoogte": 38,
+        "snelheid": 0.55
+      },
+      {
+        "type": "wiebel",
+        "hoek": 3,
+        "snelheid": 0.55
+      }
+    ],
+    "arm-zwaai": [
+      {
+        "type": "wiebel",
+        "hoek": 22,
+        "snelheid": 1.6,
+        "midden": -6,
+        "fase": 0
+      }
+    ],
+    "ogen": [
+      {
+        "type": "knipper",
+        "elke": 2.4
+      }
+    ],
+    "strik": [
+      {
+        "type": "wiebel",
+        "hoek": 10,
+        "snelheid": 1.4
+      }
+    ],
+    "paard-oog": [
+      {
+        "type": "knipper",
+        "elke": 2.8,
+        "fase": 0.4
+      }
+    ],
+    "bol": [
+      {
+        "type": "wiebel",
+        "hoek": 8,
+        "snelheid": 1.2
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "noten",
+      "bij": [
+        500,
+        230
+      ],
+      "per_seconde": 2
+    },
+    {
+      "type": "sterren",
+      "bij": [
+        300,
+        190
+      ],
+      "per_seconde": 0.8
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "dier-mila-draaimolen"
+    },
+    {
+      "op": 3.8,
+      "naam": "dier-mila-draaimolen"
+    }
+  ]
+}

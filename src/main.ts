@@ -1,6 +1,7 @@
 import './styles.css';
 import { route, startRouter } from './ui/router';
-import { homeScreen, themesScreen, pagesScreen, galleryScreen, settingsScreen } from './ui/screens';
+import { homeScreen, themesScreen, pagesScreen, galleryScreen, settingsScreen, boekjeScreen } from './ui/screens';
+import { spellenScreen, spelScreen } from './ui/spellen';
 import { colorScreen } from './ui/color';
 import { sound } from './audio/sound';
 import { registerSW } from 'virtual:pwa-register';
@@ -10,6 +11,9 @@ route(/^themas$/, themesScreen);
 route(/^thema\/([\w-]+)$/, pagesScreen);
 route(/^tekeningen(?:\/(ouder))?$/, galleryScreen);
 route(/^instellingen$/, settingsScreen);
+route(/^boekje$/, boekjeScreen);
+route(/^spelletjes$/, spellenScreen);
+route(/^spel\/(\w+)$/, spelScreen);
 route(/^kleur\/([\w-]+)\/([\w-]+)$/, colorScreen);
 
 // geluid mag pas na de eerste aanraking

@@ -1,0 +1,72 @@
+{
+  "titel": "Mila en papa",
+  "verhaal": "Mila en papa maken een grappige foto. Papa lacht en Mila steekt haar tong uit! Papa heeft kort, donker haar en Mila heeft blond haar. Kun jij ook een grappig gezicht trekken?",
+  "volgorde": 8,
+  "geluid": "dier-mila-papa",
+  "duur": 7,
+  "figuur": [],
+  "delen": {
+    "mila": [
+      {
+        "type": "wiebel",
+        "hoek": 4,
+        "snelheid": 0.9
+      }
+    ],
+    "papa": [
+      {
+        "type": "wiebel",
+        "hoek": 3,
+        "snelheid": 0.9,
+        "fase": 0.5
+      }
+    ],
+    "ogen": [
+      {
+        "type": "knipper",
+        "elke": 2.4
+      }
+    ],
+    "papa-ogen": [
+      {
+        "type": "knipper",
+        "elke": 2.6,
+        "fase": 0.5
+      }
+    ],
+    "strik": [
+      {
+        "type": "wiebel",
+        "hoek": 10,
+        "snelheid": 1.4
+      }
+    ],
+    "hart-groot": [
+      {
+        "type": "pulseer",
+        "schaal": 0.12,
+        "snelheid": 1.3
+      }
+    ]
+  },
+  "deeltjes": [
+    {
+      "type": "hartjes",
+      "bij": [
+        500,
+        500
+      ],
+      "per_seconde": 2
+    }
+  ],
+  "geluiden": [
+    {
+      "op": 0.4,
+      "naam": "dier-mila-papa"
+    },
+    {
+      "op": 3.8,
+      "naam": "dier-mila-papa"
+    }
+  ]
+}

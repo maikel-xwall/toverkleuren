@@ -5,6 +5,9 @@ const s = (body: string, vb = '0 0 48 48') =>
 export const icons = {
   play: s('<path d="M17 11 L37 24 L17 37 Z" fill="currentColor"/>'),
   book: s('<path d="M24 13 C19 9 12 9 7 11 V37 C12 35 19 35 24 39 C29 35 36 35 41 37 V11 C36 9 29 9 24 13 Z"/><path d="M24 13 V39"/>'),
+  sticker: s('<path d="M10 10 H38 V28 L28 38 H10 Z"/><path d="M38 28 H28 V38" fill="currentColor"/><circle cx="19" cy="21" r="2" fill="currentColor"/><circle cx="29" cy="21" r="2" fill="currentColor"/><path d="M18 29 Q24 33 30 28"/>'),
+  spel: s('<path d="M10 18 H18 Q18 11 24 11 Q30 11 30 18 H38 V26 Q31 26 31 32 Q31 38 38 38 V40 H10 Z" fill="currentColor" stroke-width="3.5"/>'),
+  medaille: s('<path d="M10 8 H34 Q38 8 38 12 V40 H14 Q10 40 10 36 Z"/><path d="M10 34 Q10 31 14 31 H38"/><path d="M24 12 L26.5 17.5 L32 18 L28 22 L29 27.5 L24 25 L19 27.5 L20 22 L16 18 L21.5 17.5 Z" fill="currentColor" stroke-width="2"/>'),
   home: s('<path d="M8 23 L24 9 L40 23"/><path d="M13 20 V39 H35 V20" /><path d="M21 39 V29 H27 V39"/>'),
   back: s('<path d="M28 10 L14 24 L28 38"/>'),
   check: s('<path d="M10 25 L20 35 L39 14" stroke-width="7"/>'),
@@ -17,6 +20,7 @@ export const icons = {
   replay: s('<path d="M38 24 A14 14 0 1 1 33 13"/><path d="M34 5 L34 14 L25 14"/>'),
   plus: s('<path d="M24 10 V38 M10 24 H38" stroke-width="6"/>'),
   gear: s('<circle cx="24" cy="24" r="6"/><path d="M24 6 V11 M24 37 V42 M6 24 H11 M37 24 H42 M11 11 L15 15 M33 33 L37 37 M11 37 L15 33 M33 15 L37 11"/>'),
+  sterLeeg: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 L29.5 17 L43 18 L32.5 27 L36 41 L24 33.5 L12 41 L15.5 27 L5 18 L18.5 17 Z" fill="currentColor" stroke="rgba(43,34,51,.25)" stroke-width="3" stroke-linejoin="round"/></svg>',
   star: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 L29.5 17 L43 18 L32.5 27 L36 41 L24 33.5 L12 41 L15.5 27 L5 18 L18.5 17 Z" fill="#ffd23f" stroke="#e8a400" stroke-width="3" stroke-linejoin="round"/></svg>',
   images: s('<rect x="8" y="10" width="32" height="28" rx="5"/><circle cx="18" cy="20" r="3.5" fill="currentColor"/><path d="M10 35 L21 26 L28 32 L33 28 L40 34"/>'),
   music: s('<path d="M18 34 V12 L38 8 V30"/><circle cx="13" cy="34" r="5" fill="currentColor"/><circle cx="33" cy="30" r="5" fill="currentColor"/>'),

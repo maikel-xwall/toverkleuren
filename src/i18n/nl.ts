@@ -40,5 +40,18 @@ export const t = {
   verhaal: 'Verhaaltje voorlezen',
   testStem: 'Stem testen',
   kleurZin: (kleur: string) => `Wauw, jij koos veel ${kleur}!`,
+  stickers: 'Stickers',
+  stickerOpSlot: 'Deze sticker zit nog in een cadeautje. Maak meer tekeningen af!',
+  cadeau: 'Cadeautje',
+  cadeauZin: 'Een cadeautje voor jou! Tik erop!',
+  nieuweStickers: 'Wauw! Nieuwe stickers! Plak ze op je tekening.',
+  spelletjes: 'Spelletjes',
+  spelKleuren: 'Kleuren',
+  spelTellen: 'Tellen',
+  spelDieren: 'Dieren',
+  spelKlaar: 'Goed gedaan! Je bent een kampioen!',
+  nogEens: 'Nog een keer horen',
+  boekje: 'Mijn boekje',
+  boekjeZin: (n: number) => n === 1 ? 'Je hebt al één stempel!' : `Je hebt al ${n} stempels!`,
   privacy: 'Geen account, geen advertenties, geen tracking. Alles blijft op dit apparaat.'
 } as const;

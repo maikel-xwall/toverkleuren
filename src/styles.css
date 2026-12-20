@@ -230,3 +230,113 @@ img { -webkit-user-drag: none; }
   .kies .tegels, .kies .platen { padding-left: calc(var(--btn) + 30px + var(--safe-l)); padding-top: calc(12px + var(--safe-t)); padding-bottom: calc(12px + var(--safe-b)); }
   .instellingen .kop { position: static; flex-direction: row; }
 }
+
+/* ---------- stickers ---------- */
+.stickers .sticker { cursor: grab; }
+.sticker-in { transform-box: fill-box; transform-origin: center; }
+.sticker.plop-in .sticker-in { animation: plakken .45s cubic-bezier(.3, 1.8, .5, 1); }
+.sticker.pakt .sticker-in { transform: scale(1.15); filter: drop-shadow(0 6px 4px rgba(0, 0, 0, .25)); }
+@keyframes plakken { from { transform: scale(0) rotate(-30deg); } to { transform: none; } }
+.kleur.leven .sticker-in { animation: stickerdans .5s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+@keyframes stickerdans { from { transform: rotate(-8deg) scale(1); } to { transform: rotate(8deg) scale(1.1); } }
+.swatches.met-stickers .swatch { border-radius: 18px; background: #fff; display: grid; place-items: center; box-shadow: 0 3px 8px rgba(43, 34, 51, .12); }
+.sticker-knop svg { width: 82%; height: 82%; }
+.op-slot { position: relative; opacity: .75; }
+.slotje { position: absolute; right: 2px; bottom: 2px; width: 26px; height: 26px; border-radius: 50%; background: #fff; color: #6b6075; display: grid; place-items: center; box-shadow: 0 2px 4px rgba(0, 0, 0, .15); }
+.slotje svg { width: 18px; height: 18px; }
+
+/* ---------- stempel en cadeautje ---------- */
+.stempel-laag { position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; pointer-events: none; background: rgba(255, 255, 255, 0); transition: background .3s, opacity .3s; }
+.stempel-laag.aan { background: rgba(255, 255, 255, .55); }
+.stempel-laag.weg { opacity: 0; }
+.stempel { width: clamp(130px, 34vmin, 220px); aspect-ratio: 1; border-radius: 50%; background: #ffd23f; border: 8px dashed #ff8a3d; display: grid; place-items: center;
+  box-shadow: 0 10px 0 rgba(43, 34, 51, .15); transform: scale(3) rotate(-30deg); opacity: 0; transition: transform .45s cubic-bezier(.5, 0, .7, 1.4), opacity .2s; }
+.stempel span { width: 66%; color: #fff; }
+.stempel span svg { width: 100%; height: 100%; filter: drop-shadow(0 4px 0 rgba(43, 34, 51, .2)); }
+.stempel-laag.aan .stempel { transform: scale(1) rotate(-8deg); opacity: 1; }
+.voortgang { display: flex; align-items: center; gap: 8px; background: #fff; padding: 10px 16px; border-radius: 999px; box-shadow: 0 5px 0 rgba(43, 34, 51, .1); }
+.voortgang > span { width: clamp(34px, 8vmin, 52px); height: clamp(34px, 8vmin, 52px); color: #e6dfee; }
+.voortgang > span svg { width: 100%; height: 100%; }
+.voortgang > span.vol { color: #ffd23f; animation: boing .45s; }
+.voortgang-kado { margin-left: 6px; }
+.cadeau-laag { position: fixed; inset: 0; z-index: 60; background: rgba(43, 34, 51, .55); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; opacity: 0; transition: opacity .3s; }
+.cadeau-laag.aan { opacity: 1; }
+.cadeau-laag.weg { opacity: 0; }
+.fx-canvas.boven { z-index: 70; }
+.cadeau-doos svg { width: clamp(180px, 45vmin, 300px); height: auto; filter: drop-shadow(0 12px 10px rgba(0, 0, 0, .3)); }
+.cadeau-doos.wiebelt { animation: kadowiebel 1.2s ease-in-out infinite; }
+.cadeau-doos.open { animation: none; transform: scale(1.5); opacity: 0; transition: transform .4s, opacity .4s; }
+@keyframes kadowiebel { 0%, 60%, 100% { transform: rotate(0) scale(1); } 70% { transform: rotate(-8deg) scale(1.05); } 80% { transform: rotate(8deg) scale(1.08); } 90% { transform: rotate(-5deg) scale(1.05); } }
+.cadeau-nieuw { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; max-width: 90vw; }
+.cadeau-sticker { background: #fff; border-radius: 28px; padding: 10px; box-shadow: 0 8px 0 rgba(0, 0, 0, .15); animation: plakken .5s cubic-bezier(.3, 1.8, .5, 1) both; }
+.cadeau-sticker svg { width: clamp(80px, 20vmin, 140px); height: auto; display: block; }
+.cadeau-sluit { width: calc(var(--btn) * 1.4); height: calc(var(--btn) * 1.4); border-radius: 50%; background: linear-gradient(180deg, #6ee08f, #2fbf62); color: #fff; box-shadow: 0 7px 0 #1f9a4c;
+  opacity: 0; pointer-events: none; transform: scale(.5); transition: opacity .3s, transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+.cadeau-sluit svg { width: 60%; height: 60%; }
+.cadeau-laag.kan-sluiten .cadeau-sluit { opacity: 1; pointer-events: auto; transform: none; }
+
+/* ---------- start: spelletjes en boekje ---------- */
+.spelletjes-knop { display: flex; align-items: center; gap: 14px; padding: 0 40px 0 30px; height: clamp(70px, 15vmin, 104px); border-radius: 999px; margin-top: -2vmin;
+  background: linear-gradient(180deg, #ffb35c, #ff8a3d); color: #fff; font-size: clamp(24px, 5.6vmin, 42px); font-weight: 900; box-shadow: 0 8px 0 #d96a22, 0 14px 26px rgba(217, 106, 34, .3); }
+.spelletjes-knop svg { width: 1.2em; height: 1.2em; }
+.spelletjes-knop span { text-shadow: 0 3px 0 rgba(0, 0, 0, .15); }
+.boekje-knop { position: absolute; right: calc(20px + var(--safe-r)); bottom: calc(20px + var(--safe-b)); width: calc(var(--btn) * 1.2); height: calc(var(--btn) * 1.2); background: #fff; color: #ff8a3d; }
+@media (orientation: landscape) and (max-height: 500px) { .home { gap: 3vmin; } .logo { font-size: clamp(36px, 11vmin, 80px); } }
+
+/* ---------- boekje ---------- */
+.boekje { background: #fff7e0; }
+.boekje-inhoud { flex: 1; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 8px calc(20px + var(--safe-r)) calc(24px + var(--safe-b)) calc(20px + var(--safe-l)); }
+.boekje-stempels { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px; }
+.grote-stempel { position: relative; width: clamp(100px, 24vmin, 150px); aspect-ratio: 1; border-radius: 50%; background: #ffd23f; border: 6px dashed #ff8a3d; color: #fff; display: grid; place-items: center; }
+.grote-stempel svg { width: 70%; height: 70%; }
+.grote-stempel b { position: absolute; font-size: clamp(28px, 7vmin, 44px); color: var(--ink); -webkit-text-stroke: 0; }
+.boekje-stickers { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(76px, 16vmin, 110px), 1fr)); gap: 12px; width: 100%; max-width: 900px; }
+.boekje-sticker { background: #fff; border-radius: 22px; aspect-ratio: 1; display: grid; place-items: center; box-shadow: 0 4px 0 rgba(43, 34, 51, .08); }
+.boekje-sticker svg { width: 78%; height: 78%; }
+
+/* ---------- spelletjes ---------- */
+.spel-tegels { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(96px, 1fr); }
+@media (orientation: portrait) { .spel-tegels { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(3, minmax(96px, 1fr)); } }
+.spel-tegel { background: var(--kleur, #fff); }
+.spel-plaatje { flex: 1 1 0; min-height: 0; width: 100%; display: grid; place-items: center; }
+.spel-plaatje > svg, .spel-plaatje > img { width: 100%; height: 100%; object-fit: contain; }
+.tel-plaatje { display: grid; grid-template-columns: repeat(3, auto); gap: 2px 10px; align-items: center; justify-items: center; }
+.tel-plaatje b { font-size: clamp(28px, 8vmin, 56px); color: #ff8a3d; -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; }
+.tel-plaatje svg { width: clamp(30px, 7vmin, 50px); height: auto; }
+.spel { display: flex; flex-direction: column; background: radial-gradient(circle at 30% 20%, #fff 0 30%, transparent 60%), #fdf0f7; }
+.spel-kop { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(12px + var(--safe-t)) calc(16px + var(--safe-r)) 4px calc(16px + var(--safe-l)); flex: none; }
+.rondes { display: flex; gap: 6px; }
+.rondes span { width: clamp(26px, 6vmin, 40px); height: clamp(26px, 6vmin, 40px); color: #e6dfee; transition: color .3s, transform .3s; }
+.rondes span svg { width: 100%; height: 100%; }
+.rondes span.vol { color: #ffd23f; }
+.rondes span.nu { transform: scale(1.25); color: #ffe98a; }
+.speelveld { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4vmin; padding: 8px 16px 110px; }
+.spel-zin { bottom: calc(14px + var(--safe-b)); }
+.spel-wauw { font-size: clamp(64px, 20vmin, 180px); font-weight: 900; color: #ffd23f; -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; animation: plakken .6s cubic-bezier(.3, 1.8, .5, 1); }
+.spel-eind { position: static; opacity: 1; transform: none; pointer-events: auto; }
+.plop-in { animation: plakken .45s cubic-bezier(.3, 1.8, .5, 1) both; }
+.schud { animation: schud .45s; }
+@keyframes schud { 0%, 100% { translate: 0; } 20% { translate: -10px; } 40% { translate: 10px; } 60% { translate: -7px; } 80% { translate: 5px; } }
+/* kleuren */
+.kleur-ding svg { width: min(52vmin, 300px); height: auto; filter: drop-shadow(0 8px 0 rgba(43, 34, 51, .1)); }
+.potten { display: flex; gap: clamp(14px, 5vmin, 40px); }
+.pot { width: clamp(76px, 18vmin, 120px); height: clamp(110px, 26vmin, 170px); border-radius: 24px; background: #fff; box-shadow: 0 6px 0 rgba(43, 34, 51, .12); display: grid; place-items: center; }
+.pot svg { width: 72%; height: 82%; }
+.pot.wenkt { animation: wenk 1s ease-in-out infinite; box-shadow: 0 0 0 6px var(--pot), 0 6px 0 rgba(43, 34, 51, .12); }
+@keyframes wenk { 50% { transform: scale(1.1) rotate(-4deg); } }
+@media (orientation: landscape) and (max-height: 500px) { .speelveld.veld-kleuren { flex-direction: row; padding-bottom: 90px; } .kleur-ding svg { width: min(40vmin, 300px); } }
+/* tellen */
+.teller { display: flex; align-items: center; gap: 4px; min-height: 64px; flex-wrap: wrap; justify-content: center; }
+.teller b { font-size: clamp(44px, 11vmin, 80px); font-weight: 900; color: #ff8a3d; -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; margin-right: 10px; }
+.teller-ding { animation: plakken .4s cubic-bezier(.3, 1.8, .5, 1); }
+.tel-vak { position: relative; flex: 1; width: min(100%, 900px); min-height: 0; align-self: center; }
+.speelveld.veld-tellen { justify-content: flex-start; gap: 0; }
+.tel-ding { position: absolute; width: clamp(70px, 17vmin, 130px); aspect-ratio: 1; transform: translate(-50%, -50%) rotate(var(--r, 0deg)); background: none; }
+.tel-ding svg { width: 100%; height: 100%; filter: drop-shadow(0 5px 0 rgba(43, 34, 51, .12)); }
+.tel-ding.geteld { opacity: 0; transform: translate(-50%, -50%) scale(1.6); transition: opacity .35s, transform .35s; pointer-events: none; }
+/* dieren */
+.dieren { display: flex; gap: clamp(10px, 3vmin, 30px); flex-wrap: wrap; justify-content: center; }
+.dier-kaart { width: clamp(110px, 28vmin, 230px); aspect-ratio: 1; border-radius: 28px; background: #fff; padding: 8px; box-shadow: 0 7px 0 rgba(43, 34, 51, .12); }
+.dier-kaart img { width: 100%; height: 100%; object-fit: contain; }
+.dier-kaart.goed { box-shadow: 0 0 0 7px #2fbf62, 0 7px 0 rgba(43, 34, 51, .12); animation: boing .45s; }
+@media (orientation: portrait) { .dier-kaart { width: clamp(110px, 40vmin, 230px); } }

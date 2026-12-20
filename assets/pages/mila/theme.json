@@ -1,0 +1,11 @@
+{
+  "titel": "Mila",
+  "volgorde": 0,
+  "kleur": "#f3d9ff",
+  "tegel": "tegel.svg",
+  "achtergrond": "achtergrond.svg",
+  "deeltjes": [
+    { "type": "hartjes", "per_seconde": 0.6 },
+    { "type": "toverstof", "per_seconde": 0.9 }
+  ]
+}

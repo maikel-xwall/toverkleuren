@@ -1,5 +1,6 @@
 // PageView: zet een kleurplaat-SVG om in een kleurbare, animeerbare tekening.
-import type { PageState, Paint, RegionState, Stroke } from './types';
+import type { PageState, Paint, RegionState, Stroke, StickerState } from './types';
+import { stickerById } from './stickers';
 import { paintValue } from './paint';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -42,6 +43,8 @@ export class PageView {
   readonly parts = new Map<string, Part>();
   readonly regionList: Region[] = [];
   readonly prefix: string;
+  /** Laag bovenop de tekening met geplakte stickers. */
+  readonly stickerLayer: SVGGElement;
   state: PageState = { r: {} };
 
   constructor(svgText: string, opts: { thumb?: boolean } = {}) {
@@ -116,11 +119,19 @@ export class PageView {
       this.regions.set(id, r);
       this.regionList.push(r);
     });
+    this.stickerLayer = document.createElementNS(NS, 'g') as SVGGElement;
+    this.stickerLayer.setAttribute('class', 'stickers');
+    this.svg.appendChild(this.stickerLayer);
+  }
+
+  renderStickers() {
+    this.stickerLayer.replaceChildren(...(this.state.st ?? []).map((st, i) => stickerEl(st, i)));
   }
 
   setState(s: PageState) {
     this.state = s;
     for (const r of this.regionList) this.renderRegion(r.id);
+    this.renderStickers();
   }
 
   regionState(id: string): RegionState { return this.state.r[id] ?? {}; }
@@ -166,6 +177,17 @@ export class PageView {
   worldOf(part: Part | null | undefined) { return part ? part.world : IDENTITY; }
 }
 
+export function stickerEl(st: StickerState, i: number): SVGGElement {
+  const g = document.createElementNS(NS, 'g') as SVGGElement;
+  g.setAttribute('class', 'sticker');
+  g.dataset.i = String(i);
+  g.setAttribute('transform', `translate(${st.x} ${st.y}) rotate(${st.r}) scale(${st.sc})`);
+  const def = stickerById.get(st.s);
+  // binnenste groep: voor het wiebelen tijdens het tot leven komen
+  g.innerHTML = `<g class="sticker-in" style="--d:${(i * 0.37) % 1.3}s"><g transform="translate(-50 -50)">${def ? def.svg(def.kleur) : ''}</g></g>`;
+  return g;
+}
+
 export function strokeEl(s: Stroke): SVGPathElement {
   const p = document.createElementNS(NS, 'path');
   p.setAttribute('d', strokeD(s.pts));
@@ -189,5 +211,5 @@ export function strokeD(pts: number[]): string {
 }
 
 export const emptyState = (): PageState => ({ r: {} });
-export const isPainted = (s: PageState) => Object.values(s.r).some(r => r.f || (r.s && r.s.length));
+export const isPainted = (s: PageState) => Object.values(s.r).some(r => r.f || (r.s && r.s.length)) || !!s.st?.length;
 export type { Paint };

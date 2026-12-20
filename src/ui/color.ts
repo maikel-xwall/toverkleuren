@@ -14,6 +14,9 @@ import { button, bounce, h, wait } from './dom';
 import { KLEUREN, GLITTERS, PATRONEN } from './palette';
 import { navigate, type Screen } from './router';
 import { Hint } from './hint';
+import { STICKERS, stickerSvg } from '../engine/stickers';
+import { geefStempel, stickerOpen } from './beloning';
+import { zeg } from '../audio/verhaal';
 
 const NS = 'http://www.w3.org/2000/svg';
 const UNDO_MAX = 50;
@@ -64,8 +67,13 @@ export function colorScreen(themeId: string, pageId: string): Screen {
   const swatches = h('div', { class: 'swatches' });
   const tabColors = button('tab actief', icons.palette, () => showTab('kleuren'), { label: t.kleuren, sound: 'kies' });
   const tabFx = button('tab', icons.sparkle, () => showTab('effecten'), { label: t.effecten, sound: 'kies' });
-  const panel = h('div', { class: 'panel' }, h('div', { class: 'tabs' }, tabColors, tabFx, undoBtn), swatches);
-  let tab: 'kleuren' | 'effecten' = 'kleuren';
+  const tabStk = button('tab', icons.sticker, () => showTab('stickers'), { label: t.stickers, sound: 'kies' });
+  const panel = h('div', { class: 'panel' }, h('div', { class: 'tabs' }, tabColors, tabFx, tabStk, undoBtn), swatches);
+  type Tab = 'kleuren' | 'effecten' | 'stickers';
+  let tab: Tab = 'kleuren';
+  let liedjeStop: (() => void) | null = null;
+  let wasKlaar = false;
+  let beloond = false;
 
   const check = button('check', icons.check, () => comeAlive(), { label: t.klaar, sound: null });
   check.addEventListener('pointerdown', ontgrendelSpraak);
@@ -112,10 +120,12 @@ export function colorScreen(themeId: string, pageId: string): Screen {
   restartHint();
   const updateCheck = () => check.classList.toggle('wenkt', paintedCount() >= 3 && !alive);
 
-  function showTab(which: 'kleuren' | 'effecten') {
+  function showTab(which: Tab) {
     tab = which;
     tabColors.classList.toggle('actief', which === 'kleuren');
     tabFx.classList.toggle('actief', which === 'effecten');
+    tabStk.classList.toggle('actief', which === 'stickers');
+    swatches.classList.toggle('met-stickers', which === 'stickers');
     renderSwatches();
   }
 
@@ -139,6 +149,13 @@ export function colorScreen(themeId: string, pageId: string): Screen {
         const b = swatch({ k: 'kleur', c: k.c }, `${t.kleur} ${k.naam}`);
         b.style.setProperty('--sw', k.c);
         if (k.c === '#ffffff') b.classList.add('wit');
+        swatches.append(b);
+      }
+    } else if (tab === 'stickers') {
+      for (const st of STICKERS) {
+        const open = stickerOpen(st.pak);
+        const b = button('swatch sticker-knop' + (open ? '' : ' op-slot'), stickerSvg(st.id, open ? undefined : '#d9d2e0', 64) + (open ? '' : `<span class="slotje">${icons.lock}</span>`),
+          () => open ? plakSticker(st.id) : zeg(t.stickerOpSlot), { label: st.naam, sound: open ? null : 'tik' });
         swatches.append(b);
       }
     } else {
@@ -192,9 +209,11 @@ export function colorScreen(themeId: string, pageId: string): Screen {
   let stroke: { id: string; s: Stroke; el: SVGPathElement; pointer: number; moved: number; sx: number; sy: number } | null = null;
 
   function onPointerDown(e: PointerEvent) {
-    if (!view || alive || stroke) return;
+    if (!view || alive || stroke || sleep) return;
     e.preventDefault();
     sound.unlock();
+    const stEl = (e.target as Element | null)?.closest?.('.sticker') as SVGGElement | null;
+    if (stEl && view.svg.contains(stEl)) return stickerDown(e, stEl);
     const region = view.regionFromTarget(e.target);
     if (!region) return;
     const [x, y] = view.toPage(e.clientX, e.clientY);
@@ -209,6 +228,7 @@ export function colorScreen(themeId: string, pageId: string): Screen {
     sound.play(tool === 'gum' ? 'gum' : paint.k === 'glitter' ? 'glitter' : 'penseel');
   }
   function onPointerMove(e: PointerEvent) {
+    if (sleep) return stickerMove(e);
     if (!stroke || !view || e.pointerId !== stroke.pointer) return;
     e.preventDefault();
     const evs = (e as PointerEvent & { getCoalescedEvents?: () => PointerEvent[] }).getCoalescedEvents?.() ?? [e];
@@ -224,6 +244,7 @@ export function colorScreen(themeId: string, pageId: string): Screen {
     if (stroke.s.p.k === 'glitter' && Math.random() < 0.3) fx.spawn('toverstof', e.clientX, e.clientY, 1, 0.5);
   }
   function onPointerUp(e: PointerEvent) {
+    if (sleep) return stickerUp(e);
     if (!stroke || !view || e.pointerId !== stroke.pointer) return;
     const { id, s, moved } = stroke;
     stroke = null;
@@ -279,6 +300,70 @@ export function colorScreen(themeId: string, pageId: string): Screen {
     requestAnimationFrame(step);
   }
 
+  /* ---------- stickers ---------- */
+  function plakSticker(id: string) {
+    if (!view || alive) return;
+    pushUndo();
+    const lijst = view.state.st ??= [];
+    // een plekje zoeken dat niet bovenop een andere sticker ligt
+    let best: [number, number] = [500, 500], bestD = -1;
+    for (let i = 0; i < 24; i++) {
+      const x = 220 + Math.random() * 560, y = 220 + Math.random() * 560;
+      const d = Math.min(1e9, ...lijst.map(o => Math.hypot(o.x - x, o.y - y)));
+      if (d > bestD) { bestD = d; best = [x, y]; }
+    }
+    lijst.push({ s: id, x: Math.round(best[0]), y: Math.round(best[1]), sc: 1.35, r: Math.round(Math.random() * 30 - 15) });
+    view.renderStickers();
+    const el = view.stickerLayer.lastElementChild as SVGGElement | null;
+    el?.classList.add('plop-in');
+    sound.play('pop');
+    if (el) { const b = el.getBoundingClientRect(); fx.spawn('sterren', b.left + b.width / 2, b.top + b.height / 2, 5, 0.5); }
+    scheduleSave();
+  }
+  let sleep: { i: number; pointer: number; dx: number; dy: number; el: SVGGElement; bewogen: boolean } | null = null;
+  function stickerDown(e: PointerEvent, el: SVGGElement) {
+    if (!view) return;
+    const i = Number(el.dataset.i), st = view.state.st?.[i];
+    if (!st) return;
+    pushUndo();
+    if (tool === 'gum') {
+      view.state.st!.splice(i, 1);
+      view.renderStickers();
+      sound.play('gum');
+      fx.spawn('wolkjes', e.clientX, e.clientY, 4, 0.5);
+      scheduleSave();
+      return;
+    }
+    const [x, y] = view.toPage(e.clientX, e.clientY);
+    sleep = { i, pointer: e.pointerId, dx: st.x - x, dy: st.y - y, el, bewogen: false };
+    el.classList.add('pakt');
+    view.svg.setPointerCapture?.(e.pointerId);
+    sound.play('kies');
+  }
+  function stickerMove(e: PointerEvent) {
+    if (!sleep || !view || e.pointerId !== sleep.pointer) return;
+    const st = view.state.st![sleep.i];
+    const [x, y] = view.toPage(e.clientX, e.clientY);
+    st.x = Math.round(x + sleep.dx); st.y = Math.round(y + sleep.dy);
+    sleep.bewogen = true;
+    sleep.el.setAttribute('transform', `translate(${st.x} ${st.y}) rotate(${st.r}) scale(${st.sc})`);
+  }
+  function stickerUp(e: PointerEvent) {
+    if (!sleep || !view || e.pointerId !== sleep.pointer) return;
+    const { i, bewogen } = sleep;
+    sleep = null;
+    const st = view.state.st![i];
+    if (!bewogen) { undo.pop(); updateUndo(); }
+    if (st.x < -40 || st.x > 1040 || st.y < -40 || st.y > 1040) {
+      // van de tekening af gesleept = weg
+      view.state.st!.splice(i, 1);
+      sound.play('gum');
+      fx.spawn('wolkjes', e.clientX, e.clientY, 4, 0.5);
+    } else sound.play('plop');
+    view.renderStickers();
+    scheduleSave();
+  }
+
   function pushUndo() {
     if (!view) return;
     undo.push(JSON.stringify(view.state));
@@ -309,6 +394,7 @@ export function colorScreen(themeId: string, pageId: string): Screen {
     hint.stop();
     check.classList.remove('wenkt');
     clearTimeout(saveTimer);
+    wasKlaar = !!pages.get(page!.key)?.klaar;
     save(true);
     sound.play('vinkje');
     bounce(check);
@@ -341,10 +427,15 @@ export function colorScreen(themeId: string, pageId: string): Screen {
     animator = new Animator(view, page!.anim, theme!.spec);
     animator.onDone = () => finale();
     animator.start();
+    const anim = animator;
+    anim.houdVast();
+    anim.opTel = () => {
+      const r = stage.getBoundingClientRect();
+      fx.spawn('noten', r.left + r.width * (0.15 + Math.random() * 0.7), r.top + r.height * 0.3, 1, Math.max(0.6, r.width / 700));
+    };
     const tekst = page!.anim.verhaal;
-    if (tekst && settings.get().verhaal) {
-      const anim = animator;
-      anim.houdVast();
+    if (!(tekst && settings.get().verhaal)) setTimeout(() => dans(anim), 3500);
+    else {
       root.classList.add('vertelt');
       layout();
       // eerst het diergeluid, dan het verhaaltje
@@ -361,12 +452,23 @@ export function colorScreen(themeId: string, pageId: string): Screen {
           sound.duck(true);
           root.classList.remove('vertelt');
           layout();
-          anim.eindig();
+          dans(anim);
         });
       }, 1300);
     }
   }
+  /** Na het verhaaltje: een vrolijk liedje en de tekening danst op de maat. */
+  async function dans(anim: Animator) {
+    if (destroyed || animator !== anim) return;
+    const l = await sound.liedje(themeId);
+    if (destroyed || animator !== anim) { l.stop(); return; }
+    liedjeStop = l.stop;
+    sound.duck('stil');
+    anim.dans(l.bpm);
+    setTimeout(() => { if (animator === anim) { liedjeStop = null; anim.eindig(); } }, l.duur * 1000);
+  }
   function stopVerhaal() {
+    liedjeStop?.(); liedjeStop = null;
     verteller?.stop(); verteller = null;
     verhaalKader.classList.remove('aan');
     root.classList.remove('vertelt');
@@ -396,7 +498,12 @@ export function colorScreen(themeId: string, pageId: string): Screen {
     wauw.classList.remove('aan');
     root.classList.add('eind-zichtbaar');
     sound.duck(false);
-    hint.whenIdle(6000, showHint);
+    if (!wasKlaar && !beloond) {
+      beloond = true;
+      await wait(500);
+      if (!destroyed) await geefStempel('plaat', page!.key);
+    }
+    if (!destroyed && alive) hint.whenIdle(6000, showHint);
   }
   function replay() {
     root.classList.remove('eind-zichtbaar');
