@@ -81,17 +81,36 @@ export const diff = (a, ...b) => pc.difference(toMP(a), ...b.map(toMP));
 
 /* ---------- pad-uitvoer ---------- */
 const r1 = v => Math.round(v * 10) / 10;
+/** Ramer-Douglas-Peucker: haalt overbodige punten weg (zichtbaar dezelfde vorm, sneller te tekenen). */
+export function simplify(pts, tol = 0.45) {
+  if (pts.length < 5) return pts;
+  const keep = new Uint8Array(pts.length); keep[0] = keep[pts.length - 1] = 1;
+  const stack = [[0, pts.length - 1]];
+  while (stack.length) {
+    const [a, b] = stack.pop();
+    const [ax, ay] = pts[a], [bx, by] = pts[b];
+    const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1;
+    let max = 0, idx = -1;
+    for (let i = a + 1; i < b; i++) {
+      const d = Math.abs((pts[i][0] - ax) * dy - (pts[i][1] - ay) * dx) / len;
+      if (d > max) { max = d; idx = i; }
+    }
+    if (max > tol && idx > 0) { keep[idx] = 1; stack.push([a, idx], [idx, b]); }
+  }
+  return pts.filter((_, i) => keep[i]);
+}
 export function pathD(shape) {
   const mp = toMP(shape);
   let d = '';
   for (const p of mp) for (const ring of p) {
     let pts = ring;
     if (pts.length > 1 && pts[0][0] === pts[pts.length - 1][0] && pts[0][1] === pts[pts.length - 1][1]) pts = pts.slice(0, -1);
+    if (pts.length > 8) { const m = pts.length >> 1; pts = [...simplify(pts.slice(0, m + 1)).slice(0, -1), ...simplify([...pts.slice(m), pts[0]]).slice(0, -1)]; }
     d += 'M' + pts.map(q => r1(q[0]) + ' ' + r1(q[1])).join('L') + 'Z';
   }
   return d;
 }
-export function openD(pts) { return 'M' + pts.map(q => r1(q[0]) + ' ' + r1(q[1])).join('L'); }
+export function openD(pts) { pts = simplify(pts); return 'M' + pts.map(q => r1(q[0]) + ' ' + r1(q[1])).join('L'); }
 
 /* ---------- tekening-bouwer ---------- */
 export const INK = '#2b2233';

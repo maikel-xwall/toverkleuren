@@ -55,15 +55,40 @@ function rainbowStops() {
   return RAINBOW.map((c, i) => `<stop offset="${(i / (RAINBOW.length - 1)).toFixed(3)}" stop-color="${c}"/>`).join('');
 }
 
+/** Tekent een patroontegel één keer als bitmap (veel sneller te schilderen dan honderden vectorpuntjes). */
+function bitmapTile(size: number, svgInner: string, scale = 3): string {
+  const c = document.createElement('canvas');
+  c.width = c.height = size * scale;
+  const ctx = c.getContext('2d');
+  if (!ctx) return '';
+  ctx.scale(scale, scale);
+  const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  tmp.innerHTML = svgInner;
+  for (const el of Array.from(tmp.children)) {
+    const fill = el.getAttribute('fill') ?? '#000';
+    ctx.fillStyle = fill;
+    if (el.tagName === 'rect') { ctx.fillRect(0, 0, size, size); continue; }
+    if (el.tagName === 'circle') { ctx.beginPath(); ctx.arc(+el.getAttribute('cx')!, +el.getAttribute('cy')!, +el.getAttribute('r')!, 0, Math.PI * 2); ctx.fill(); continue; }
+    if (el.tagName === 'path') ctx.fill(new Path2D(el.getAttribute('d')!));
+  }
+  try { return c.toDataURL('image/png'); } catch { return ''; }
+}
+function tilePattern(id: string, size: number, inner: string) {
+  const url = bitmapTile(size, inner);
+  const body = url ? `<image href="${url}" width="${size}" height="${size}" preserveAspectRatio="none"/>` : inner;
+  return `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${size}" height="${size}">${body}</pattern>`;
+}
+
 export function glitterId(v: GlitterSoort) {
   const id = 'tk-gl-' + v;
+  if (made.has(id)) return id;
   const g = GLITTER[v];
   if (v === 'regenboog') {
     add('tk-rb-page', `<linearGradient id="tk-rb-page" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="1000">${rainbowStops()}</linearGradient>`);
-    add('tk-gl-specks', `<pattern id="tk-gl-specks" patternUnits="userSpaceOnUse" width="90" height="90">${specks(90, g.specks, 46, 7, 1.4, 3.6)}</pattern>`);
+    add('tk-gl-specks', tilePattern('tk-gl-specks', 90, specks(90, g.specks, 46, 7, 1.4, 3.6)));
     add(id, `<pattern id="${id}" patternUnits="userSpaceOnUse" width="1000" height="1000"><rect width="1000" height="1000" fill="url(#tk-rb-page)"/><rect width="1000" height="1000" fill="url(#tk-gl-specks)"/></pattern>`);
   } else {
-    add(id, `<pattern id="${id}" patternUnits="userSpaceOnUse" width="90" height="90"><rect width="90" height="90" fill="${g.base}"/>${specks(90, g.specks, 70, v.length * 97 + 3)}</pattern>`);
+    add(id, tilePattern(id, 90, `<rect width="90" height="90" fill="${g.base}"/>${specks(90, g.specks, 70, v.length * 97 + 3)}`));
   }
   return id;
 }

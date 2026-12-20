@@ -9,7 +9,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: false,
-      includeAssets: ['icons/*.png', 'icons/*.svg', 'splash/*.png'],
+      includeAssets: ['icons/*.png', 'icons/*.svg'],
       manifest: {
         name: 'Toverkleuren',
         short_name: 'Toverkleuren',
@@ -30,6 +30,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,webp,mp3,m4a,ogg,wav,woff2,json}'],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
+        globIgnores: ['splash/**'],
         navigateFallback: 'index.html'
       }
     })

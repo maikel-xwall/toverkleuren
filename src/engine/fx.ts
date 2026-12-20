@@ -172,7 +172,7 @@ export class FX {
         let bb: DOMRect;
         try { bb = r.path.getBBox(); } catch { continue; }
         const area = bb.width * bb.height;
-        const count = Math.max(4, Math.min(36, Math.round(area / 2600)));
+        const count = Math.max(3, Math.min(18, Math.round(area / 4000)));
         addFor(r, st.f.v, () => [bb.x + Math.random() * bb.width, bb.y + Math.random() * bb.height], count);
       }
       for (const s of st.s ?? []) {
@@ -196,7 +196,7 @@ export class FX {
         }
       }
     }
-    this.views.set(view, anchors.length > 500 ? anchors.slice(0, 500) : anchors);
+    this.views.set(view, anchors.length > 160 ? anchors.sort(() => Math.random() - 0.5).slice(0, 160) : anchors);
     this.kick();
   }
 

@@ -3,6 +3,10 @@
 Kleurapp voor kinderen (4–8 jaar): kleuren, glitter en de tekening komt tot leven.
 Installeerbare webapp (PWA), volledig offline, geen account, geen advertenties, geen tracking.
 
+Speel online: https://maikel-xwall.github.io/toverkleuren/ — installeren op je telefoon: zie [docs/INSTALLEREN.md](docs/INSTALLEREN.md).
+
+6 thema's × 10 kleurplaten: Prinsessen, Jungle, Kinderboerderij, Huisdieren, Zee, Eenhoorns en feeën.
+
 ## Ontwikkelen
 
 ```bash
@@ -10,6 +14,8 @@ npm install
 npm run dev        # lokale server (ook bereikbaar vanaf je telefoon op hetzelfde wifi)
 npm run build      # productieversie in dist/
 npm run art        # kleurplaat-SVG's opnieuw genereren uit tools/art/pages
+node tools/art/preview.cjs <thema>          # overzichtsplaat van een thema (met Playwright)
+node tools/test/leven.cjs <poort> <thema> <id>  # test het tot leven komen in de app (dev-server)
 ```
 
 ## Mappen
