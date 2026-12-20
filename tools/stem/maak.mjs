@@ -17,9 +17,11 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
 const model = arg('model');
-if (!model) { console.error('Geef een stem op: --model <pad naar .onnx>'); process.exit(1); }
+// --xtts <opname.wav>: boots een echte stem na (Coqui XTTS-v2), met --xtts-model <map met model.pth>
+const xtts = arg('xtts'), xttsModel = arg('xtts-model'), xttsPython = arg('python', 'python3');
+if (!model && !(xtts && xttsModel)) { console.error('Geef een stem op: --model <stem.onnx>, of --xtts <opname.wav> --xtts-model <map>'); process.exit(1); }
 const spreker = arg('spreker', '0'), tempo = arg('tempo', '1.1');
-const stemNaam = `${path.basename(model, '.onnx')}#${spreker}@${tempo}`;
+const stemNaam = xtts ? `xtts:${path.basename(xtts)}` : `${path.basename(model, '.onnx')}#${spreker}@${tempo}`;
 
 // Zelfde code als zinCode() in src/audio/verhaal.ts
 function zinCode(zin) {
@@ -63,7 +65,8 @@ console.log(`${zinnen.length} zinnen, ${te_doen.length} op te nemen met ${stemNa
 if (te_doen.length) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'stem-'));
   fs.writeFileSync(path.join(tmp, 'lijst.json'), JSON.stringify(te_doen));
-  execFileSync('python3', [path.join(root, 'tools/stem/piper_maak.py'), path.join(tmp, 'lijst.json'), tmp, model, spreker, tempo], { stdio: 'inherit' });
+  if (xtts) execFileSync(xttsPython, [path.join(root, 'tools/stem/xtts_maak.py'), path.join(tmp, 'lijst.json'), tmp, xttsModel, xtts], { stdio: 'inherit', env: { ...process.env, COQUI_TOS_AGREED: '1' } });
+  else execFileSync('python3', [path.join(root, 'tools/stem/piper_maak.py'), path.join(tmp, 'lijst.json'), tmp, model, spreker, tempo], { stdio: 'inherit' });
   // stilte aan begin en eind weg (dan sluiten zinnen mooi aan), mono mp3 met een lage bitrate: spraak blijft helder
   const stilte = 'silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse,apad=pad_dur=0.06';
   for (const it of te_doen) {
