@@ -18,6 +18,14 @@ export const icons = {
   gear: s('<circle cx="24" cy="24" r="6"/><path d="M24 6 V11 M24 37 V42 M6 24 H11 M37 24 H42 M11 11 L15 15 M33 33 L37 37 M11 37 L15 33 M33 15 L37 11"/>'),
   star: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 L29.5 17 L43 18 L32.5 27 L36 41 L24 33.5 L12 41 L15.5 27 L5 18 L18.5 17 Z" fill="#ffd23f" stroke="#e8a400" stroke-width="3" stroke-linejoin="round"/></svg>',
   images: s('<rect x="8" y="10" width="32" height="28" rx="5"/><circle cx="18" cy="20" r="3.5" fill="currentColor"/><path d="M10 35 L21 26 L28 32 L33 28 L40 34"/>'),
+  music: s('<path d="M18 34 V12 L38 8 V30"/><circle cx="13" cy="34" r="5" fill="currentColor"/><circle cx="33" cy="30" r="5" fill="currentColor"/>'),
+  speaker: s('<path d="M8 19 H15 L25 10 V38 L15 29 H8 Z" fill="currentColor"/><path d="M31 18 C34 21 34 27 31 30"/><path d="M36 13 C42 19 42 29 36 35"/>'),
+  off: s('<path d="M10 10 L38 38" stroke="#ff4d4d" stroke-width="6"/>'),
+  trash: s('<path d="M10 14 H38"/><path d="M19 14 V9 H29 V14"/><path d="M13 14 L15 40 H33 L35 14"/><path d="M21 21 V33 M27 21 V33"/>'),
+  download: s('<path d="M24 8 V30"/><path d="M14 21 L24 31 L34 21"/><path d="M9 38 H39"/>'),
+  lock: s('<rect x="10" y="21" width="28" height="20" rx="5"/><path d="M16 21 V15 A8 8 0 0 1 32 15 V21"/>'),
+  close: s('<path d="M13 13 L35 35 M35 13 L13 35" stroke-width="6"/>'),
+  hand: s('<path d="M17 25 V12 A3 3 0 0 1 23 12 V23 M23 21 V9 A3 3 0 0 1 29 9 V23 M29 22 V12 A3 3 0 0 1 35 12 V28 C35 37 30 42 23 42 C17 42 14 38 11 33 L8 27 A3 3 0 0 1 13 24 L17 29"/>'),
   brushSmall: s('<circle cx="24" cy="24" r="6" fill="currentColor"/>'),
   brushBig: s('<circle cx="24" cy="24" r="13" fill="currentColor"/>')
 };

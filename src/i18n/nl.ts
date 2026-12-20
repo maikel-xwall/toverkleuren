@@ -21,5 +21,21 @@ export const t = {
   glitter: { goud: 'Gouden glitter', zilver: 'Zilveren glitter', roze: 'Roze glitter', regenboog: 'Regenboogglitter' },
   regenboog: 'Regenboog',
   patroon: { stippen: 'Stippen', strepen: 'Streepjes', hartjes: 'Hartjes', sterren: 'Sterretjes' },
-  kleur: 'Kleur'
+  kleur: 'Kleur',
+  ouderpoort: 'Voor ouders',
+  ouderUitleg: 'Houd de knop 3 seconden ingedrukt',
+  muziek: 'Muziek',
+  geluid: 'Geluid',
+  aan: 'aan',
+  uit: 'uit',
+  allesWissen: 'Alle tekeningen wissen',
+  allesWissenUitleg: 'Houd 3 seconden ingedrukt om alle tekeningen te wissen',
+  gewist: 'Alles is gewist',
+  beheren: 'Tekeningen beheren',
+  opslaanAlsAfbeelding: 'Opslaan als afbeelding',
+  wissen: 'Wissen',
+  sluiten: 'Sluiten',
+  nogGeenTekeningen: 'Nog geen tekeningen',
+  versie: 'Versie',
+  privacy: 'Geen account, geen advertenties, geen tracking. Alles blijft op dit apparaat.'
 } as const;

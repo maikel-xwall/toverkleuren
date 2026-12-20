@@ -7,13 +7,20 @@ import { icons } from './icons';
 import { button, h } from './dom';
 import { thumbnail } from './thumb';
 import { navigate, type Screen } from './router';
+import { parentGate, holdButton } from './gate';
+import { getPage } from '../content/catalog';
+import { isPainted } from '../engine/page';
+import { exportImage } from './export';
+import { settings } from '../store/save';
 
 export function homeScreen(): Screen {
   const letters = [...t.appNaam].map((ch, i) => `<span style="--i:${i}">${ch}</span>`).join('');
   const el = h('div', { class: 'screen home' },
     h('div', { class: 'home-deco', html: '<i></i><i></i><i></i><i></i><i></i><i></i>' }),
     h('h1', { class: 'logo', html: letters, 'aria-label': t.appNaam }),
-    button('spelen', `${icons.play}<span>${t.spelen}</span>`, () => { sound.applySettings(); navigate('#/themas'); }, { label: t.spelen })
+    button('spelen', `${icons.play}<span>${t.spelen}</span>`, () => { sound.applySettings(); navigate('#/themas'); }, { label: t.spelen }),
+    button('rond galerij-knop', icons.images, () => navigate('#/tekeningen'), { label: t.mijnTekeningen }),
+    button('rond klein instel-knop', icons.gear, async () => { if (await parentGate()) navigate('#/instellingen'); }, { label: t.instellingen })
   );
   return { el };
 }
@@ -45,5 +52,68 @@ export function pagesScreen(themeId: string): Screen {
   }
   el.append(h('div', { class: 'kop' }, button('rond', icons.back, () => navigate('#/themas'), { label: t.terug }),
     h('img', { class: 'kop-tegel', src: th.tile, alt: '' })), grid);
+  return { el };
+}
+
+/** Mijn tekeningen: alle tekeningen waar al in gekleurd is. In oudermodus: opslaan als afbeelding en wissen. */
+export function galleryScreen(mode?: string): Screen {
+  const ouder = mode === 'ouder';
+  const grid = h('div', { class: 'platen galerij' });
+  const items = pages.all().filter(it => isPainted(it.data.state) && getPage(it.key));
+  for (const it of items) {
+    const p = getPage(it.key)!;
+    const card = button('plaat', thumbnail(p), () => { if (!ouder) navigate(`#/kleur/${p.theme}/${p.id}`); }, { label: p.anim.titel ?? p.id, sound: ouder ? null : 'kies' });
+    if (it.data.klaar) card.append(h('span', { class: 'ster', html: icons.star }));
+    if (ouder) {
+      const wrap = h('div', { class: 'galerij-item' });
+      const acties = h('div', { class: 'acties' },
+        button('rond mini', icons.download, async ev => { ev.stopPropagation(); await exportImage(p, it.data.state); }, { label: t.opslaanAlsAfbeelding }),
+        button('rond mini rood', icons.trash, ev => { ev.stopPropagation(); pages.remove(it.key); wrap.remove(); }, { label: t.wissen }));
+      wrap.append(card, acties);
+      grid.append(wrap);
+    } else grid.append(card);
+  }
+  if (!items.length) grid.append(h('div', { class: 'leeg-bericht', html: `${icons.images}<span>${t.nogGeenTekeningen}</span>` }));
+  const kop = h('div', { class: 'kop' },
+    button('rond', icons.home, () => navigate('#/'), { label: t.thuis }),
+    h('div', { class: 'kop-icoon', html: icons.images }),
+    h('div', { class: 'tools-spacer' }));
+  if (ouder) kop.append(button('rond', icons.close, () => navigate('#/tekeningen'), { label: t.sluiten }));
+  else kop.append(button('rond klein', icons.lock, async () => { if (await parentGate()) navigate('#/tekeningen/ouder'); }, { label: t.beheren }));
+  const el = h('div', { class: 'screen kies' + (ouder ? ' oudermodus' : '') }, kop, grid);
+  return { el };
+}
+
+/** Instellingen (alleen na de ouderpoort). */
+export function settingsScreen(): Screen {
+  const toggle = (key: 'muziek' | 'geluid', icon: string, label: string) => {
+    const b = button('schakel', '', () => {
+      settings.set({ [key]: !settings.get()[key] });
+      sound.applySettings();
+      render();
+    }, { label });
+    const render = () => {
+      const on = settings.get()[key];
+      b.classList.toggle('aan', on);
+      b.innerHTML = `<span class="schakel-icoon">${icon}${on ? '' : icons.off}</span><span>${label}: ${on ? t.aan : t.uit}</span>`;
+    };
+    render();
+    return b;
+  };
+  const melding = h('p', { class: 'melding' });
+  const el = h('div', { class: 'screen kies instellingen' },
+    h('div', { class: 'kop' }, button('rond', icons.home, () => navigate('#/'), { label: t.thuis }), h('h2', {}, t.instellingen)),
+    h('div', { class: 'instel-lijst' },
+      toggle('muziek', icons.music, t.muziek),
+      toggle('geluid', icons.speaker, t.geluid),
+      button('schakel', `<span class="schakel-icoon">${icons.images}</span><span>${t.beheren}</span>`, () => navigate('#/tekeningen/ouder'), { label: t.beheren }),
+      h('div', { class: 'wis-blok' },
+        holdButton('wis-knop', icons.trash, 3000, () => {
+          for (const it of pages.all()) pages.remove(it.key);
+          melding.textContent = t.gewist;
+        }, t.allesWissen),
+        h('div', {}, h('strong', {}, t.allesWissen), h('p', {}, t.allesWissenUitleg))),
+      melding,
+      h('p', { class: 'klein-tekst' }, t.privacy)));
   return { el };
 }

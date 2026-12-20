@@ -1,6 +1,6 @@
 // Kleurscherm: inkleuren (vullen met kleur of effect), ongedaan maken, en het tot leven komen.
-import { PageView, emptyState } from '../engine/page';
-import type { Paint, PageState } from '../engine/types';
+import { PageView, emptyState, strokeEl, strokeD } from '../engine/page';
+import type { Paint, PageState, Stroke } from '../engine/types';
 import { paintValue, samePaint } from '../engine/paint';
 import { fx } from '../engine/fx';
 import { Animator } from '../engine/animator';
@@ -38,19 +38,30 @@ export function colorScreen(themeId: string, pageId: string): Screen {
   const stageCell = h('div', { class: 'stage-cell' }, stage);
 
   const undoBtn = button('tool undo', icons.undo, () => doUndo(), { label: t.ongedaan, sound: null });
-  const fillBtn = button('tool actief', icons.bucket, () => {}, { label: t.vullen });
+  type Tool = 'vullen' | 'penseel' | 'gum';
+  let tool: Tool = 'vullen';
+  const toolBtns = {} as Record<Tool, HTMLButtonElement>;
+  const toolBtn = (tl: Tool, icon: string, label: string) => {
+    const b = button('tool' + (tl === tool ? ' actief' : ''), icon, () => {
+      tool = tl;
+      for (const [k, el] of Object.entries(toolBtns)) el.classList.toggle('actief', k === tl);
+    }, { label, sound: 'kies' });
+    toolBtns[tl] = b;
+    return b;
+  };
   const tools = h('div', { class: 'tools' },
     button('tool terug', icons.back, () => navigate(`#/thema/${themeId}`), { label: t.terug }),
     h('div', { class: 'tools-spacer' }),
-    fillBtn,
-    undoBtn
+    toolBtn('vullen', icons.bucket, t.vullen),
+    toolBtn('penseel', icons.brush, t.penseel),
+    toolBtn('gum', icons.eraser, t.gum)
   );
 
   // palet
   const swatches = h('div', { class: 'swatches' });
   const tabColors = button('tab actief', icons.palette, () => showTab('kleuren'), { label: t.kleuren, sound: 'kies' });
   const tabFx = button('tab', icons.sparkle, () => showTab('effecten'), { label: t.effecten, sound: 'kies' });
-  const panel = h('div', { class: 'panel' }, h('div', { class: 'tabs' }, tabColors, tabFx), swatches);
+  const panel = h('div', { class: 'panel' }, h('div', { class: 'tabs' }, tabColors, tabFx, undoBtn), swatches);
   let tab: 'kleuren' | 'effecten' = 'kleuren';
 
   const check = button('check', icons.check, () => comeAlive(), { label: t.klaar, sound: null });
@@ -113,6 +124,9 @@ export function colorScreen(themeId: string, pageId: string): Screen {
     stage.append(view.svg);
     fx.trackView(view);
     view.svg.addEventListener('pointerdown', onPointerDown);
+    view.svg.addEventListener('pointermove', onPointerMove);
+    view.svg.addEventListener('pointerup', onPointerUp);
+    view.svg.addEventListener('pointercancel', onPointerUp);
     updateUndo();
     layout();
   });
@@ -136,18 +150,66 @@ export function colorScreen(themeId: string, pageId: string): Screen {
   addEventListener('resize', layout);
 
   /* ---------- kleuren ---------- */
+  // actieve penseelstreek
+  let stroke: { id: string; s: Stroke; el: SVGPathElement; pointer: number; moved: number; sx: number; sy: number } | null = null;
+
   function onPointerDown(e: PointerEvent) {
-    if (!view || alive) return;
+    if (!view || alive || stroke) return;
     e.preventDefault();
     sound.unlock();
     const region = view.regionFromTarget(e.target);
     if (!region) return;
     const [x, y] = view.toPage(e.clientX, e.clientY);
-    const cur = view.state.r[region.id];
+    if (tool === 'vullen') return fill(region.id, x, y, e);
+    // penseel of gum: streek blijft binnen het vlak waar hij begint
+    pushUndo();
+    const s: Stroke = { p: tool === 'gum' ? { k: 'gum' } : paint, w: tool === 'gum' ? 64 : 46, pts: [Math.round(x), Math.round(y)] };
+    const el = strokeEl(s);
+    region.paintLayer.appendChild(el);
+    stroke = { id: region.id, s, el, pointer: e.pointerId, moved: 0, sx: e.clientX, sy: e.clientY };
+    view.svg.setPointerCapture?.(e.pointerId);
+    sound.play(tool === 'gum' ? 'gum' : paint.k === 'glitter' ? 'glitter' : 'penseel');
+  }
+  function onPointerMove(e: PointerEvent) {
+    if (!stroke || !view || e.pointerId !== stroke.pointer) return;
+    e.preventDefault();
+    const evs = (e as PointerEvent & { getCoalescedEvents?: () => PointerEvent[] }).getCoalescedEvents?.() ?? [e];
+    const pts = stroke.s.pts;
+    for (const ev of evs.length ? evs : [e]) {
+      const [x, y] = view.toPage(ev.clientX, ev.clientY);
+      const lx = pts[pts.length - 2], ly = pts[pts.length - 1];
+      if (Math.hypot(x - lx, y - ly) < 5 || pts.length >= 2400) continue;
+      pts.push(Math.round(x), Math.round(y));
+    }
+    stroke.moved = Math.max(stroke.moved, Math.hypot(e.clientX - stroke.sx, e.clientY - stroke.sy));
+    stroke.el.setAttribute('d', strokeD(pts));
+    if (stroke.s.p.k === 'glitter' && Math.random() < 0.3) fx.spawn('toverstof', e.clientX, e.clientY, 1, 0.5);
+  }
+  function onPointerUp(e: PointerEvent) {
+    if (!stroke || !view || e.pointerId !== stroke.pointer) return;
+    const { id, s, moved } = stroke;
+    stroke = null;
+    const st = view.state.r[id] ?? (view.state.r[id] = {});
+    if (s.p.k === 'gum' && moved < 12) {
+      // gum: een tik maakt het hele vlak weer wit
+      delete view.state.r[id];
+      sound.play('gum');
+      fx.spawn('wolkjes', e.clientX, e.clientY, 4, 0.5);
+    } else {
+      (st.s ??= []).push(s);
+    }
+    view.renderRegion(id);
+    fx.refreshView(view);
+    scheduleSave();
+  }
+
+  function fill(id: string, x: number, y: number, e: PointerEvent) {
+    if (!view) return;
+    const cur = view.state.r[id];
     if (samePaint(cur?.f, paint) && !(cur?.s?.length)) { sound.play('tik'); return; }
     pushUndo();
-    view.state.r[region.id] = { f: paint };
-    plop(region.id, x, y);
+    view.state.r[id] = { f: paint };
+    plop(id, x, y);
     if (paint.k === 'glitter') {
       sound.play('glitter');
       fx.spawn('toverstof', e.clientX, e.clientY, 14, 0.7);
