@@ -63,7 +63,9 @@ const te_doen = items.filter(it => opnieuw || !fs.existsSync(it.doel));
 console.log(`${zinnen.length} zinnen, ${te_doen.length} op te nemen met ${stemNaam}`);
 
 if (te_doen.length) {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'stem-'));
+  // --werkmap: tussenresultaten bewaren, zodat een onderbroken ronde verder kan waar hij was
+  const werk = arg('werkmap');
+  const tmp = werk ? (fs.mkdirSync(werk, { recursive: true }), werk) : fs.mkdtempSync(path.join(os.tmpdir(), 'stem-'));
   fs.writeFileSync(path.join(tmp, 'lijst.json'), JSON.stringify(te_doen));
   if (xtts) execFileSync(xttsPython, [path.join(root, 'tools/stem/xtts_maak.py'), path.join(tmp, 'lijst.json'), tmp, xttsModel, xtts], { stdio: 'inherit', env: { ...process.env, COQUI_TOS_AGREED: '1' } });
   else execFileSync('python3', [path.join(root, 'tools/stem/piper_maak.py'), path.join(tmp, 'lijst.json'), tmp, model, spreker, tempo], { stdio: 'inherit' });
@@ -72,7 +74,7 @@ if (te_doen.length) {
   for (const it of te_doen) {
     execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', path.join(tmp, it.code + '.wav'), '-af', stilte, '-ac', '1', '-ar', '22050', '-b:a', '32k', it.doel]);
   }
-  fs.rmSync(tmp, { recursive: true, force: true });
+  if (!werk) fs.rmSync(tmp, { recursive: true, force: true });
 }
 
 // opruimen: opnames van zinnen die niet meer bestaan

@@ -8,7 +8,7 @@ from TTS.tts.configs.xtts_config import XttsConfig
 from TTS.tts.models.xtts import Xtts
 
 lijst, map_, M, refs = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4].split(',')
-POGINGEN = int(os.environ.get('STEM_POGINGEN', '4'))
+POGINGEN = int(os.environ.get('STEM_POGINGEN', '3'))
 cfg = XttsConfig(); cfg.load_json(os.path.join(M, 'config.json'))
 m = Xtts.init_from_config(cfg); m.load_checkpoint(cfg, checkpoint_dir=M, use_deepspeed=False); m.eval()
 torch.set_num_threads(os.cpu_count() or 4)
@@ -62,6 +62,7 @@ items = json.load(open(lijst, encoding='utf-8'))
 torch.manual_seed(7)
 for i, it in enumerate(items):
     uit = os.path.join(map_, it['code'] + '.wav')
+    if os.path.exists(uit): continue  # al gemaakt in een eerdere (onderbroken) ronde
     beste = None
     for poging in range(POGINGEN):
         with torch.inference_mode():
@@ -72,7 +73,7 @@ for i, it in enumerate(items):
         torchaudio.save(tmp, torch.from_numpy(wav).unsqueeze(0), 24000)
         sc = score(wav, it['tekst'], tmp)
         if beste is None or sc < beste[0]: beste = (sc, tmp)
-        if sc <= 0.08: break
+        if sc <= 0.15: break
     os.replace(beste[1], uit)
     for poging in range(POGINGEN):
         p = uit + f'.{poging}.wav'
