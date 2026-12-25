@@ -1,0 +1,169 @@
+/* De boerderij (free play) */
+.screen.spel:has(.boerderij-wereld) .rondes { visibility: hidden; }
+.screen.spel:has(.boerderij-wereld) .spel-kop { position: relative; z-index: 5; pointer-events: none; }
+.screen.spel:has(.boerderij-wereld) .spel-kop > * { pointer-events: auto; }
+.speelveld.veld-boerderij { position: static; padding: 0; }
+
+.boerderij-wereld {
+  position: absolute; inset: 0; z-index: 0; overflow: hidden;
+  background: linear-gradient(#8fd3ff 0%, #bfe8ff 55%, #e4f6ff 100%);
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.boerderij-laag { position: absolute; left: 0; top: 0; width: 100%; will-change: transform; }
+.boerderij-lucht { width: 100%; }
+.boerderij-laag svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.boerderij-land, .boerderij-verte-in { position: absolute; left: 0; top: 0; pointer-events: none; }
+.boerderij-wereld:not(.boerderij-klaar) .boerderij-hoofd { opacity: 0; }
+.boerderij-hoofd { transition: opacity .4s; }
+
+/* arrows */
+.boerderij-pijl { position: absolute; top: 52%; z-index: 6000; width: clamp(64px, 13vmin, 88px); height: clamp(64px, 13vmin, 88px);
+  margin-top: calc(clamp(64px, 13vmin, 88px) / -2); background: rgba(255, 255, 255, .88); transition: opacity .3s; }
+.boerderij-pijl svg { width: 58%; height: 58%; }
+@media (orientation: portrait) { .boerderij-pijl { top: 64%; } }
+.boerderij-pijl-l { left: calc(8px + var(--safe-l, 0px)); }
+.boerderij-pijl-r { right: calc(8px + var(--safe-r, 0px)); }
+.boerderij-pijl-r svg { transform: scaleX(-1); }
+.boerderij-pijl.boerderij-uit { opacity: 0; pointer-events: none; }
+
+/* scenery */
+.boerderij-decor { position: absolute; cursor: pointer; }
+.boerderij-decor svg [data-pivot], .boerderij-obj svg [data-pivot] { transform-box: view-box; }
+.boerderij-zon { animation: boerderij-zweef 6s ease-in-out infinite; }
+.boerderij-wolk { animation: boerderij-drijf 14s ease-in-out infinite alternate; }
+@keyframes boerderij-zweef { 50% { transform: translateY(-8px); } }
+@keyframes boerderij-drijf { from { transform: translateX(-30px); } to { transform: translateX(30px); } }
+.boerderij-wolk.boerderij-regent::after {
+  content: ''; position: absolute; left: 18%; right: 18%; top: 78%; height: 170%;
+  background: repeating-linear-gradient(105deg, transparent 0 14px, rgba(80, 160, 235, .75) 14px 18px, transparent 18px 30px);
+  -webkit-mask: linear-gradient(#000 40%, transparent); mask: linear-gradient(#000 40%, transparent);
+  animation: boerderij-regen .35s linear infinite;
+}
+@keyframes boerderij-regen { from { background-position: 0 0; } to { background-position: -8px 30px; } }
+.boerderij-zon .mond-open { display: none; }
+.boerderij-lacht .mond-open { display: inline; }
+.boerderij-lacht .mond-dicht { display: none; }
+.boerderij-lacht .stralen { transform-box: view-box; transform-origin: 120px 120px; animation: boerderij-draai 1.2s linear 2; }
+@keyframes boerderij-draai { to { transform: rotate(360deg); } }
+
+.boerderij-wieken { z-index: 1; clip-path: circle(48%); }
+.boerderij-vijver { border-radius: 50%; z-index: 1; }
+.boerderij-vis { position: absolute; left: 45%; top: 20%; width: 22%; height: 50%; opacity: 0; pointer-events: none; }
+.boerderij-vis.boerderij-springt { animation: boerderij-vis 1.1s ease-in-out; }
+@keyframes boerderij-vis {
+  0% { opacity: 0; transform: translate(-60%, 40%) rotate(40deg); }
+  15% { opacity: 1; }
+  50% { transform: translate(0, -160%) rotate(0deg); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate(60%, 40%) rotate(-40deg); }
+}
+
+.boerderij-wiebel { animation: boerderij-wiebel .55s ease-in-out; transform-origin: 50% 100%; }
+@keyframes boerderij-wiebel { 25% { transform: rotate(-2.5deg) scale(1.02); } 75% { transform: rotate(2.5deg) scale(1.02); } }
+
+.boerderij-d-schuur .deur { transform-box: fill-box; transition: transform .45s cubic-bezier(.3, 1.4, .5, 1); }
+.boerderij-d-schuur .deur-l { transform-origin: 0 50%; }
+.boerderij-d-schuur .deur-r { transform-origin: 100% 50%; }
+.boerderij-d-schuur .boerderij-open .deur { transform: scaleX(.14); }
+.boerderij-d-schuur .muis { transform: translateY(60px); opacity: 0; transition: transform .4s .35s cubic-bezier(.3, 1.6, .5, 1), opacity .1s .35s; }
+.boerderij-d-schuur .boerderij-open .muis { transform: none; opacity: 1; }
+.boerderij-d-huis .licht { transition: opacity .3s; }
+.boerderij-d-huis .boerderij-licht .licht { opacity: 1; }
+.boerderij-d-kippenhok .luik { transform-box: fill-box; transform-origin: 0 50%; transition: transform .35s; }
+.boerderij-d-kippenhok .boerderij-open .luik { transform: scaleX(.12); }
+.boerderij-d-boom .kruin { transform-box: fill-box; transform-origin: 50% 100%; }
+.boerderij-schud-kruin .kruin { animation: boerderij-wiebel .6s ease-in-out; }
+.boerderij-d-boom .appel { transition: opacity .3s, transform .4s cubic-bezier(.3, 1.6, .5, 1); transform-box: fill-box; transform-origin: 50% 0; }
+.boerderij-d-boom .appel.boerderij-weg { opacity: 0; transform: scale(.2); transition: none; }
+.boerderij-d-vogelverschrikker .armen { transform-box: fill-box; transform-origin: 50% 50%; }
+.boerderij-armen .armen { animation: boerderij-armen .4s ease-in-out 3; }
+@keyframes boerderij-armen { 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+.boerderij-d-vogelverschrikker .vogel { transition: transform 1.4s ease-in, opacity 1.4s; }
+.boerderij-gevlogen .vogel { transform: translate(260px, -420px) rotate(-20deg); opacity: 0; }
+.boerderij-d-moestuin .stap .groei { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(0); transition: transform .6s cubic-bezier(.3, 1.6, .5, 1); }
+.boerderij-stap-1 .stap-1 .groei, .boerderij-stap-2 .stap-2 .groei, .boerderij-stap-3 .stap-3 .groei { transform: none; }
+
+/* objects */
+.boerderij-obj { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; cursor: grab; }
+.boerderij-obj::before { content: ''; position: absolute; left: 12%; right: 12%; bottom: -3%; height: 9%; border-radius: 50%; background: rgba(43, 34, 51, .16); }
+.boerderij-ei::after, .boerderij-appel::after, .boerderij-kuiken::after { content: ''; position: absolute; inset: -30% -30% -8%; }
+.boerderij-anim { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.boerderij-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.boerderij-til { cursor: grabbing; }
+.boerderij-til .boerderij-anim { transform: translateY(-8%) scale(1.1); filter: drop-shadow(0 14px 6px rgba(43, 34, 51, .25)); transition: transform .12s; }
+.boerderij-til::before { opacity: .5; transform: scale(.8); }
+.boerderij-zwemt::before { background: rgba(255, 255, 255, .55); height: 14%; bottom: 14%; left: 2%; right: 2%; }
+.boerderij-zwemt .boerderij-svg { clip-path: inset(-20% -20% 22% -20%); translate: 0 18%; }
+.boerderij-ei .barst { display: none; }
+.boerderij-ei .boerderij-barst .barst { display: inline; }
+
+.boerderij-plof { animation: boerderij-plof .4s ease-out; }
+@keyframes boerderij-plof { 30% { transform: scale(1.08, .9); } 65% { transform: scale(.97, 1.04); } }
+.boerderij-pop { animation: boerderij-pop .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes boerderij-pop { from { transform: scale(.2); } }
+.boerderij-hop1 { animation: boerderij-hop .6s ease-in-out; }
+.boerderij-hop2 { animation: boerderij-hop .48s ease-in-out 2; }
+@keyframes boerderij-hop { 0%, 100% { transform: none; } 20% { transform: scale(1.06, .92); } 55% { transform: translateY(-18%) scale(.97, 1.04); } }
+.boerderij-sprong { animation: boerderij-sprong .75s ease-in-out; }
+@keyframes boerderij-sprong { 25% { transform: scale(1.06, .9); } 60% { transform: translateY(-30%) rotate(calc(-10deg * var(--r, 1))); } }
+.boerderij-rol { animation: boerderij-rol .85s ease-in-out; }
+@keyframes boerderij-rol { 20% { transform: rotate(-9deg) scale(1.05, .95); } 45% { transform: rotate(9deg) scale(1.05, .95); } 70% { transform: rotate(-5deg); } }
+.boerderij-pik { animation: boerderij-pik .4s ease-in-out 2; transform-origin: 60% 100%; }
+@keyframes boerderij-pik { 50% { transform: rotate(calc(16deg * var(--r, 1))); } }
+.boerderij-waggel { animation: boerderij-waggel .3s ease-in-out 3; }
+@keyframes boerderij-waggel { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+.boerderij-steiger { animation: boerderij-steiger 1s ease-in-out; transform-origin: calc(50% - 32% * var(--r, 1)) 100%; }
+@keyframes boerderij-steiger { 30%, 60% { transform: rotate(calc(-18deg * var(--r, 1))); } }
+.boerderij-trap { animation: boerderij-trap .8s ease-in-out; transform-origin: calc(50% + 30% * var(--r, 1)) 100%; }
+@keyframes boerderij-trap { 35%, 55% { transform: rotate(calc(12deg * var(--r, 1))); } }
+.boerderij-rek { animation: boerderij-rek 1.3s ease-in-out; }
+@keyframes boerderij-rek { 35%, 60% { transform: scale(1.14, .86); } 80% { transform: scale(.97, 1.04); } }
+.boerderij-kiep { animation: boerderij-kiep 1.4s ease-in-out; transform-origin: calc(50% + 20% * var(--r, 1)) 100%; }
+@keyframes boerderij-kiep { 25%, 55% { transform: rotate(calc(22deg * var(--r, 1))); } }
+.boerderij-giet { animation: boerderij-kiep 1.4s ease-in-out; transform-origin: calc(50% + 20% * var(--r, 1)) 100%; }
+.boerderij-tril { animation: boerderij-tril .12s linear 14; }
+@keyframes boerderij-tril { 50% { transform: translateY(-1.5%); } }
+.boerderij-schud { animation: boerderij-schud .12s linear 4; }
+@keyframes boerderij-schud { 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
+.boerderij-wenk { animation: boerderij-wenk .6s ease-in-out 4; }
+@keyframes boerderij-wenk { 50% { transform: translateY(-12%) scale(1.06); } }
+
+/* part animations inside the drawings */
+.boerderij-kauw [data-part="kop"] { animation: boerderij-kauw .3s ease-in-out 4; }
+@keyframes boerderij-kauw { 50% { transform: rotate(5deg); } }
+.boerderij-kauw [data-part="staart"], .boerderij-kwispel [data-part="staart"] { animation: boerderij-kwispel .25s ease-in-out 5; }
+@keyframes boerderij-kwispel { 25% { transform: rotate(-18deg); } 75% { transform: rotate(18deg); } }
+.boerderij-krul [data-part="krulstaart"] { animation: boerderij-draai .45s linear 2; }
+.boerderij-kraai [data-part="kop"] { animation: boerderij-kraai 1.4s ease-in-out; }
+@keyframes boerderij-kraai { 20%, 75% { transform: rotate(-24deg); } }
+.boerderij-kraai [data-part="snavel-onder"] { animation: boerderij-snavel 1.4s ease-in-out; }
+@keyframes boerderij-snavel { 20%, 75% { transform: rotate(18deg); } }
+.boerderij-oren [data-part^="oor"] { animation: boerderij-oor .3s ease-in-out 4; }
+@keyframes boerderij-oor { 50% { transform: rotate(-16deg); } }
+.boerderij-zwaai [data-part="arm-zwaai"] { animation: boerderij-zwaai .4s ease-in-out 4; }
+@keyframes boerderij-zwaai { 50% { transform: rotate(-22deg); } }
+.boerderij-graas [data-part="kop"] { animation: boerderij-graas 1.5s ease-in-out; }
+@keyframes boerderij-graas { 25%, 75% { transform: rotate(16deg); } }
+.boerderij-knipper [data-part="ogen"], .boerderij-knipper [data-part="oog"] { animation: boerderij-knipper .3s ease-in-out 2; }
+@keyframes boerderij-knipper { 50% { transform: scaleY(.1); } }
+.boerderij-rijdt [data-part^="wiel"] { animation: boerderij-draai .4s linear 4; }
+.boerderij-rijdt [data-part="uitlaat"] { animation: boerderij-kauw .15s linear 10; }
+.boerderij-kruiwagen .stro { transform-box: fill-box; transform-origin: 50% 100%; }
+.boerderij-leeg .stro { animation: boerderij-leeg 1.8s ease-in-out; }
+@keyframes boerderij-leeg { 20% { transform: translate(12%, -10%) rotate(20deg) scale(.6); opacity: .6; } 30%, 55% { transform: scale(0); opacity: 0; } 85% { transform: scale(1.1); opacity: 1; } }
+
+/* speech balloon & splashes */
+.boerderij-ballon {
+  position: absolute; z-index: 9000; transform: translate(-50%, -100%); pointer-events: none; white-space: nowrap;
+  background: #fff; color: #2b2233; border: 3px solid #2b2233; border-radius: 18px; padding: .2em .6em;
+  font-weight: 800; font-size: clamp(18px, 4.6vmin, 30px); animation: boerderij-ballon 1.7s ease-out both;
+}
+.boerderij-ballon::after { content: ''; position: absolute; left: 50%; bottom: -10px; width: 14px; height: 14px; background: #fff;
+  border-right: 3px solid #2b2233; border-bottom: 3px solid #2b2233; transform: translateX(-50%) rotate(45deg); }
+@keyframes boerderij-ballon { 0% { opacity: 0; transform: translate(-50%, -80%) scale(.4); } 15% { opacity: 1; transform: translate(-50%, -100%) scale(1.08); }
+  25% { transform: translate(-50%, -100%) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -125%); } }
+.boerderij-spat { position: absolute; z-index: 8000; border-radius: 50%; border: 2px solid #2b2233; pointer-events: none; margin: -10px 0 0 -10px;
+  animation: boerderij-spat .7s cubic-bezier(.2, .6, .4, 1) forwards; }
+@keyframes boerderij-spat { 50% { transform: translate(var(--dx), var(--dy)); } 100% { transform: translate(calc(var(--dx) * 1.4), calc(var(--dy) * -.2)) scale(.5); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { .boerderij-wolk, .boerderij-zon { animation: none; } }
