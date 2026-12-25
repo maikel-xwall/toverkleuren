@@ -1,0 +1,147 @@
+/* Game "prinses" (Prinses Mila). All classes start with prinses- (or pp- inside Mila's svg). */
+.screen.spel:has(.prinses-spel) .rondes { visibility: hidden; }
+.screen.spel:has(.prinses-spel) .spel-kop { position: relative; z-index: 3; }
+.speelveld.veld-prinses { padding: 0; }
+
+.prinses-spel {
+  --t: clamp(58px, min(calc((100vh - 140px) / 4), 9vw), 108px);   /* tab size */
+  --o: clamp(76px, min(calc((100vh - 130px) / 3.3), 10vw), 128px); /* option size */
+  position: absolute; inset: 0; z-index: 1;
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "tabs mila opties knoppen"; align-items: center; gap: clamp(8px, 1.6vw, 20px);
+  padding: 0 calc(12px + var(--safe-r, 0px)) 10px calc(10px + var(--safe-l, 0px));
+  user-select: none; -webkit-user-select: none;
+}
+
+/* Mila */
+.prinses-mila { grid-area: mila; align-self: stretch; min-height: 0; margin-top: -66px; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; }
+.prinses-pop { height: 100%; aspect-ratio: 600 / 900; max-width: 34vw; transform-origin: 50% 100%; transition: transform .7s cubic-bezier(.3, 1.1, .4, 1); }
+.prinses-pop::before { /* soft spotlight / rug under her feet */
+  content: ""; position: absolute; left: 4%; right: 4%; bottom: -1%; height: 9%; border-radius: 50%; background: #f3dcff; z-index: -1; }
+.prinses-pop { position: relative; }
+.prinses-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.prinses-svg g { transform-box: view-box; }
+.pp-mond, .pp-ogen { opacity: 0; }
+.pp-praat .pp-mond, .pp-knip .pp-ogen { opacity: 1; }
+.pp-wip .pp-fig { animation: pp-wip .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes pp-wip { 40% { transform: scale(1.04, .97); } 70% { transform: scale(.98, 1.03); } }
+.pp-draai .pp-fig { animation: pp-draai .8s ease-in-out; }
+@keyframes pp-draai { 25% { transform: scaleX(0); } 50% { transform: scaleX(-1); } 75% { transform: scaleX(0); } }
+.pp-fig { animation: pp-adem 3.2s ease-in-out infinite; }
+@keyframes pp-adem { 50% { transform: scale(1.006, 1.012); } }
+
+/* tabs: 2 columns (landscape), the dice is the 8th cell */
+.prinses-tabs { grid-area: tabs; display: grid; grid-template-columns: repeat(2, var(--t)); gap: 8px; align-content: center; }
+.prinses-tab { width: var(--t); height: var(--t); border-radius: 22px; background: #fff; display: grid; place-items: center; padding: 6px;
+  box-shadow: 0 5px 0 rgba(43, 34, 51, .12); transition: background .2s, box-shadow .2s, transform .2s; }
+.prinses-tab svg { width: 100%; height: 100%; pointer-events: none; }
+.prinses-tab.prinses-aan { background: #ffe3f3; box-shadow: 0 0 0 5px #ff6fae, 0 5px 0 rgba(43, 34, 51, .12); }
+.prinses-dobbel { background: #fff6c9; }
+
+/* options */
+.prinses-opties { grid-area: opties; align-self: stretch; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  touch-action: pan-y; -webkit-overflow-scrolling: touch; padding: 10px 6px 14px; border-radius: 28px; background: rgba(255, 255, 255, .55);
+  scrollbar-width: thin; }
+.prinses-lijst { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--o), 1fr)); gap: 10px; }
+.prinses-optie { aspect-ratio: 1; border-radius: 50%; background: #fff; display: grid; place-items: center; padding: 9%;
+  box-shadow: 0 5px 0 rgba(43, 34, 51, .12); transition: box-shadow .2s, background .2s; }
+.prinses-optie svg { width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.prinses-optie.prinses-aan { background: #ffe3f3; box-shadow: 0 0 0 5px #ff6fae, 0 5px 0 rgba(43, 34, 51, .12); }
+.prinses-kleuren { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding-bottom: 4px; }
+.prinses-kleur { width: calc(var(--o) * .62); height: calc(var(--o) * .62); border-radius: 50%; background: var(--c);
+  box-shadow: inset 0 0 0 4px #2b2233, 0 4px 0 rgba(43, 34, 51, .12); }
+.prinses-kleur.prinses-aan { box-shadow: inset 0 0 0 4px #2b2233, 0 0 0 5px #fff, 0 0 0 9px #ff6fae; }
+
+/* done button */
+.prinses-knoppen { grid-area: knoppen; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.prinses-klaar { width: calc(var(--t) * 1.35); height: calc(var(--t) * 1.35); border-radius: 50%; display: grid; place-items: center; align-content: center;
+  background: radial-gradient(circle at 35% 30%, #fff6b8, #ffd23f 60%, #ffb92e); box-shadow: 0 6px 0 #d99a12, 0 10px 22px rgba(43, 34, 51, .2);
+  color: #2b2233; font-weight: 900; font-size: clamp(15px, 2.6vmin, 24px); animation: prinses-glim 2.4s ease-in-out infinite; }
+.prinses-klaar svg { width: 64%; height: auto; pointer-events: none; }
+.prinses-klaar span { margin-top: -2px; pointer-events: none; }
+@keyframes prinses-glim { 50% { transform: scale(1.06); box-shadow: 0 6px 0 #d99a12, 0 0 0 8px rgba(255, 210, 63, .35), 0 10px 22px rgba(43, 34, 51, .2); } }
+
+/* hint */
+.prinses-wenkt { animation: prinses-wenk .9s ease-in-out infinite !important; box-shadow: 0 0 0 6px #ffd23f, 0 5px 0 rgba(43, 34, 51, .12); }
+@keyframes prinses-wenk { 25% { transform: scale(1.1) rotate(-7deg); } 75% { transform: scale(1.1) rotate(7deg); } }
+
+/* back-to-dressing button (only in the show) */
+.prinses-terug { position: absolute; top: 4px; right: calc(14px + var(--safe-r, 0px)); width: calc(var(--t) * 1.1); height: calc(var(--t) * 1.1); border-radius: 50%;
+  background: #fff; padding: 10px; box-shadow: 0 5px 0 rgba(43, 34, 51, .15); opacity: 0; pointer-events: none; transition: opacity .4s; z-index: 2; }
+.prinses-terug svg { width: 100%; height: 100%; pointer-events: none; }
+
+/* ---------- the stage ---------- */
+.prinses-podium { position: fixed; inset: 0; z-index: -1; opacity: 0; pointer-events: none; transition: opacity .6s; overflow: hidden;
+  background: radial-gradient(ellipse 34% 60% at 50% 62%, rgba(255, 248, 200, .55), transparent 70%), linear-gradient(#5a2d82, #8a3f9e 60%, #b85aa8); }
+.prinses-gordijn { position: absolute; top: 0; bottom: 0; width: 22vw; max-width: 260px;
+  background: repeating-linear-gradient(90deg, #d8345f 0 22px, #b82450 22px 30px, #e04a72 30px 44px); box-shadow: inset 0 -30px 40px rgba(0, 0, 0, .2); }
+.prinses-gordijn-l { left: 0; border-bottom-right-radius: 70% 14%; transform-origin: 0 0; }
+.prinses-gordijn-r { right: 0; border-bottom-left-radius: 70% 14%; transform-origin: 100% 0; }
+.prinses-valk { position: absolute; left: 0; right: 0; top: 0; height: 9vh; min-height: 34px;
+  background: radial-gradient(circle at 50% 0, #e04a72 0 60%, transparent 62%) 0 0 / 80px 100% repeat-x; filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .15)); }
+.prinses-lampjes { position: absolute; left: 24vw; right: 24vw; top: calc(9vh + 6px); display: flex; justify-content: space-between; }
+.prinses-lampjes span { width: 14px; height: 14px; border-radius: 50%; background: #fff3a0; box-shadow: 0 0 12px 4px rgba(255, 236, 120, .7);
+  animation: prinses-lamp 1s ease-in-out infinite; animation-delay: calc(var(--i) * -.22s); }
+@keyframes prinses-lamp { 50% { opacity: .35; transform: scale(.7); } }
+.prinses-vloer { position: absolute; left: -10%; right: -10%; bottom: -14vh; height: 34vh; border-radius: 50% 50% 0 0;
+  background: radial-gradient(ellipse at 50% 20%, #ffd6ea, #f29ac4 70%); box-shadow: inset 0 10px 0 rgba(255, 255, 255, .5); }
+
+.prinses-show .prinses-podium { opacity: 1; }
+.prinses-show .prinses-gordijn-l { animation: prinses-open-l 1s cubic-bezier(.3, 1.2, .5, 1); }
+.prinses-show .prinses-gordijn-r { animation: prinses-open-r 1s cubic-bezier(.3, 1.2, .5, 1); }
+@keyframes prinses-open-l { from { transform: scaleX(2.3); } }
+@keyframes prinses-open-r { from { transform: scaleX(2.3); } }
+.prinses-show .prinses-tabs, .prinses-show .prinses-opties, .prinses-show .prinses-knoppen { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+.prinses-tabs, .prinses-opties, .prinses-knoppen { transition: opacity .4s .3s; }
+.prinses-show .prinses-terug { opacity: 1; pointer-events: auto; }
+.prinses-show .prinses-mila { grid-area: auto; position: fixed; inset: calc(4px + var(--safe-t, 0px)) 0 calc(66px + var(--safe-b, 0px)) 0; margin-top: 0; }
+.prinses-show .prinses-pop { max-width: 80vw; }
+.prinses-show .prinses-pop::before { background: rgba(255, 255, 255, .45); }
+
+/* ---------- dancing (CSS only; --beat comes from the song) ---------- */
+.prinses-spel { --beat: .4545s; }
+.prinses-spel[data-dans] .pp-fig { animation: pp-wieg calc(var(--beat) * 4) ease-in-out infinite; }
+.prinses-spel[data-dans] .pp-kop, .prinses-spel[data-dans] .pp-kop-a { animation: pp-kop calc(var(--beat) * 2) ease-in-out infinite; }
+.prinses-spel[data-dans] .pp-haar-a { animation: pp-haar calc(var(--beat) * 2) ease-in-out infinite; }
+.prinses-spel[data-dans] .pp-rok { animation: pp-rok calc(var(--beat) * 2) ease-in-out infinite; }
+.prinses-spel[data-dans] .pp-armL { animation: pp-armL calc(var(--beat) * 2) ease-in-out infinite; }
+.prinses-spel[data-dans] .pp-armR { animation: pp-armR calc(var(--beat) * 2) ease-in-out infinite; animation-delay: calc(var(--beat) * -1); }
+@keyframes pp-wieg { 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+@keyframes pp-kop { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes pp-haar { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-4deg); } }
+@keyframes pp-rok { 0%, 100% { transform: skewX(5deg) scaleX(1.02); } 50% { transform: skewX(-5deg) scaleX(1.06); } }
+@keyframes pp-armL { 0%, 100% { transform: rotate(10deg); } 50% { transform: rotate(45deg); } }
+@keyframes pp-armR { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(-45deg); } }
+
+.prinses-spel[data-dans="huppel"] .pp-fig { animation: pp-hop var(--beat) cubic-bezier(.3, 0, .5, 1) infinite; }
+@keyframes pp-hop { 0%, 100% { transform: translateY(0) scale(1.02, .98); } 45% { transform: translateY(-42px) scale(.99, 1.02); } }
+
+.prinses-spel[data-dans="armen"] .pp-armL { animation-name: pp-armL-op; }
+.prinses-spel[data-dans="armen"] .pp-armR { animation-name: pp-armR-op; animation-delay: 0s; }
+@keyframes pp-armL-op { 0%, 100% { transform: rotate(58deg); } 50% { transform: rotate(100deg); } }
+@keyframes pp-armR-op { 0%, 100% { transform: rotate(-58deg); } 50% { transform: rotate(-100deg); } }
+
+.prinses-spel[data-dans="draai"] .pp-fig { animation: pp-rondje calc(var(--beat) * 4) ease-in-out 2; }
+.prinses-spel[data-dans="draai"] .pp-armL { animation-name: pp-armL-op; }
+.prinses-spel[data-dans="draai"] .pp-armR { animation-name: pp-armR-op; animation-delay: 0s; }
+@keyframes pp-rondje { 0% { transform: none; } 25% { transform: translateY(-14px) scaleX(0); } 50% { transform: translateY(-20px) scaleX(-1); } 75% { transform: translateY(-14px) scaleX(0); } 100% { transform: none; } }
+
+/* tablets: a bit more room for the choices */
+@media (orientation: landscape) and (min-height: 600px) {
+  .prinses-spel { --o: clamp(90px, 8.4vw, 118px); }
+  .prinses-pop { max-width: 31vw; }
+}
+
+/* ---------- portrait: Mila on top, choices below ---------- */
+@media (orientation: portrait) {
+  .prinses-spel {
+    --t: clamp(62px, min(calc((100vw - 70px) / 4), 11vh), 110px);
+    --o: clamp(76px, calc((100vw - 90px) / 4), 130px);
+    grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr) auto minmax(calc(var(--o) * 1.6), .8fr);
+    grid-template-areas: "mila knoppen" "tabs tabs" "opties opties"; align-items: stretch; row-gap: 10px;
+    padding-bottom: 82px;
+  }
+  .prinses-pop { max-width: 70vw; }
+  .prinses-tabs { grid-template-columns: repeat(4, var(--t)); justify-content: center; }
+  .prinses-knoppen { justify-content: center; }
+}
