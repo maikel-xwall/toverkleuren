@@ -1,0 +1,165 @@
+/* Mila's restaurant */
+.speelveld.veld-restaurant { padding: 0; }
+.restaurant-spel {
+  --t: clamp(84px, 12vmin, 128px);
+  --k: clamp(84px, 13vmin, 130px);
+  --gw: clamp(170px, 28vw, 380px);
+  --bi: clamp(40px, 7vmin, 72px);
+  --bank: calc(82px + 9%);
+  --over: calc(var(--bank) - 82px);
+  position: absolute; inset: 0; overflow: hidden;
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr) var(--gw); grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "bakken mila werk gast"; align-items: stretch; gap: 10px;
+  padding: 6px calc(12px + var(--safe-r, 0px)) 82px calc(12px + var(--safe-l, 0px));
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.restaurant-spel img { -webkit-user-drag: none; }
+
+/* counter */
+.restaurant-toonbank {
+  position: absolute; left: 0; right: 0; bottom: 0; height: var(--bank); z-index: 2; pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(43, 34, 51, .07) 0 3px, transparent 3px 90px), linear-gradient(#f2b878 0 16px, #2b2233 16px 20px, #d9955a 20px);
+  border-top: 4px solid #2b2233; box-shadow: 0 -6px 0 rgba(43, 34, 51, .06);
+}
+
+/* Mila */
+.restaurant-mila-vak { grid-area: mila; position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: center; min-height: 0; }
+.restaurant-mila { height: min(100%, 460px); max-width: 21vw; width: auto; object-fit: contain; object-position: bottom; transform-origin: 50% 100%; transition: transform .9s ease-in-out; pointer-events: none; margin-bottom: -6%; }
+.restaurant-juich { animation: restaurant-hop .7s ease-in-out 3; }
+.restaurant-loopt { animation: restaurant-loop .3s ease-in-out 3; }
+@keyframes restaurant-hop { 0%, 100% { translate: 0 0; rotate: 0deg; } 40% { translate: 0 -12px; rotate: -3deg; } 70% { translate: 0 0; rotate: 3deg; } }
+@keyframes restaurant-loop { 50% { translate: 0 -8px; } }
+
+/* work area: dish + green button */
+.restaurant-werk { grid-area: werk; position: relative; z-index: 3; min-height: 0; min-width: 0; display: grid; place-items: end center; }
+.restaurant-bord { position: relative; height: min(100%, 460px); aspect-ratio: 200 / 210; max-width: calc(100% - var(--k) * .55); max-height: 100%; touch-action: none; transition: transform .9s ease-in-out, opacity .5s; transform-origin: 50% 50%; z-index: 1; }
+.restaurant-bord.restaurant-weg { z-index: 6; }
+.restaurant-bord.restaurant-opgeruimd { opacity: 0; }
+.restaurant-bord.restaurant-reset { transition: none; }
+.restaurant-bord-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 5px 0 rgba(43, 34, 51, .1)); transition: transform .25s; transform-origin: 50% 60%; }
+.restaurant-bord-svg.restaurant-hap { transform: scale(var(--hap, 1)); }
+.restaurant-bord-svg.restaurant-gebakken { filter: drop-shadow(0 5px 0 rgba(43, 34, 51, .1)) saturate(1.15) brightness(.96); }
+.restaurant-bord-svg.restaurant-flip { animation: restaurant-flip 1s ease-in-out; }
+@keyframes restaurant-flip { 0% { transform: none; } 40% { transform: translateY(-38%) rotateX(180deg) scale(.92); } 75% { transform: translateY(-8%) rotateX(340deg); } 100% { transform: none; } }
+.restaurant-stuk { transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+.restaurant-val { transform-box: fill-box; transform-origin: 50% 50%; animation: restaurant-val .5s cubic-bezier(.3, 1.5, .5, 1) both; }
+@keyframes restaurant-val { 0% { transform: translateY(-70px) scale(1.4); opacity: 0; } 50% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+.restaurant-val.restaurant-eraf { animation: restaurant-eraf .42s ease-in forwards; }
+@keyframes restaurant-eraf { to { transform: translateY(-50px) scale(.4) rotate(40deg); opacity: 0; } }
+.restaurant-val.restaurant-wiebel { animation: restaurant-wiebel .6s ease-in-out 2; }
+@keyframes restaurant-wiebel { 0%, 100% { transform: none; } 25% { transform: rotate(-14deg) scale(1.15); } 75% { transform: rotate(14deg) scale(1.15); } }
+.restaurant-boven .restaurant-val, .restaurant-boven { transform-box: fill-box; }
+
+.restaurant-knop {
+  position: absolute; right: 0; bottom: 2px; width: var(--k); height: var(--k); border-radius: 50%; z-index: 4;
+  background: radial-gradient(circle at 35% 30%, #7ff0a0, #2fc463 60%); border: 4px solid #2b2233; box-shadow: 0 7px 0 #1d8f46, 0 10px 14px rgba(43, 34, 51, .2);
+  display: grid; place-items: center; padding: 0; cursor: pointer; touch-action: none;
+}
+.restaurant-knop svg { width: 72%; height: 72%; pointer-events: none; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .18)); }
+.restaurant-knop.restaurant-uit { opacity: 0; scale: .6; pointer-events: none; animation: none; transition: opacity .3s, scale .3s; }
+.restaurant-knop:active { translate: 0 4px; box-shadow: 0 3px 0 #1d8f46; }
+.restaurant-knop.restaurant-klaar { animation: restaurant-puls 1.1s ease-in-out infinite; }
+.restaurant-knop.restaurant-wenk { animation: restaurant-wenk .5s ease-in-out 4, restaurant-puls 1.1s ease-in-out 2s infinite; }
+@keyframes restaurant-puls { 0%, 100% { scale: 1; box-shadow: 0 7px 0 #1d8f46, 0 0 0 0 rgba(47, 196, 99, .55); } 50% { scale: 1.1; box-shadow: 0 7px 0 #1d8f46, 0 0 0 16px rgba(47, 196, 99, 0); } }
+
+/* oven */
+.restaurant-oven { position: absolute; inset: -4%; z-index: 3; animation: plakken .45s cubic-bezier(.3, 1.8, .5, 1) both; }
+.restaurant-oven-svg { width: 100%; height: 100%; overflow: visible; }
+.restaurant-gloed { fill: #5a4a5e; transition: fill .4s; }
+.restaurant-heet .restaurant-gloed { fill: #ffb347; animation: restaurant-gloed .6s ease-in-out infinite alternate; }
+@keyframes restaurant-gloed { to { fill: #ff8a3c; } }
+.restaurant-vlam { opacity: 0; }
+.restaurant-heet .restaurant-vlam { opacity: 1; animation: restaurant-vlam .4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes restaurant-vlam { to { transform: scaleY(1.5); } }
+.restaurant-heet .restaurant-tijd circle:nth-child(2) { animation-delay: .55s; }
+.restaurant-heet .restaurant-tijd circle:nth-child(3) { animation-delay: 1.1s; }
+.restaurant-tijd circle { opacity: .2; }
+.restaurant-heet .restaurant-tijd circle { animation: restaurant-tik2 .55s steps(1) forwards; }
+@keyframes restaurant-tik2 { 0% { opacity: .2; } 99% { opacity: .2; } 100% { opacity: 1; } }
+.restaurant-oven.restaurant-open { animation: restaurant-ovenweg .45s ease-in forwards; }
+@keyframes restaurant-ovenweg { to { transform: scale(.6) translateY(-20%); opacity: 0; } }
+
+/* guest + speech bubble */
+.restaurant-gastvak { grid-area: gast; position: relative; z-index: 1; min-height: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.restaurant-gast { container-type: size; position: relative; flex: 1; min-height: 0; width: 100%; display: flex; justify-content: center; align-items: flex-end; transform-origin: 50% 100%; }
+/* the guest stands behind the counter: about 22% of the picture is hidden behind it */
+.restaurant-gast-img { --gh: min(calc((100cqh - var(--over)) / .8), calc(100cqw * 1.42)); position: absolute; height: var(--gh); width: calc(var(--gh) * .686); left: calc(50cqw - var(--gh) * .343); bottom: calc(var(--over) - var(--gh) * .2); object-fit: contain; object-position: 50% 100%; pointer-events: none; transform-origin: 50% 80%; }
+.restaurant-leeg { opacity: 0; }
+.restaurant-komt { animation: restaurant-komt 1s cubic-bezier(.3, 1.1, .5, 1) both; }
+@keyframes restaurant-komt { 0% { transform: translateX(70vw); } 30% { transform: translateX(45vw) translateY(-8%); } 55% { transform: translateX(20vw); } 78% { transform: translateX(6vw) translateY(-5%); } 100% { transform: none; } }
+.restaurant-gaat { animation: restaurant-gaat .8s ease-in both; }
+@keyframes restaurant-gaat { 30% { transform: translateY(-8%); } 100% { transform: translateX(70vw); opacity: 0; } }
+.restaurant-praat .restaurant-gast-img { animation: restaurant-praat .5s ease-in-out; }
+@keyframes restaurant-praat { 30% { transform: scale(1.04, .96); } 60% { transform: scale(.98, 1.03); } }
+.restaurant-hmm .restaurant-gast-img { animation: restaurant-hmm 1.2s ease-in-out; }
+@keyframes restaurant-hmm { 25%, 60% { transform: rotate(-6deg); } 80% { transform: rotate(3deg); } }
+.restaurant-eet .restaurant-gast-img { animation: restaurant-eet .38s ease-in-out infinite; }
+@keyframes restaurant-eet { 50% { transform: translateY(5%) scale(1.03, .96); } }
+.restaurant-blij .restaurant-gast-img { animation: restaurant-blij .5s ease-in-out 3; }
+@keyframes restaurant-blij { 0%, 100% { transform: none; } 45% { transform: translateY(-12%) scale(1.03, .97); } }
+.restaurant-zwaai .restaurant-gast-img { animation: restaurant-zwaai .5s ease-in-out 3; }
+@keyframes restaurant-zwaai { 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
+
+.restaurant-ballon {
+  position: relative; z-index: 5; flex: none; display: flex; align-items: center; gap: 6px; padding: 8px 12px; min-height: calc(var(--bi) + 16px);
+  background: #fff; border: 4px solid #2b2233; border-radius: 26px; box-shadow: 0 6px 0 rgba(43, 34, 51, .1);
+  opacity: 0; transform: scale(.3); transform-origin: 70% 100%; transition: opacity .25s, transform .4s cubic-bezier(.3, 1.6, .5, 1); margin-right: 6%;
+}
+.restaurant-ballon::after { content: ''; position: absolute; right: 28%; bottom: -17px; width: 22px; height: 22px; background: #fff; border: 4px solid #2b2233; border-top: 0; border-left: 0; transform: rotate(45deg); border-radius: 0 0 6px 0; }
+.restaurant-ballon.restaurant-aan { opacity: 1; transform: none; }
+.restaurant-ballon-gerecht { width: calc(var(--bi) * 1.2); height: calc(var(--bi) * 1.2); flex: none; }
+.restaurant-ballon-gerecht img { width: 100%; height: 100%; }
+.restaurant-ballon-ding { position: relative; width: var(--bi); height: var(--bi); flex: none; opacity: 0; transform: scale(.3); transition: opacity .2s, transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.restaurant-ballon-ding::before { content: '+'; position: absolute; left: -9px; top: 50%; transform: translate(-50%, -50%); font: 900 20px/1 system-ui, sans-serif; color: #2b2233; opacity: .5; }
+.restaurant-ballon-ding img, .restaurant-ballon-ding svg { width: 100%; height: 100%; }
+.restaurant-ballon-ding.restaurant-zie { opacity: 1; transform: none; }
+.restaurant-ballon-ding.restaurant-wiebel { animation: restaurant-wiebel .6s ease-in-out 2; }
+.restaurant-ok::after, .restaurant-gebruikt::after {
+  content: ''; position: absolute; right: -6px; bottom: -6px; width: 26px; height: 26px; border-radius: 50%; border: 3px solid #2b2233;
+  background: #2fc463 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 72% no-repeat;
+}
+
+/* ingredient tiles */
+.restaurant-bakken { grid-area: bakken; position: relative; z-index: 4; display: grid; grid-template-columns: repeat(2, var(--t)); grid-auto-rows: var(--t); gap: 10px; align-content: center; }
+.restaurant-tegel {
+  position: relative; width: var(--t); height: var(--t); border-radius: 26px; border: 0; padding: 0; background: #fff; cursor: pointer; touch-action: none;
+  box-shadow: 0 6px 0 rgba(43, 34, 51, .14), inset 0 0 0 3px #f2e6dc; display: grid; place-items: center; transition: opacity .25s;
+}
+.restaurant-tegel img, .restaurant-tegel svg { width: 80%; height: 80%; pointer-events: none; }
+.restaurant-tegel:active { translate: 0 3px; }
+.restaurant-tegel.restaurant-gebruikt { background: #f3fff6; }
+.restaurant-tegel.restaurant-gebruikt::after { right: -4px; bottom: auto; top: -4px; }
+.restaurant-ballon-ding.restaurant-ok::after { width: 20px; height: 20px; right: -8px; bottom: -8px; border-width: 2.5px; }
+.restaurant-tegel.restaurant-uit { opacity: .35; pointer-events: none; }
+.restaurant-tegel.restaurant-wenk { box-shadow: 0 0 0 7px #ffd23f, 0 6px 0 rgba(43, 34, 51, .14); animation: restaurant-wenk .5s ease-in-out 4; }
+@keyframes restaurant-wenk { 50% { transform: scale(1.14) rotate(-7deg); } }
+
+/* low landscape (phone) */
+@media (orientation: landscape) and (max-height: 500px) {
+  .restaurant-spel { --t: clamp(62px, calc((100dvh - 172px) / 3), 92px); --k: clamp(70px, 21dvh, 90px); --gw: clamp(150px, 23vw, 220px); --bi: clamp(34px, 10dvh, 46px); --bank: 104px; --over: 30px; gap: 8px; padding-bottom: 74px; padding-top: 2px; overflow: visible; }
+  /* the speech bubble sits in the free space of the header, between the stars and the speaker button */
+  .restaurant-ballon { position: absolute; right: 74px; bottom: calc(100% + 4px); margin: 0; transform-origin: 85% 100%; }
+  .restaurant-ballon::after { right: 16%; }
+  .restaurant-bakken { gap: 8px; }
+  .restaurant-tegel { border-radius: 20px; }
+  .restaurant-mila { max-width: 16vw; }
+  .restaurant-ballon { padding: 5px 9px; border-radius: 20px; gap: 4px; }
+}
+/* portrait: guest on top, dish in the middle, Mila + tiles below */
+@media (orientation: portrait) {
+  .restaurant-spel {
+    --t: clamp(78px, calc((100vw - 60px) / 3), 132px); --k: clamp(80px, 20vw, 120px); --bi: clamp(40px, 10vw, 64px);
+    grid-template-columns: auto minmax(0, 1fr); grid-template-rows: clamp(170px, 26dvh, 300px) minmax(0, 1fr) auto;
+    grid-template-areas: "gast gast" "mila werk" "bakken bakken"; padding-bottom: 96px; gap: 8px;
+  }
+  .restaurant-toonbank { display: none; }
+  .restaurant-gastvak { flex-direction: row; align-items: flex-end; justify-content: center; border-bottom: 18px solid #d9955a; box-shadow: 0 4px 0 #2b2233; border-radius: 0 0 6px 6px; margin: 0 -12px; padding: 0 12px; }
+  .restaurant-gast { width: auto; flex: 0 1 46%; height: 100%; }
+  .restaurant-spel { --over: 0px; }
+  .restaurant-gast { overflow: hidden; }
+  .restaurant-ballon { align-self: center; margin: 0 4px 0 0; transform-origin: 100% 50%; flex-wrap: wrap; justify-content: center; max-width: 52%; }
+  .restaurant-ballon::after { right: -17px; bottom: auto; top: 50%; margin-top: -11px; transform: rotate(-45deg); }
+  .restaurant-bakken { grid-template-columns: repeat(3, var(--t)); justify-content: center; }
+  .restaurant-mila { max-width: 26vw; height: min(100%, 300px); margin-bottom: 0; }
+  .restaurant-werk { place-items: center; }
+}
