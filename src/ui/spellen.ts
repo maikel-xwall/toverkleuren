@@ -16,6 +16,7 @@ import * as dokter from './games/dokter';
 import * as dierenarts from './games/dierenarts';
 import * as boerderij from './games/boerderij';
 import * as prinses from './games/prinses';
+import * as restaurant from './games/restaurant';
 import { DIEREN, DOELKLEUREN, GETAL, KLEUR_DINGEN, TEL_DINGEN, TEL_RONDES, een, hoofd } from './spelData';
 
 export const RONDES = 5;
@@ -29,7 +30,8 @@ export const SPELLEN: { id: string; naam: string; kleur: string; start: (v: Veld
   { id: 'dokter', naam: 'Dokter Mila', kleur: '#ffe4ec', start: dokter.start },
   { id: 'dierenarts', naam: 'Dierenarts Mila', kleur: '#fff1c9', start: dierenarts.start },
   { id: 'boerderij', naam: 'De boerderij', kleur: '#e6f5d0', start: boerderij.start },
-  { id: 'prinses', naam: 'Prinses Mila', kleur: '#f6e1ff', start: prinses.start }
+  { id: 'prinses', naam: 'Prinses Mila', kleur: '#f6e1ff', start: prinses.start },
+  { id: 'restaurant', naam: "Mila's restaurant", kleur: '#ffe2cc', start: restaurant.start }
 ];
 
 export function spellenScreen(): Screen {
