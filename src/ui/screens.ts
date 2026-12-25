@@ -183,6 +183,7 @@ export function settingsScreen(): Screen {
         }, t.allesWissen),
         h('div', {}, h('strong', {}, t.allesWissen), h('p', {}, t.allesWissenUitleg))),
       melding,
-      h('p', { class: 'klein-tekst' }, t.privacy)));
+      h('p', { class: 'klein-tekst' }, t.privacy),
+      h('p', { class: 'klein-tekst' }, t.credits)));
   return { el };
 }

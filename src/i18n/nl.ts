@@ -63,5 +63,6 @@ export const t = {
   nogEens: 'Nog een keer horen',
   boekje: 'Mijn boekje',
   boekjeZin: (n: number) => n === 1 ? 'Je hebt al één stempel!' : `Je hebt al ${n} stempels!`,
+  credits: 'Dierengeluiden: opnames van freesound.org via de ESC-50-dataset (davidmenke, videog, confusion_music, reinsamba, oliver eye, Robinhood76), CC0 / CC BY / CC BY-NC.',
   privacy: 'Geen account, geen advertenties, geen tracking. Alles blijft op dit apparaat.'
 } as const;

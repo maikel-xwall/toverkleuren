@@ -150,3 +150,20 @@ Bij het tot leven komen leest de app een kort verhaaltje voor met de Nederlandse
 (iPhone, iPad en Android hebben die ingebouwd). Wil je een echte stem? Spreek het verhaaltje in en zet het hier neer als
 `verhaal-<thema>-<id>.mp3`, bijvoorbeeld `verhaal-zee-octopus.mp3`. De tekst staat in het veld `verhaal` van
 `assets/pages/<thema>/<id>.json`. De ondertitels worden dan automatisch over de lengte van het bestand verdeeld.
+
+## Real animal sounds (dier-*.mp3)
+
+Cut from clips of the ESC-50 dataset (K. J. Piczak, https://github.com/karolpiczak/ESC-50), which in turn come from freesound.org.
+Each sound keeps the licence of the original recording:
+
+| File | Original | Recorded by | Licence |
+|---|---|---|---|
+| dier-hond.mp3 | FX_Dog Barking.wav (freesound 231762) | davidmenke | CC0 |
+| dier-haan.mp3 | rooster cock-a-doodle-doo (freesound 149189) | videog | CC0 |
+| dier-koe.mp3 | bull 4 (C).wav (freesound 103426) | confusion_music | CC BY |
+| dier-varken.mp3 | Pig 2 (B).wav (freesound 103416) | confusion_music | CC BY |
+| dier-schaap.mp3 | 110419-000_sheep_bleating.wav (freesound 119161) | reinsamba | CC BY |
+| dier-kat.mp3 | Cat.wav (freesound 56380) | oliver eye | CC Sampling+ |
+| dier-kip.mp3 | 01130 chicken hen 2.wav (freesound 75726) | Robinhood76 | CC BY-NC (non-commercial) |
+
+Edits: trimmed to the clearest part, fade-in/out, volume evened out (loudnorm), mono mp3.
