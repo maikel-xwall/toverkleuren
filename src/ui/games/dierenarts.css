@@ -1,0 +1,86 @@
+/* Dierenarts Mila */
+.speelveld.veld-dierenarts { padding: 0; }
+.dierenarts-spel {
+  --t: clamp(84px, 15vmin, 124px);
+  position: absolute; inset: 0;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "mila dier dock"; align-items: center; gap: 10px;
+  padding: 0 calc(14px + var(--safe-r, 0px)) 82px calc(10px + var(--safe-l, 0px));
+  touch-action: none; user-select: none; -webkit-user-select: none; overflow: hidden;
+}
+.dierenarts-mila { grid-area: mila; align-self: end; height: min(100%, 420px); width: auto; max-width: 24vw; object-fit: contain; transform-origin: 50% 100%; pointer-events: none; }
+.dierenarts-juich { animation: dierenarts-juich .9s ease-in-out 2; }
+@keyframes dierenarts-juich { 0%, 100% { transform: none; } 30% { transform: translateY(-14px) rotate(-4deg); } 60% { transform: translateY(0) rotate(3deg); } }
+
+.dierenarts-podium { grid-area: dier; position: relative; height: 100%; min-height: 0; display: grid; place-items: center; touch-action: none; }
+.dierenarts-podium::before { content: ''; position: absolute; left: 6%; right: 6%; bottom: 0; height: 16%; border-radius: 50%; background: #d7f3e3; box-shadow: inset 0 -6px 0 rgba(43, 34, 51, .06); }
+.dierenarts-dier { position: absolute; inset: 0; }
+.dierenarts-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 0 rgba(43, 34, 51, .08)); }
+.dierenarts-komt { animation: dierenarts-komt .9s cubic-bezier(.3, 1.2, .5, 1) both; }
+@keyframes dierenarts-komt { 0% { transform: translateX(70vw); } 25% { transform: translateX(50vw) translateY(-6%); } 50% { transform: translateX(26vw); } 70% { transform: translateX(10vw) translateY(-5%); } 100% { transform: none; } }
+.dierenarts-gaat { animation: dierenarts-gaat .7s ease-in both; }
+@keyframes dierenarts-gaat { 30% { transform: translateY(-8%); } 100% { transform: translateX(-80vw); opacity: 0; } }
+.dierenarts-blij { animation: dierenarts-hop .5s ease-in-out 4; }
+@keyframes dierenarts-hop { 0%, 100% { transform: none; } 45% { transform: translateY(-10%) scale(1.03, .97); } }
+.dierenarts-adem .dierenarts-svg { animation: dierenarts-adem 2.4s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes dierenarts-adem { 50% { transform: scale(1.02, 1.035); } }
+.dierenarts-schudt { animation: dierenarts-schud .18s linear 6; transform-origin: 50% 80%; }
+@keyframes dierenarts-schud { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+
+/* overlays in the drawing */
+.dierenarts-svg:not(.dierenarts-sip) .dierenarts-verdriet { display: none; }
+.dierenarts-svg.dierenarts-sip [data-part="bek"] { display: none; }
+.dierenarts-traan { animation: dierenarts-traan 2.2s ease-in infinite; }
+@keyframes dierenarts-traan { 0%, 30% { transform: translateY(0); opacity: 1; } 90% { transform: translateY(60px); opacity: 0; } 100% { opacity: 0; } }
+.dierenarts-v { transition: opacity .15s; }
+.dierenarts-o { opacity: 0; transform: scale(.4); transform-box: fill-box; transform-origin: center; transition: opacity .3s, transform .45s cubic-bezier(.3, 1.6, .5, 1); pointer-events: none; }
+.dierenarts-o.dierenarts-aan { opacity: 1; transform: none; }
+.dierenarts-o.dierenarts-eruit { opacity: 0; transform: translate(70px, -150px) rotate(50deg); transition: opacity .6s .2s, transform .7s ease-out; }
+.dierenarts-au { animation: dierenarts-au .8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes dierenarts-au { 50% { transform: scale(1.15); opacity: .5; } }
+.dierenarts-svg [data-part="wortel"] { display: none; }
+.dierenarts-svg.dierenarts-eet [data-part="wortel"] { display: inline; }
+.dierenarts-knabbel .dierenarts-lijf { transform: translateY(6px); }
+.dierenarts-kwik { transform: scaleX(.08); transform-box: fill-box; transform-origin: 0 50%; transition: transform 1.9s ease-out; }
+.dierenarts-meet .dierenarts-kwik { transform: none; }
+.dierenarts-medicijn { transition: opacity .3s; }
+.dierenarts-geslikt .dierenarts-medicijn { opacity: 0; }
+.dierenarts-svg.dierenarts-slaapt [data-part="ogen"] { display: none; }
+[data-o="appel"] { transform-box: fill-box; transform-origin: center; transition: opacity .3s, transform .25s ease-out; }
+.dierenarts-ring { fill: none; stroke: #ffd23f; stroke-width: 14; stroke-dasharray: 30 22; opacity: 0; transition: opacity .3s; pointer-events: none; transform-box: fill-box; transform-origin: center; }
+.dierenarts-ring.dierenarts-aan { opacity: .95; animation: dierenarts-ring 1.2s ease-in-out infinite; }
+@keyframes dierenarts-ring { 50% { transform: scale(1.06) rotate(8deg); } }
+
+/* tools */
+.dierenarts-dock { grid-area: dock; display: grid; grid-template-columns: var(--t); gap: 12px; align-content: center; justify-content: center; }
+.dierenarts-tool { width: var(--t); height: var(--t); border-radius: 28px; background: #fff; box-shadow: 0 6px 0 rgba(43, 34, 51, .12); display: grid; place-items: center; touch-action: none; cursor: grab; position: relative; transition: opacity .25s, filter .25s; }
+.dierenarts-tool svg { width: 80%; height: 80%; pointer-events: none; }
+.dierenarts-tool.dierenarts-juist { animation: dierenarts-wiebel 1.6s ease-in-out infinite; }
+@keyframes dierenarts-wiebel { 0%, 55%, 100% { transform: none; } 65% { transform: rotate(-9deg) scale(1.06); } 75% { transform: rotate(8deg) scale(1.06); } 85% { transform: rotate(-5deg); } }
+.dierenarts-tool.dierenarts-wenk { box-shadow: 0 0 0 7px #ffd23f, 0 6px 0 rgba(43, 34, 51, .12); animation: dierenarts-wenk .5s ease-in-out 4, dierenarts-wiebel 1.6s ease-in-out 2s infinite; }
+@keyframes dierenarts-wenk { 50% { transform: scale(1.14) rotate(-6deg); } }
+.dierenarts-tool.dierenarts-weg svg { opacity: .2; }
+.dierenarts-tool.dierenarts-gebruikt { opacity: .45; filter: grayscale(.7); animation: none; }
+.dierenarts-tool.dierenarts-gebruikt::after { content: ''; position: absolute; right: -6px; top: -6px; width: 34px; height: 34px; border-radius: 50%; background: #6fd08c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 70% no-repeat; border: 3px solid #2b2233; }
+
+/* tool under the finger */
+.dierenarts-zweef { position: absolute; left: 0; top: 0; width: calc(var(--t) * 1.1); height: calc(var(--t) * 1.1); margin: calc(var(--t) * -.55) 0 0 calc(var(--t) * -.55); pointer-events: none; z-index: 6; filter: drop-shadow(0 10px 6px rgba(43, 34, 51, .25)); }
+.dierenarts-zweef svg { width: 100%; height: 100%; transform: scale(1.08); transition: transform .2s; }
+.dierenarts-zweef.dierenarts-poets svg { transform: scale(1.08) rotate(-10deg); }
+.dierenarts-zweef.dierenarts-vlieg { transition: transform .4s cubic-bezier(.4, 1.2, .5, 1); }
+.dierenarts-zweef.dierenarts-klaar { transition: opacity .35s, transform .35s; opacity: 0; }
+.dierenarts-zweef.dierenarts-demo svg { animation: dierenarts-demo .5s ease-in-out infinite; }
+@keyframes dierenarts-demo { 0%, 100% { transform: translateX(-26px) rotate(-10deg); } 50% { transform: translateX(26px) rotate(10deg); } }
+
+/* low landscape (phone): tools in two columns */
+@media (orientation: landscape) and (max-height: 500px) {
+  .dierenarts-spel { --t: clamp(78px, 24vh, 100px); padding-bottom: 74px; gap: 8px; }
+  .dierenarts-dock { grid-template-columns: repeat(2, var(--t)); gap: 10px; }
+  .dierenarts-mila { max-width: 18vw; }
+}
+/* portrait: animal on top, Mila and the tools below */
+@media (orientation: portrait) {
+  .dierenarts-spel { --t: clamp(84px, 22vw, 120px); grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "dier dier" "mila dock"; padding-bottom: 96px; }
+  .dierenarts-dock { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: var(--t); }
+  .dierenarts-mila { height: calc(var(--t) * 1.6); max-width: none; }
+}
