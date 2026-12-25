@@ -14,6 +14,7 @@ import * as oversteken from './games/oversteken';
 import * as tanden from './games/tanden';
 import * as dokter from './games/dokter';
 import * as dierenarts from './games/dierenarts';
+import * as boerderij from './games/boerderij';
 import { DIEREN, DOELKLEUREN, GETAL, KLEUR_DINGEN, TEL_DINGEN, TEL_RONDES, een, hoofd } from './spelData';
 
 export const RONDES = 5;
@@ -25,7 +26,8 @@ export const SPELLEN: { id: string; naam: string; kleur: string; start: (v: Veld
   { id: 'oversteken', naam: 'Mila steekt over', kleur: '#dff3ff', start: oversteken.start },
   { id: 'tanden', naam: 'Tandenpoetsen', kleur: '#e3f7e6', start: tanden.start },
   { id: 'dokter', naam: 'Dokter Mila', kleur: '#ffe4ec', start: dokter.start },
-  { id: 'dierenarts', naam: 'Dierenarts Mila', kleur: '#fff1c9', start: dierenarts.start }
+  { id: 'dierenarts', naam: 'Dierenarts Mila', kleur: '#fff1c9', start: dierenarts.start },
+  { id: 'boerderij', naam: 'De boerderij', kleur: '#e6f5d0', start: boerderij.start }
 ];
 
 export function spellenScreen(): Screen {
