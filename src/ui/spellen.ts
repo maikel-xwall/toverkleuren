@@ -12,9 +12,9 @@ import { geefStempel } from './beloning';
 import { menuHint } from './hint';
 import { DIEREN, DOELKLEUREN, GETAL, KLEUR_DINGEN, TEL_DINGEN, TEL_RONDES, een, hoofd } from './spelData';
 
-const RONDES = 5;
-const schud = <T>(a: T[]) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
-const kies = <T>(a: T[]) => a[Math.floor(Math.random() * a.length)];
+export const RONDES = 5;
+export const schud = <T>(a: T[]) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+export const kies = <T>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 
 /* ---------- menu ---------- */
 export function spellenScreen(): Screen {
@@ -38,14 +38,14 @@ export function spellenScreen(): Screen {
 }
 
 /** Verfpotje (in een vak van 40×60). */
-function pot(c: string) {
+export function pot(c: string) {
   return `<path d="M4 18 H36 V50 Q36 58 28 58 H12 Q4 58 4 50 Z" fill="#fff" stroke="#2b2233" stroke-width="4"/>
     <path d="M4 22 H36 V34 Q28 40 20 34 Q12 28 4 34 Z" fill="${c}" stroke="#2b2233" stroke-width="3"/>
     <path d="M6 18 Q8 4 20 6 Q32 4 34 18" fill="${c}" stroke="#2b2233" stroke-width="4"/>`;
 }
 
 /* ---------- gedeeld speelveld ---------- */
-interface Veld {
+export interface Veld {
   el: HTMLElement;
   veld: HTMLElement;
   /** Zeg iets (met ondertitel); geeft een promise die klaar is als de zin klaar is. */
@@ -57,7 +57,7 @@ interface Veld {
   weg: boolean;
 }
 
-function maakVeld(kleur: string): Veld {
+export function maakVeld(kleur: string, terug = '#/spelletjes'): Veld {
   const zin = h('div', { class: 'ondertitel' });
   const bubbel = h('div', { class: 'verhaal spel-zin' }, h('span', { class: 'verhaal-icoon', html: icons.speaker }), zin);
   const stippen = h('div', { class: 'rondes' });
@@ -86,13 +86,13 @@ function maakVeld(kleur: string): Veld {
       if (v.weg) return;
       veld.append(h('div', { class: 'eind spel-eind' },
         button('eind-nieuw', `${icons.replay}<span>${t.nogEenKeer}</span>`, opnieuw, { label: t.nogEenKeer }),
-        h('div', { class: 'eind-klein' }, button('eind-verder', icons.back, () => navigate('#/spelletjes'), { label: t.terug }))));
+        h('div', { class: 'eind-klein' }, button('eind-verder', icons.back, () => navigate(terug), { label: t.terug }))));
     }
   };
   v.el.style.setProperty('--spel', kleur);
   v.el.append(
     h('div', { class: 'spel-kop' },
-      button('rond', icons.back, () => navigate('#/spelletjes'), { label: t.terug }),
+      button('rond', icons.back, () => navigate(terug), { label: t.terug }),
       stippen,
       button('rond', icons.speaker, () => v.opdracht(), { label: t.nogEens })),
     veld, bubbel);
@@ -217,7 +217,7 @@ function telSpel(v: Veld) {
 
 /* ---------- 3. dierengeluiden ---------- */
 
-function dierenSpel(v: Veld) {
+export function dierenSpel(v: Veld) {
   const volgorde = schud(DIEREN);
   let ronde = 0;
   const volgende = () => {

@@ -1,6 +1,6 @@
 // Alle teksten van de app. De app is bewust zo veel mogelijk tekstloos (iconen + geluid).
 export const t = {
-  appNaam: 'Toverkleuren',
+  appNaam: "Mila's Speelparadijs",
   spelen: 'Spelen',
   wauw: 'Wauw!',
   terug: 'Terug',
@@ -47,6 +47,15 @@ export const t = {
   cadeauZin: 'Een cadeautje voor jou! Tik erop!',
   nieuweStickers: 'Wauw! Nieuwe stickers! Plak ze op je tekening.',
   spelletjes: 'Spelletjes',
+  binnenkort: 'Binnenkort',
+  leren: 'Leren',
+  leerGetallen: 'Getallen',
+  leerKleuren: 'Kleuren',
+  leerAlfabet: 'Alfabet',
+  leerTellen: 'Tellen',
+  leerWoorden: 'Woordjes',
+  speel: 'Speel',
+  telMee: 'Tel mee',
   spelKleuren: 'Kleuren',
   spelTellen: 'Tellen',
   spelDieren: 'Dieren',

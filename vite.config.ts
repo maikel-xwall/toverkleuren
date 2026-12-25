@@ -11,9 +11,9 @@ export default defineConfig({
       injectRegister: false,
       includeAssets: ['icons/*.png', 'icons/*.svg'],
       manifest: {
-        name: 'Toverkleuren',
-        short_name: 'Toverkleuren',
-        description: 'Kleur een kleurplaat in en zie hem tot leven komen!',
+        name: "Mila's Speelparadijs",
+        short_name: 'Speelparadijs',
+        description: 'Kleuren, leren en spelen voor jonge kinderen.',
         lang: 'nl',
         start_url: './',
         scope: './',

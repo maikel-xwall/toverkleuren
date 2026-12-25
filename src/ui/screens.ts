@@ -18,18 +18,41 @@ import { beloning } from '../store/save';
 import { STICKERS, stickerSvg } from '../engine/stickers';
 import { stickerOpen, voortgang } from './beloning';
 
+const KAART_KLEUREN = `<svg viewBox="0 0 160 120" aria-hidden="true">
+  <path d="M78 12 C40 12 14 36 14 64 C14 94 40 110 70 110 C84 110 84 98 78 92 C72 84 78 76 90 76 H106 C128 76 144 66 144 48 C144 26 116 12 78 12 Z" fill="#fff" stroke="#2b2233" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="44" cy="58" r="11" fill="#ff4d4d" stroke="#2b2233" stroke-width="4"/><circle cx="62" cy="34" r="11" fill="#ffd23f" stroke="#2b2233" stroke-width="4"/>
+  <circle cx="94" cy="30" r="11" fill="#2fb36b" stroke="#2b2233" stroke-width="4"/><circle cx="120" cy="46" r="11" fill="#2f7fe0" stroke="#2b2233" stroke-width="4"/>
+  <circle cx="46" cy="88" r="10" fill="#b06bff" stroke="#2b2233" stroke-width="4"/>
+  <path d="M150 70 L118 108" stroke="#8b5a3c" stroke-width="10" stroke-linecap="round"/><path d="M150 70 L118 108" stroke="#2b2233" stroke-width="14" stroke-linecap="round" opacity=".25"/>
+  <path d="M120 104 C110 104 104 112 100 118 C110 119 120 116 124 108 Z" fill="#ff6fb5" stroke="#2b2233" stroke-width="4" stroke-linejoin="round"/></svg>`;
+const KAART_SPEL = `<svg viewBox="0 0 160 120" aria-hidden="true">
+  <circle cx="54" cy="70" r="36" fill="#ff8a3d" stroke="#2b2233" stroke-width="5"/><path d="M22 58 C40 66 68 66 88 56 M24 84 C42 76 66 76 86 86" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <rect x="88" y="32" width="54" height="54" rx="12" fill="#fff" stroke="#2b2233" stroke-width="5" transform="rotate(12 115 59)"/>
+  <g fill="#2b2233"><circle cx="104" cy="46" r="5"/><circle cx="116" cy="60" r="5"/><circle cx="127" cy="74" r="5"/></g></svg>`;
+const KAART_LEREN = `<svg viewBox="0 0 160 120" aria-hidden="true">
+  ${[['A', '#ff6f91', 10, 58], ['B', '#ffd23f', 56, 58], ['C', '#2fbf62', 102, 58], ['1', '#4aa8ff', 33, 10], ['2', '#a66bff', 79, 10]].map(([c, k, x, y]) =>
+    `<g transform="translate(${x} ${y})"><rect width="48" height="48" rx="10" fill="${k}" stroke="#2b2233" stroke-width="5"/><text x="24" y="37" text-anchor="middle" font-size="34" font-weight="900" fill="#fff" stroke="#2b2233" stroke-width="2.5" paint-order="stroke" font-family="ui-rounded, Nunito, system-ui, sans-serif">${c}</text></g>`).join('')}</svg>`;
+
 export function homeScreen(): Screen {
-  const letters = [...t.appNaam].map((ch, i) => `<span style="--i:${i}">${ch}</span>`).join('');
+  let i = 0;
+  const letters = t.appNaam.split(' ').map(w => `<span class="logo-woord">${[...w].map(ch => `<span style="--i:${i++}">${ch}</span>`).join('')}</span>`).join('');
+  const kaart = (cls: string, art: string, label: string, doel: string) =>
+    button(`hoofdkaart ${cls}`, `<div class="hoofdkaart-art">${art}</div><span>${label}</span>`, () => { sound.applySettings(); navigate(doel); }, { label, sound: 'kies' });
+  const spel = h('div', { class: 'hoofdkaart kaart-spel binnenkort', 'aria-disabled': 'true', 'aria-label': `${t.spelletjes}: ${t.binnenkort}` },
+    h('div', { class: 'hoofdkaart-art', html: KAART_SPEL }), h('span', {}, t.spelletjes), h('em', { class: 'binnenkort-label' }, t.binnenkort));
+  const kaarten = h('div', { class: 'home-kaarten' },
+    kaart('kaart-kleuren', KAART_KLEUREN, t.kleuren, '#/themas'), spel, kaart('kaart-leren', KAART_LEREN, t.leren, '#/leren'));
   const el = h('div', { class: 'screen home' },
     h('div', { class: 'home-deco', html: '<i></i><i></i><i></i><i></i><i></i><i></i>' }),
+    h('div', { class: 'home-mila', html: '<img src="mila-zwaai.svg" alt="Mila" draggable="false">' }),
     h('h1', { class: 'logo', html: letters, 'aria-label': t.appNaam }),
-    button('spelen', `${icons.play}<span>${t.spelen}</span>`, () => { sound.applySettings(); navigate('#/themas'); }, { label: t.spelen }),
-    button('spelletjes-knop', `${icons.spel}<span>${t.spelletjes}</span>`, () => { sound.applySettings(); navigate('#/spelletjes'); }, { label: t.spelletjes }),
-    button('rond galerij-knop', icons.images, () => navigate('#/tekeningen'), { label: t.mijnTekeningen }),
-    button('rond boekje-knop', icons.medaille, () => navigate('#/boekje'), { label: t.boekje }),
+    kaarten,
+    h('div', { class: 'home-onder' },
+      button('rond galerij-knop', icons.images, () => navigate('#/tekeningen'), { label: t.mijnTekeningen }),
+      button('rond boekje-knop', icons.medaille, () => navigate('#/boekje'), { label: t.boekje })),
     button('rond klein instel-knop', icons.gear, async () => { if (await parentGate()) navigate('#/instellingen'); }, { label: t.instellingen })
   );
-  const hint = menuHint(el, () => el.querySelector('.spelen'), 2500, 'stem-spelen');
+  const hint = menuHint(el, () => el.querySelector('.kaart-kleuren'), 3000, 'stem-spelen');
   return { el, destroy: () => hint.destroy() };
 }
 

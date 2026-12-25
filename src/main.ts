@@ -3,6 +3,7 @@ import { route, startRouter } from './ui/router';
 import { homeScreen, themesScreen, pagesScreen, galleryScreen, settingsScreen, boekjeScreen } from './ui/screens';
 import { spellenScreen, spelScreen } from './ui/spellen';
 import { colorScreen } from './ui/color';
+import { lerenScreen, categorieScreen, leerSpelScreen } from './ui/leren';
 import { sound } from './audio/sound';
 import { registerSW } from 'virtual:pwa-register';
 
@@ -14,6 +15,9 @@ route(/^instellingen$/, settingsScreen);
 route(/^boekje$/, boekjeScreen);
 route(/^spelletjes$/, spellenScreen);
 route(/^spel\/(\w+)$/, spelScreen);
+route(/^leren$/, lerenScreen);
+route(/^leren\/(\w+)$/, categorieScreen);
+route(/^leer\/(\w+)$/, leerSpelScreen);
 route(/^kleur\/([\w-]+)\/([\w-]+)$/, colorScreen);
 
 // geluid mag pas na de eerste aanraking

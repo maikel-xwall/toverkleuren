@@ -31,7 +31,15 @@ function zinCode(zin) {
   return (h >>> 0).toString(36);
 }
 // Uitspraakhulpjes: wat er gezegd wordt mag iets anders zijn dan wat er als ondertitel staat.
+// letters and digits spelled the way you say them (only the audio, the subtitle keeps "Raak de B!" / "Raak de 17!")
+const LETTER = { A: 'aa', B: 'bee', C: 'see', D: 'dee', E: 'ee', F: 'ef', G: 'gee', H: 'haa', I: 'ie', J: 'jee', K: 'kaa', L: 'el', M: 'em',
+  N: 'en', O: 'oo', P: 'pee', Q: 'kuu', R: 'er', S: 'es', T: 'tee', U: 'uu', V: 'vee', W: 'wee', X: 'iks', Y: 'ei', Z: 'zet' };
+const TOT20 = ['nul', 'één', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien', 'elf', 'twaalf', 'dertien', 'veertien',
+  'vijftien', 'zestien', 'zeventien', 'achttien', 'negentien', 'twintig'];
+const getal = n => n <= 20 ? TOT20[n] : n === 30 ? 'dertig' : n < 30 ? TOT20[n - 20].replace('één', 'een') + (/e$/.test(TOT20[n - 20]) ? 'ën' : 'en') + 'twintig' : String(n);
 const uitspraak = z => z
+  .replace(/\b([A-Z])\b(?![a-z'’-])/g, (_, l) => LETTER[l])
+  .replace(/\b(\d{1,2})\b/g, (_, d) => getal(+d))
   .replace(/mèèè/g, 'mèh èh èh')
   .replace(/sssss/g, 'sss sss')
   .replace(/roaar/g, 'roaaar')
@@ -39,7 +47,7 @@ const uitspraak = z => z
 
 // Hulpzinnen bij het wijzende handje (zie assets/sounds/README.md)
 const HULP = {
-  'stem-spelen': 'Tik op de groene knop om te spelen!',
+  'stem-spelen': 'Wil je kleuren of leren? Tik maar!',
   'stem-thema': 'Kies maar een plaatje!',
   'stem-plaat': 'Welke wil jij kleuren?',
   'stem-kleur': 'Kies een kleur, en tik op de tekening!',

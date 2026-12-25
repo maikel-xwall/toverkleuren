@@ -7,6 +7,8 @@ import { KLEUREN, PATRONEN } from '../ui/palette';
 import { DIEREN, DOELKLEUREN, GETAL, KLEUR_DINGEN, TEL_DINGEN, TEL_RONDES, een, hoofd } from '../ui/spelData';
 import { stickerById } from '../engine/stickers';
 import { TESTZIN, zinnen } from './zinnen';
+import { ALFABET, LEER_KLEUREN, LOF, MAX_GETAL, WOORDEN, zin } from '../ui/leerData';
+import { KLEUR_OBJECTEN } from '../ui/kleurObjecten';
 
 export function alleZinnen(): string[] {
   const out = new Set<string>();
@@ -50,5 +52,14 @@ export function alleZinnen(): string[] {
     add(`Ja! ${hoofd(d.naam)} zegt ${d.geluid}!`);
     add(`Dat is ${d.naam}. ${hoofd(d.naam)} zegt ${d.geluid}.`);
   }
+  // leren
+  for (const l of LOF) add(l);
+  add(zin.telMee); add(zin.telStart); add(zin.telVerder);
+  for (let n = 1; n <= MAX_GETAL; n++) { add(zin.getal(n)); add(zin.raakGetal(n)); add(zin.ditIsGetal(n)); }
+  for (let n = 1; n <= 10; n++) add(zin.telEind(n));
+  for (const a of ALFABET) { add(zin.letter(a.letter, a.woord)); add(zin.raakLetter(a.letter)); add(zin.ditIsLetter(a.letter)); }
+  for (const k of LEER_KLEUREN) { add(zin.ditIsKleur(k.naam)); add(zin.kiesKleur(k.naam)); }
+  for (const o of KLEUR_OBJECTEN) { add(zin.maak(o.naam, o.kleur)); add(zin.gemaakt(o.naam, o.kleur)); }
+  for (const w of WOORDEN) { add(zin.raakWoord(w.naam)); add(zin.ditIsWoord(w.naam)); }
   return [...out];
 }
