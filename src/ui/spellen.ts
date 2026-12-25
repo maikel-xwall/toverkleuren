@@ -10,25 +10,32 @@ import { button, bounce, h } from './dom';
 import { navigate, type Screen } from './router';
 import { geefStempel } from './beloning';
 import { menuHint } from './hint';
+import * as oversteken from './games/oversteken';
+import * as tanden from './games/tanden';
+import * as dokter from './games/dokter';
+import * as dierenarts from './games/dierenarts';
 import { DIEREN, DOELKLEUREN, GETAL, KLEUR_DINGEN, TEL_DINGEN, TEL_RONDES, een, hoofd } from './spelData';
 
 export const RONDES = 5;
 export const schud = <T>(a: T[]) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 export const kies = <T>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 
-/* ---------- menu ---------- */
+/* ---------- menu: the four Mila games ---------- */
+export const SPELLEN: { id: string; naam: string; kleur: string; start: (v: Veld) => void }[] = [
+  { id: 'oversteken', naam: 'Mila steekt over', kleur: '#dff3ff', start: oversteken.start },
+  { id: 'tanden', naam: 'Tandenpoetsen', kleur: '#e3f7e6', start: tanden.start },
+  { id: 'dokter', naam: 'Dokter Mila', kleur: '#ffe4ec', start: dokter.start },
+  { id: 'dierenarts', naam: 'Dierenarts Mila', kleur: '#fff1c9', start: dierenarts.start }
+];
+
 export function spellenScreen(): Screen {
-  const tegel = (soort: string, plaatje: string, label: string, kleur: string) => {
-    const b = button('tegel spel-tegel', `<div class="spel-plaatje">${plaatje}</div><span>${label}</span>`, () => navigate(`#/spel/${soort}`), { label, sound: 'kies' });
-    b.style.setProperty('--kleur', kleur);
-    return b;
-  };
-  const potjes = `<svg viewBox="0 0 120 100">${['#ff4d4d', '#ffd23f', '#2f7fe0'].map((c, i) => `<g transform="translate(${8 + i * 36} ${i === 1 ? 14 : 30})">${pot(c)}</g>`).join('')}</svg>`;
-  const tellen = `<div class="tel-plaatje"><b>1</b><b>2</b><b>3</b>${stickerSvg('ster', undefined, 46)}${stickerSvg('ster', undefined, 46)}${stickerSvg('ster', undefined, 46)}</div>`;
-  const grid = h('div', { class: 'tegels spel-tegels' },
-    tegel('kleuren', potjes, t.spelKleuren, '#ffe4f1'),
-    tegel('tellen', tellen, t.spelTellen, '#fff4c2'),
-    tegel('dieren', `<img src="dieren/koe.svg" alt="" draggable="false">`, t.spelDieren, '#dff5e3'));
+  const grid = h('div', { class: 'tegels spel-tegels mila-spellen' });
+  for (const s of SPELLEN) {
+    const b = button('tegel spel-tegel', `<div class="spel-plaatje"><img src="spel/${s.id}/tegel.svg" alt="" draggable="false"></div><span>${s.naam}</span>`,
+      () => navigate(`#/spel/${s.id}`), { label: s.naam, sound: 'kies' });
+    b.style.setProperty('--kleur', s.kleur);
+    grid.append(b);
+  }
   const el = h('div', { class: 'screen kies spellen' },
     h('div', { class: 'kop' }, button('rond', icons.home, () => navigate('#/'), { label: t.thuis })),
     grid);
@@ -100,7 +107,7 @@ export function maakVeld(kleur: string, terug = '#/spelletjes'): Veld {
 }
 
 export function spelScreen(soort: string): Screen {
-  const spellen: Record<string, (v: Veld) => void> = { kleuren: kleurenSpel, tellen: telSpel, dieren: dierenSpel };
+  const spellen: Record<string, (v: Veld) => void> = { kleuren: kleurenSpel, tellen: telSpel, dieren: dierenSpel, ...Object.fromEntries(SPELLEN.map(s => [s.id, s.start])) };
   const start = spellen[soort];
   if (!start) { queueMicrotask(() => navigate('#/spelletjes')); return { el: h('div', { class: 'screen' }) }; }
   const v = maakVeld(soort);

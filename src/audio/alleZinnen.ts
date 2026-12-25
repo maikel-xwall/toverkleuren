@@ -9,6 +9,10 @@ import { stickerById } from '../engine/stickers';
 import { TESTZIN, zinnen } from './zinnen';
 import { ALFABET, LEER_KLEUREN, LOF, MAX_GETAL, WOORDEN, zin } from '../ui/leerData';
 import { KLEUR_OBJECTEN } from '../ui/kleurObjecten';
+import * as oversteken from '../ui/games/oversteken-zinnen';
+import * as tanden from '../ui/games/tanden-zinnen';
+import * as dokter from '../ui/games/dokter-zinnen';
+import * as dierenarts from '../ui/games/dierenarts-zinnen';
 
 export function alleZinnen(): string[] {
   const out = new Set<string>();
@@ -61,5 +65,7 @@ export function alleZinnen(): string[] {
   for (const k of LEER_KLEUREN) { add(zin.ditIsKleur(k.naam)); add(zin.kiesKleur(k.naam)); }
   for (const o of KLEUR_OBJECTEN) { add(zin.maak(o.naam, o.kleur)); add(zin.gemaakt(o.naam, o.kleur)); }
   for (const w of WOORDEN) { add(zin.raakWoord(w.naam)); add(zin.ditIsWoord(w.naam)); }
+  // Mila games
+  for (const g of [oversteken, tanden, dokter, dierenarts]) for (const z of g.zinnen) add(z);
   return [...out];
 }

@@ -38,8 +38,7 @@ export function homeScreen(): Screen {
   const letters = t.appNaam.split(' ').map(w => `<span class="logo-woord">${[...w].map(ch => `<span style="--i:${i++}">${ch}</span>`).join('')}</span>`).join('');
   const kaart = (cls: string, art: string, label: string, doel: string) =>
     button(`hoofdkaart ${cls}`, `<div class="hoofdkaart-art">${art}</div><span>${label}</span>`, () => { sound.applySettings(); navigate(doel); }, { label, sound: 'kies' });
-  const spel = h('div', { class: 'hoofdkaart kaart-spel binnenkort', 'aria-disabled': 'true', 'aria-label': `${t.spelletjes}: ${t.binnenkort}` },
-    h('div', { class: 'hoofdkaart-art', html: KAART_SPEL }), h('span', {}, t.spelletjes), h('em', { class: 'binnenkort-label' }, t.binnenkort));
+  const spel = kaart('kaart-spel', KAART_SPEL, t.spelletjes, '#/spelletjes');
   const kaarten = h('div', { class: 'home-kaarten' },
     kaart('kaart-kleuren', KAART_KLEUREN, t.kleuren, '#/themas'), spel, kaart('kaart-leren', KAART_LEREN, t.leren, '#/leren'));
   const el = h('div', { class: 'screen home' },
