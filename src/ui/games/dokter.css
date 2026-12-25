@@ -1,0 +1,99 @@
+/* Game "dokter" (Dokter Mila). All classes start with dokter- or dk- (inside the patient svg). */
+.speelveld.dokter-veld { padding: 4px calc(12px + var(--safe-r, 0px)) 92px calc(12px + var(--safe-l, 0px)); gap: 0; }
+.dokter-spel {
+  --cel: clamp(80px, min(calc((100vh - 230px) / 2.2), 14vw), 150px);
+  position: relative; isolation: isolate; width: 100%; flex: 1 1 0; min-height: 0; align-self: stretch;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr); grid-template-areas: "mila patient bak";
+  align-items: center; gap: clamp(8px, 2vw, 28px);
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.dokter-spel::before {
+  /* soft doctor's room: a wall with a red cross */
+  content: ""; position: absolute; inset: 0 0 -8px; border-radius: 28px; z-index: -1;
+  background:
+    radial-gradient(circle at 50% 58%, #fff 0 34%, transparent 62%),
+    linear-gradient(#e9f6ff 0 72%, #d8efe2 72%);
+}
+.dokter-mila { grid-area: mila; height: 100%; max-height: 330px; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; }
+.dokter-mila img { height: 100%; max-width: 26vw; object-fit: contain; animation: dokter-wieg 3s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes dokter-wieg { 50% { transform: rotate(2deg) translateY(-3px); } }
+
+.dokter-stage { grid-area: patient; position: relative; align-self: stretch; min-height: 0; min-width: 0; }
+.dokter-patient-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 6px 0 rgba(43, 34, 51, .08)); }
+.dokter-in { animation: dokter-in .55s cubic-bezier(.3, 1.5, .5, 1) both; }
+.dokter-uit { animation: dokter-uit .45s ease-in both; }
+@keyframes dokter-in { from { transform: translateX(40vw) rotate(8deg); opacity: 0; } }
+@keyframes dokter-uit { to { transform: translateX(-40vw) rotate(-8deg); opacity: 0; } }
+
+/* tool tray */
+.dokter-bak { grid-area: bak; display: grid; grid-template-columns: repeat(2, var(--cel)); gap: 10px; padding: 10px; border-radius: 26px; background: #fff; box-shadow: 0 6px 0 rgba(43, 34, 51, .12); }
+.dokter-tool { width: var(--cel); height: var(--cel); border-radius: 22px; background: #f3f7fb; display: grid; place-items: center; cursor: pointer; transition: background .2s, transform .2s, box-shadow .2s; }
+.dokter-tool svg { width: 80%; height: 80%; pointer-events: none; }
+.dokter-tool.dokter-gekozen { background: #fff4c2; box-shadow: 0 0 0 5px #ffd23f; transform: scale(1.06); }
+.dokter-tool.dokter-gekozen svg { opacity: .35; }
+.dokter-tool.dokter-wenkt { animation: dokter-wenk .9s ease-in-out infinite; box-shadow: 0 0 0 5px #ffd23f; background: #fffbe6; }
+@keyframes dokter-wenk { 25% { transform: scale(1.12) rotate(-7deg); } 75% { transform: scale(1.12) rotate(7deg); } }
+
+/* tool in the hand (follows the finger) */
+.dokter-hand { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 20; opacity: 0; }
+.dokter-hand.aan { opacity: 1; }
+.dokter-hand-in { --s: calc(var(--cel) * 1.1); position: absolute; width: var(--s); height: var(--s); left: calc(var(--s) * var(--ox, -.5)); top: calc(var(--s) * var(--oy, -.6)); filter: drop-shadow(0 8px 6px rgba(43, 34, 51, .25)); }
+.dokter-hand-in svg { width: 100%; height: 100%; }
+/* put the working tip of the tool under the finger, so the boo-boo stays visible */
+.dokter-hand-spray { --ox: -.84; --oy: -.1; }
+.dokter-hand-zalf { --ox: -.74; --oy: -.84; }
+.dokter-hand-verband { --ox: -.86; --oy: -.9; }
+.dokter-hand-luister { --ox: -.72; --oy: -.78; }
+
+/* target ring around the boo-boo */
+.dokter-doel { position: absolute; border-radius: 50%; pointer-events: none; border: 5px dashed rgba(255, 210, 63, .95); opacity: 0; transition: opacity .3s; }
+.dokter-actief .dokter-doel { opacity: 1; animation: dokter-puls 1.2s ease-in-out infinite; }
+.dokter-doel.aan { opacity: 1; animation: dokter-puls .6s ease-in-out 4; }
+@keyframes dokter-puls { 50% { transform: scale(1.15); } }
+
+/* patient moods */
+.dk-m0, .dk-m1, .dk-m2 { opacity: 0; transition: opacity .3s; }
+.dk-mood-0 .dk-m0, .dk-mood-1 .dk-m1, .dk-mood-2 .dk-m2 { opacity: 1; }
+.dk-traan { animation: dk-traan 1.8s ease-in infinite; }
+@keyframes dk-traan { 0% { transform: translateY(-4px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
+
+/* treatment layers */
+.dk-kiem > g { animation: dk-kiem 1.4s ease-in-out infinite; animation-delay: var(--d); }
+@keyframes dk-kiem { 50% { transform: translateY(-3px) rotate(8deg); } }
+.dk-kiem { transition: opacity .3s, transform .3s; transform-box: fill-box; transform-origin: center; }
+.dk-kiem.weg, .dk-schoon .dk-kiem { opacity: 0; transform: scale(.2); }
+.dk-schoon .dk-wond { opacity: .8; }
+.dk-zalf { opacity: calc(var(--zalf, 0) * 1); transition: opacity .2s; }
+.dk-zalf-klaar .dk-zalf { opacity: .75; }
+.dk-pleister-plek { transform-box: fill-box; transform-origin: center; }
+.dk-pleister { opacity: 0; transform: scale(1.6); transform-box: fill-box; transform-origin: center; transition: opacity .2s, transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.dk-pleister-op .dk-pleister { opacity: 1; transform: scale(1); }
+.dk-druk { animation: dk-druk .35s ease-out; }
+@keyframes dk-druk { 40% { transform: scale(.86); } }
+.dk-verband { opacity: 0; transition: opacity .25s; }
+.dk-verband.aan { opacity: 1; }
+.dk-bult { transform: scale(var(--bult, 1)); transform-box: fill-box; transform-origin: center; transition: transform .2s; }
+.dk-ijs-plek { opacity: 0; transition: opacity .2s; }
+.dk-plek-ijs .dk-ijs-plek { opacity: 1; }
+.dk-ijs-klaar .dk-bult { opacity: .5; }
+.dk-hartslag { opacity: 0; transition: opacity .3s; }
+.dk-plek-luister .dk-hartslag, .dk-hartslag.klaar { opacity: 1; }
+.dk-hartslag > path { transform-box: fill-box; transform-origin: center; transition: transform .15s; }
+.dk-hartslag.klop > path { transform: scale(1.35); }
+.dk-beloning { opacity: 0; }
+.dk-beloning.aan { opacity: 1; animation: dk-plop .45s cubic-bezier(.3, 1.8, .5, 1); transform-box: fill-box; transform-origin: center; }
+@keyframes dk-plop { from { transform: scale(.3); } }
+
+/* portrait: patient on top, Mila + tray below */
+@media (orientation: portrait) {
+  .dokter-spel { --cel: clamp(80px, 21vw, 130px); grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "patient patient" "mila bak"; }
+  .dokter-stage { justify-self: stretch; }
+  .dokter-mila { justify-self: end; }
+  .dokter-mila { height: calc(var(--cel) * 2 + 30px); max-width: 40vw; }
+  .dokter-mila img { max-width: 40vw; }
+}
+/* low landscape phones: a bit less padding */
+@media (orientation: landscape) and (max-height: 500px) {
+  .speelveld.dokter-veld { padding-bottom: 84px; padding-top: 0; }
+  .dokter-bak { gap: 8px; padding: 8px; }
+}
