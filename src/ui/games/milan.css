@@ -1,0 +1,94 @@
+/* Game "Super Milan" */
+.speelveld.veld-milan:has(.milan-wereld) { padding: 4px calc(8px + var(--safe-r, 0px)) calc(84px + var(--safe-b, 0px)) calc(8px + var(--safe-l, 0px)); gap: 0; align-items: stretch; }
+.milan-wereld {
+  position: relative; flex: 1; min-height: 0; width: 100%; overflow: hidden; border-radius: 26px;
+  background: linear-gradient(#7fcbff, #c4ecff 70%, #e6f7ff);
+  box-shadow: inset 0 0 0 4px #2b2233; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer;
+}
+.milan-wereld img { display: block; width: 100%; height: 100%; pointer-events: none; }
+.milan-laag { position: absolute; left: 0; top: 0; background-repeat: repeat-x; background-position: 0 0; will-change: transform; pointer-events: none; }
+.milan-dingen { position: absolute; inset: 0; pointer-events: none; }
+.milan-ding { position: absolute; left: 0; top: 0; will-change: transform; }
+.milan-ding > img { object-fit: contain; }
+
+/* obstacles: a soft glow + pulse when it is time to jump */
+.milan-hinder > img { transform-origin: 50% 100%; }
+.milan-let > img { animation: milan-let .5s ease-in-out 4; }
+@keyframes milan-let { 50% { scale: 1.12; filter: drop-shadow(0 0 6px #fff36b); } }
+.milan-egel > img, .milan-slak > img { animation: milan-adem 2.2s ease-in-out infinite; }
+@keyframes milan-adem { 50% { scale: 1.03 .97; } }
+
+.milan-ster > img { animation: milan-ster 1.6s ease-in-out infinite; }
+@keyframes milan-ster { 0%, 100% { translate: 0 0; rotate: -8deg; } 50% { translate: 0 -12%; rotate: 8deg; } }
+.milan-ster.milan-gepakt > img { animation: milan-gepakt .35s ease-out forwards; }
+@keyframes milan-gepakt { to { scale: 1.8; opacity: 0; } }
+
+.milan-vlag svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.milan-doek { transition: fill .3s; transform-origin: 24px 36px; }
+.milan-aan .milan-doek { fill: #ff6fae; animation: milan-wapper .5s ease-in-out 3; }
+.milan-aan .milan-doek-ster { fill: #ffd23f; }
+@keyframes milan-wapper { 50% { scale: 1.15 .9; } }
+
+.milan-knop svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.milan-knop-kop { transition: transform .15s; }
+.milan-ingedrukt .milan-knop-kop { transform: translateY(16px) scaleY(.55); transform-origin: 60px 40px; }
+.milan-knop:not(.milan-ingedrukt) .milan-knop-kop { animation: milan-knop 1.2s ease-in-out infinite; }
+@keyframes milan-knop { 50% { filter: brightness(1.2); } }
+
+/* castle: Mila in the tower window (cropped by the railing), the gate slides up */
+.milan-kasteel > .milan-vol { position: absolute; inset: 0; }
+.milan-raam { position: absolute; left: 35.7%; top: 25.5%; width: 28.6%; height: 27.7%; overflow: hidden; }
+.milan-mila-toren { position: absolute; left: -4%; top: 9%; width: 108% !important; height: 110% !important; transform-origin: 50% 80%; animation: milan-zwaai 1.4s ease-in-out infinite; transition: opacity .4s; }
+@keyframes milan-zwaai { 0%, 100% { rotate: -4deg; } 50% { rotate: 4deg; } }
+.milan-open .milan-mila-toren { opacity: 0; }
+.milan-poort { position: absolute; left: 39.05%; top: 71.06%; width: 21.9%; height: 28.94%; overflow: hidden; }
+.milan-deur { transition: transform 1.2s ease-in-out; }
+.milan-open .milan-deur { transform: translateY(-100%); }
+.milan-hulp {
+  position: absolute; left: 50%; top: 13%; translate: -50% 0; padding: .1em .45em; border-radius: 1em; background: #fff; border: 3px solid #2b2233; color: #e2337a;
+  font-weight: 900; font-size: calc(var(--u, 3px) * 5); white-space: nowrap; opacity: 0; scale: .4; transition: opacity .25s, scale .25s;
+}
+.milan-roept .milan-hulp { opacity: 1; scale: 1; animation: milan-hulp .5s ease-in-out infinite; }
+@keyframes milan-hulp { 50% { rotate: 6deg; } }
+
+.milan-mila > img { transform-origin: 50% 100%; }
+.milan-mila.milan-komt > img { animation: milan-hup .32s ease-in-out infinite; }
+.milan-mila.milan-feest > img, .milan-milan.milan-feest { animation: milan-hup .45s ease-in-out infinite; }
+@keyframes milan-hup { 50% { translate: 0 -14%; } }
+
+/* Milan */
+.milan-milan { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; will-change: transform; transform-origin: 50% 96%; }
+.milan-pose { position: absolute; inset: 0; visibility: hidden; filter: drop-shadow(0 3px 0 rgba(43, 34, 51, .2)); }
+.milan-milan[data-pose="ren1"] .milan-ren1, .milan-milan[data-pose="ren2"] .milan-ren2,
+.milan-milan[data-pose="spring"] .milan-spring, .milan-milan[data-pose="juich"] .milan-juich { visibility: visible; }
+.milan-milan.milan-oeps { animation: milan-oeps .6s ease-in-out; }
+@keyframes milan-oeps { 20% { rotate: -12deg; } 45% { rotate: 7deg; } 70% { rotate: -4deg; } 100% { rotate: 0deg; } }
+.milan-schaduw { position: absolute; left: 0; top: 0; width: calc(var(--u, 3px) * 16); height: calc(var(--u, 3px) * 3.2); border-radius: 50%;
+  background: rgba(43, 34, 51, .22); z-index: 2; pointer-events: none; will-change: transform; transform-origin: 50% 50%; }
+
+/* hint hand */
+.milan-hand { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; opacity: 0; transition: opacity .3s; display: flex; align-items: center; gap: 4px; }
+.milan-hand.aan { opacity: 1; }
+.milan-hand-img { width: clamp(56px, calc(var(--u, 3px) * 16), 96px); aspect-ratio: 1; filter: drop-shadow(0 5px 5px rgba(43, 34, 51, .25)); }
+.milan-hand-img svg { width: 100%; height: 100%; display: block; transform-origin: 30% 10%; }
+.milan-hand.aan .milan-hand-img svg { animation: milan-tik 1s ease-in-out infinite; }
+@keyframes milan-tik { 0%, 100% { transform: none; } 50% { transform: scale(.8) rotate(-6deg); } }
+.milan-hand span { font-weight: 900; font-size: clamp(22px, calc(var(--u, 3px) * 7), 40px); color: #fff; -webkit-text-stroke: 2px #2b2233; paint-order: stroke; text-shadow: 0 3px 0 #2b2233; }
+
+/* star counter + Mila's call at the start */
+.milan-teller {
+  position: absolute; left: 12px; top: 10px; z-index: 6; display: flex; align-items: center; gap: 6px; padding: 4px 14px 4px 6px;
+  background: rgba(255, 255, 255, .9); border: 3px solid #2b2233; border-radius: 30px; pointer-events: none;
+  font-weight: 900; font-size: clamp(20px, 5vmin, 34px); color: #2b2233;
+}
+.milan-teller img { width: clamp(30px, 7vmin, 46px) !important; height: clamp(30px, 7vmin, 46px) !important; }
+.milan-teller.milan-plop { animation: milan-plop .3s ease-out; }
+@keyframes milan-plop { 50% { scale: 1.2; } }
+.milan-roep {
+  position: absolute; right: 12px; top: 10px; z-index: 6; display: flex; align-items: center; gap: 8px; padding: 6px 16px 6px 6px;
+  background: #fff; border: 4px solid #2b2233; border-radius: 999px; pointer-events: none; opacity: 0; scale: .3; transition: opacity .3s, scale .3s cubic-bezier(.3, 1.6, .5, 1);
+  font-weight: 900; font-size: clamp(22px, 6vmin, 40px); color: #e2337a;
+}
+.milan-roep.aan { opacity: 1; scale: 1; }
+.milan-roep img { width: clamp(54px, 15vmin, 96px) !important; height: clamp(54px, 15vmin, 96px) !important; border-radius: 50%; background: #ffe4f1; border: 3px solid #2b2233; object-fit: cover; object-position: 50% 12%; }
+.milan-roep.aan span { animation: milan-hulp .5s ease-in-out infinite; display: inline-block; }
