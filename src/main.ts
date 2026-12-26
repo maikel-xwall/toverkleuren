@@ -1,7 +1,7 @@
 import './styles.css';
 import { route, startRouter } from './ui/router';
 import { homeScreen, themesScreen, pagesScreen, galleryScreen, settingsScreen, boekjeScreen } from './ui/screens';
-import { spellenScreen, spelScreen } from './ui/spellen';
+import { spellenScreen, spelScreen, levendScreen } from './ui/spellen';
 import { colorScreen } from './ui/color';
 import { lerenScreen, categorieScreen, leerSpelScreen } from './ui/leren';
 import { sound } from './audio/sound';
@@ -14,6 +14,7 @@ route(/^tekeningen(?:\/(ouder))?$/, galleryScreen);
 route(/^instellingen$/, settingsScreen);
 route(/^boekje$/, boekjeScreen);
 route(/^spelletjes$/, spellenScreen);
+route(/^levend$/, levendScreen);
 route(/^spel\/(\w+)$/, spelScreen);
 route(/^leren$/, lerenScreen);
 route(/^leren\/(\w+)$/, categorieScreen);

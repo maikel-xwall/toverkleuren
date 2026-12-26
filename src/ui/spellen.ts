@@ -17,37 +17,63 @@ import * as dierenarts from './games/dierenarts';
 import * as boerderij from './games/boerderij';
 import * as prinses from './games/prinses';
 import * as restaurant from './games/restaurant';
+import * as oceaan from './games/oceaan';
+import * as ruimte from './games/ruimte';
+import * as bos from './games/bos';
+import * as jungle from './games/jungle';
+import * as milan from './games/milan';
 import { DIEREN, DOELKLEUREN, GETAL, KLEUR_DINGEN, TEL_DINGEN, TEL_RONDES, een, hoofd } from './spelData';
 
 export const RONDES = 5;
 export const schud = <T>(a: T[]) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 export const kies = <T>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 
-/* ---------- menu: the four Mila games ---------- */
-export const SPELLEN: { id: string; naam: string; kleur: string; start: (v: Veld) => void }[] = [
+/* ---------- menu: the Mila games + "Levende kleurplaten" (living worlds as a sub-menu) ---------- */
+type SpelInfo = { id: string; naam: string; kleur: string; start: (v: Veld) => void };
+export const SPELLEN: SpelInfo[] = [
   { id: 'oversteken', naam: 'Mila steekt over', kleur: '#dff3ff', start: oversteken.start },
   { id: 'tanden', naam: 'Tandenpoetsen', kleur: '#e3f7e6', start: tanden.start },
   { id: 'dokter', naam: 'Dokter Mila', kleur: '#ffe4ec', start: dokter.start },
   { id: 'dierenarts', naam: 'Dierenarts Mila', kleur: '#fff1c9', start: dierenarts.start },
-  { id: 'boerderij', naam: 'De boerderij', kleur: '#e6f5d0', start: boerderij.start },
   { id: 'prinses', naam: 'Prinses Mila', kleur: '#f6e1ff', start: prinses.start },
-  { id: 'restaurant', naam: "Mila's restaurant", kleur: '#ffe2cc', start: restaurant.start }
+  { id: 'restaurant', naam: "Mila's restaurant", kleur: '#ffe2cc', start: restaurant.start },
+  { id: 'milan', naam: 'Super Milan', kleur: '#d9ecff', start: milan.start }
 ];
+/** The living worlds (sandbox scenes to explore): sub-menu #/levend. */
+export const WERELDEN: SpelInfo[] = [
+  { id: 'boerderij', naam: 'De boerderij', kleur: '#e6f5d0', start: boerderij.start },
+  { id: 'oceaan', naam: 'De oceaan', kleur: '#d4f1ff', start: oceaan.start },
+  { id: 'ruimte', naam: 'De ruimte', kleur: '#e2ddff', start: ruimte.start },
+  { id: 'bos', naam: 'Het bos', kleur: '#e3f0d6', start: bos.start },
+  { id: 'jungle', naam: 'De jungle', kleur: '#d6f5df', start: jungle.start }
+];
+export const LEVEND = 'Levende kleurplaten';
 
-export function spellenScreen(): Screen {
-  const grid = h('div', { class: 'tegels spel-tegels mila-spellen' });
-  for (const s of SPELLEN) {
-    const b = button('tegel spel-tegel', `<div class="spel-plaatje"><img src="spel/${s.id}/tegel.svg" alt="" draggable="false"></div><span>${s.naam}</span>`,
-      () => navigate(`#/spel/${s.id}`), { label: s.naam, sound: 'kies' });
-    b.style.setProperty('--kleur', s.kleur);
-    grid.append(b);
-  }
+function spelTegel(id: string, naam: string, kleur: string, doel: string) {
+  const b = button('tegel spel-tegel', `<div class="spel-plaatje"><img src="spel/${id}/tegel.svg" alt="" draggable="false"></div><span>${naam}</span>`,
+    () => navigate(doel), { label: naam, sound: 'kies' });
+  b.style.setProperty('--kleur', kleur);
+  return b;
+}
+
+function tegelMenu(tegels: HTMLElement[], terug: string, terugIcoon: string, terugLabel: string, extra = ''): Screen {
+  const grid = h('div', { class: 'tegels spel-tegels mila-spellen ' + extra }, ...tegels);
   const el = h('div', { class: 'screen kies spellen' },
-    h('div', { class: 'kop' }, button('rond', icons.home, () => navigate('#/'), { label: t.thuis })),
+    h('div', { class: 'kop' }, button('rond', terugIcoon, () => navigate(terug), { label: terugLabel })),
     grid);
   grid.querySelectorAll<HTMLElement>('.tegel').forEach((b, i) => { b.classList.add('uitnodig'); b.style.animationDelay = (i * 0.45) + 's'; });
   const hint = menuHint(el, () => grid.querySelector('.tegel'), 4000);
   return { el, destroy: () => hint.destroy() };
+}
+
+export function spellenScreen(): Screen {
+  const tegels = SPELLEN.map(s => spelTegel(s.id, s.naam, s.kleur, `#/spel/${s.id}`));
+  tegels.splice(4, 0, spelTegel('levend', LEVEND, '#fff3c4', '#/levend'));
+  return tegelMenu(tegels, '#/', icons.home, t.thuis);
+}
+
+export function levendScreen(): Screen {
+  return tegelMenu(WERELDEN.map(s => spelTegel(s.id, s.naam, s.kleur, `#/spel/${s.id}`)), '#/spelletjes', icons.back, t.terug, 'levend-tegels');
 }
 
 /** Verfpotje (in een vak van 40×60). */
@@ -113,10 +139,10 @@ export function maakVeld(kleur: string, terug = '#/spelletjes'): Veld {
 }
 
 export function spelScreen(soort: string): Screen {
-  const spellen: Record<string, (v: Veld) => void> = { kleuren: kleurenSpel, tellen: telSpel, dieren: dierenSpel, ...Object.fromEntries(SPELLEN.map(s => [s.id, s.start])) };
+  const spellen: Record<string, (v: Veld) => void> = { kleuren: kleurenSpel, tellen: telSpel, dieren: dierenSpel, ...Object.fromEntries([...SPELLEN, ...WERELDEN].map(s => [s.id, s.start])) };
   const start = spellen[soort];
   if (!start) { queueMicrotask(() => navigate('#/spelletjes')); return { el: h('div', { class: 'screen' }) }; }
-  const v = maakVeld(soort);
+  const v = maakVeld(soort, WERELDEN.some(w => w.id === soort) ? '#/levend' : '#/spelletjes');
   v.veld.classList.add('veld-' + soort);
   setTimeout(() => !v.weg && start(v), 450);
   return { el: v.el, destroy() { v.weg = true; stilte(); } };
