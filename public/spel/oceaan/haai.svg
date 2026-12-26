@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 230">
+  <g data-part="staart" data-pivot="70 120"><path d="M80 120 Q40 70 14 30 Q60 40 96 96 Q70 150 18 206 Q66 190 96 140 Z" fill="#7f9bb8" stroke="#2b2233" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></g>
+  <path d="M150 70 Q190 0 236 6 Q214 40 214 74 Z" fill="#7f9bb8" stroke="#2b2233" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M70 122 Q110 54 230 56 Q340 58 388 120 Q350 178 236 182 Q120 186 70 122 Z" fill="#9fb9d4" stroke="#2b2233" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M120 150 Q220 196 352 146 Q330 176 236 182 Q160 184 120 150 Z" fill="#f4f7fb" stroke="#2b2233" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g data-part="vin" data-pivot="200 150"><path d="M196 150 Q190 200 150 214 Q210 210 236 156 Z" fill="#7f9bb8" stroke="#2b2233" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></g>
+  <path d="M300 92 q-8 14 0 28 M286 96 q-8 12 0 24" fill="none" stroke="#2b2233" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="334" cy="100" r="11" fill="#2b2233"/><circle cx="337.9" cy="96.2" r="4.2" fill="#fff"/><circle cx="330" cy="128" r="11" fill="#ffb3c4" opacity=".85"/>
+  <g class="mond-dicht"><path d="M340 142 Q360 150 378 136" fill="none" stroke="#2b2233" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></g>
+  <g class="mond-open"><path d="M330 138 Q356 138 380 130 Q372 166 348 164 Q332 160 330 138 Z" fill="#ff6f8a" stroke="#2b2233" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M338 140 l6 8 l6 -8 l6 8 l6 -8 l6 8 l6 -9" fill="#fff" stroke="#2b2233" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g></svg>

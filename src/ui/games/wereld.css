@@ -1,0 +1,111 @@
+/* Shared engine of the living colouring pages (wereld.ts) */
+.screen.spel:has(.wereld-wereld) .rondes { visibility: hidden; }
+.screen.spel:has(.wereld-wereld) .spel-kop { position: relative; z-index: 5; pointer-events: none; }
+.screen.spel:has(.wereld-wereld) .spel-kop > * { pointer-events: auto; }
+.speelveld.veld-boerderij, .speelveld.veld-oceaan, .speelveld.veld-ruimte, .speelveld.veld-bos, .speelveld.veld-jungle { position: static; padding: 0; }
+
+.wereld-wereld {
+  position: absolute; inset: 0; z-index: 0; overflow: hidden;
+  background: linear-gradient(#8fd3ff 0%, #bfe8ff 55%, #e4f6ff 100%);
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.wereld-laag { position: absolute; left: 0; top: 0; width: 100%; will-change: transform; }
+.wereld-lucht { width: 100%; }
+.wereld-laag svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.wereld-land, .wereld-verte-in { position: absolute; left: 0; top: 0; pointer-events: none; }
+.wereld-wereld:not(.wereld-klaar) .wereld-hoofd { opacity: 0; }
+.wereld-hoofd { transition: opacity .4s; }
+/* the layers themselves let taps through to the layers behind them (sky things can be tapped too) */
+.wereld-laag { pointer-events: none; }
+.wereld-laag > * { pointer-events: auto; }
+.wereld-laag > .wereld-land, .wereld-laag > .wereld-verte-in, .wereld-laag > .wereld-ballon, .wereld-laag > .wereld-spat { pointer-events: none; }
+
+/* arrows */
+.wereld-pijl { position: absolute; top: 52%; z-index: 6000; width: clamp(64px, 13vmin, 88px); height: clamp(64px, 13vmin, 88px);
+  margin-top: calc(clamp(64px, 13vmin, 88px) / -2); background: rgba(255, 255, 255, .88); transition: opacity .3s; }
+.wereld-pijl svg { width: 58%; height: 58%; }
+@media (orientation: portrait) { .wereld-pijl { top: 64%; } }
+.wereld-pijl-l { left: calc(8px + var(--safe-l, 0px)); }
+.wereld-pijl-r { right: calc(8px + var(--safe-r, 0px)); }
+.wereld-pijl-r svg { transform: scaleX(-1); }
+.wereld-pijl.wereld-uit { opacity: 0; pointer-events: none; }
+
+/* scenery */
+.wereld-decor { position: absolute; cursor: pointer; }
+/* scenery only reacts where it is drawn, so things behind it (sky, clouds) can be tapped too */
+.wereld-decor:has(> svg) { pointer-events: none; }
+.wereld-decor > svg * { pointer-events: visiblePainted; }
+.wereld-decor svg [data-pivot], .wereld-obj svg [data-pivot] { transform-box: view-box; }
+.wereld-wiebel { animation: wereld-wiebel .55s ease-in-out; transform-origin: 50% 100%; }
+@keyframes wereld-wiebel { 25% { transform: rotate(-2.5deg) scale(1.02); } 75% { transform: rotate(2.5deg) scale(1.02); } }
+@keyframes wereld-draai { to { transform: rotate(360deg); } }
+@keyframes wereld-zweef { 50% { transform: translateY(-8px); } }
+
+/* objects: el (position) > dob (bobbing) > anim (one-shot animations) > svg (mirror + part animations) */
+.wereld-obj { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; cursor: grab; }
+.wereld-obj::before { content: ''; position: absolute; left: 12%; right: 12%; bottom: -3%; height: 9%; border-radius: 50%; background: rgba(43, 34, 51, .16); }
+.wereld-dob, .wereld-anim { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.wereld-dobber { animation: wereld-dobber 3.6s ease-in-out infinite; }
+@keyframes wereld-dobber { 50% { transform: translateY(-5%); } }
+.wereld-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.wereld-til { cursor: grabbing; }
+.wereld-til .wereld-anim { transform: translateY(-8%) scale(1.1); filter: drop-shadow(0 14px 6px rgba(43, 34, 51, .25)); transition: transform .12s; }
+.wereld-til::before { opacity: .5; transform: scale(.8); }
+
+.wereld-plof { animation: wereld-plof .4s ease-out; }
+@keyframes wereld-plof { 30% { transform: scale(1.08, .9); } 65% { transform: scale(.97, 1.04); } }
+.wereld-pop { animation: wereld-pop .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes wereld-pop { from { transform: scale(.2); } }
+.wereld-hop1 { animation: wereld-hop .6s ease-in-out; }
+.wereld-hop2 { animation: wereld-hop .48s ease-in-out 2; }
+@keyframes wereld-hop { 0%, 100% { transform: none; } 20% { transform: scale(1.06, .92); } 55% { transform: translateY(-18%) scale(.97, 1.04); } }
+.wereld-sprong { animation: wereld-sprong .75s ease-in-out; }
+@keyframes wereld-sprong { 25% { transform: scale(1.06, .9); } 60% { transform: translateY(-30%) rotate(calc(-10deg * var(--r, 1))); } }
+.wereld-schud { animation: wereld-schud .12s linear 4; }
+@keyframes wereld-schud { 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
+.wereld-wenk { animation: wereld-wenk .6s ease-in-out 4; }
+@keyframes wereld-wenk { 50% { transform: translateY(-12%) scale(1.06); } }
+.wereld-waggel { animation: wereld-waggel .3s ease-in-out 3; }
+@keyframes wereld-waggel { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+.wereld-rek { animation: wereld-rek 1.3s ease-in-out; }
+@keyframes wereld-rek { 35%, 60% { transform: scale(1.14, .86); } 80% { transform: scale(.97, 1.04); } }
+.wereld-tril { animation: wereld-tril .12s linear 14; }
+@keyframes wereld-tril { 50% { transform: translateY(-1.5%); } }
+.wereld-rol { animation: wereld-rol .85s ease-in-out; }
+@keyframes wereld-rol { 20% { transform: rotate(-9deg) scale(1.05, .95); } 45% { transform: rotate(9deg) scale(1.05, .95); } 70% { transform: rotate(-5deg); } }
+.wereld-salto { animation: wereld-salto 1.1s ease-in-out; transform-origin: 50% 50%; }
+@keyframes wereld-salto { 20% { transform: translateY(-10%); } 60% { transform: translateY(-40%) rotate(calc(360deg * var(--r, 1))); } 100% { transform: rotate(calc(360deg * var(--r, 1))); } }
+.wereld-tol { animation: wereld-tol 1.2s ease-in-out; transform-origin: 50% 50%; }
+@keyframes wereld-tol { to { transform: rotate(calc(360deg * var(--r, 1))); } }
+.wereld-groei { animation: wereld-groei .9s ease-in-out; }
+@keyframes wereld-groei { 40%, 60% { transform: scale(1.18); } }
+.wereld-krimp { animation: wereld-krimp 1.6s ease-in-out; }
+@keyframes wereld-krimp { 20%, 75% { transform: scale(1.1, .55); } }
+
+/* common part animations inside the drawings */
+.wereld-knipper [data-part="ogen"], .wereld-knipper [data-part="oog"], .wereld-knipper [data-part^="oog-"] { animation: wereld-knipper .3s ease-in-out 2; }
+@keyframes wereld-knipper { 50% { transform: scaleY(.1); } }
+.wereld-kwispel [data-part="staart"] { animation: wereld-kwispel .25s ease-in-out 5; }
+@keyframes wereld-kwispel { 25% { transform: rotate(-18deg); } 75% { transform: rotate(18deg); } }
+.wereld-zwaai [data-part="arm-zwaai"] { animation: wereld-zwaai .4s ease-in-out 4; }
+@keyframes wereld-zwaai { 50% { transform: rotate(-22deg); } }
+.wereld-kop [data-part="kop"] { animation: wereld-kop .4s ease-in-out 3; }
+@keyframes wereld-kop { 50% { transform: rotate(8deg); } }
+.wereld-fladder [data-part^="vleugel"] { animation: wereld-fladder .18s ease-in-out 8; }
+@keyframes wereld-fladder { 50% { transform: rotate(-30deg); } }
+
+/* speech balloon & splashes */
+.wereld-ballon {
+  position: absolute; z-index: 9000; transform: translate(-50%, -100%); pointer-events: none; white-space: nowrap;
+  background: #fff; color: #2b2233; border: 3px solid #2b2233; border-radius: 18px; padding: .2em .6em;
+  font-weight: 800; font-size: clamp(18px, 4.6vmin, 30px); animation: wereld-ballon 1.7s ease-out both;
+}
+.wereld-ballon::after { content: ''; position: absolute; left: 50%; bottom: -10px; width: 14px; height: 14px; background: #fff;
+  border-right: 3px solid #2b2233; border-bottom: 3px solid #2b2233; transform: translateX(-50%) rotate(45deg); }
+@keyframes wereld-ballon { 0% { opacity: 0; transform: translate(-50%, -80%) scale(.4); } 15% { opacity: 1; transform: translate(-50%, -100%) scale(1.08); }
+  25% { transform: translate(-50%, -100%) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -125%); } }
+.wereld-spat { position: absolute; z-index: 8000; border-radius: 50%; border: 2px solid #2b2233; pointer-events: none; margin: -10px 0 0 -10px;
+  animation: wereld-spat .7s cubic-bezier(.2, .6, .4, 1) forwards; }
+@keyframes wereld-spat { 50% { transform: translate(var(--dx), var(--dy)); } 100% { transform: translate(calc(var(--dx) * 1.4), calc(var(--dy) * -.2)) scale(.5); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { .wereld-dobber { animation: none; } }

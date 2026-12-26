@@ -1,0 +1,68 @@
+/* De oceaan (living colouring page; engine styles in wereld.css) */
+.oceaan-wereld { background: linear-gradient(#7adcf8 0%, #43addf 40%, #2378bd 100%); }
+.oceaan-wereld .wereld-obj::before { display: none; }
+.oceaan-wereld .oceaan-krab::before, .oceaan-wereld .oceaan-zeester::before, .oceaan-wereld .oceaan-schatkist::before, .oceaan-wereld .oceaan-schelp::before { display: block; }
+.oceaan-schelp::after, .oceaan-zeester::after { content: ''; position: absolute; inset: -30% -30% -8%; }
+
+/* light rays & bubble stream */
+.wereld-lucht > .oceaan-licht { pointer-events: none; }
+.oceaan-licht .straal { pointer-events: visiblePainted; }
+.oceaan-licht .straal { animation: oceaan-straal 5s ease-in-out infinite alternate; }
+.oceaan-licht .straal-1, .oceaan-licht .straal-3 { animation-delay: -2.5s; }
+@keyframes oceaan-straal { from { opacity: .1; } to { opacity: .3; } }
+.oceaan-glans .straal { animation: oceaan-glans .4s ease-in-out 4 alternate; }
+@keyframes oceaan-glans { to { opacity: .6; } }
+.oceaan-bellen, .wereld-hoofd > .oceaan-bellen { position: absolute; pointer-events: none; z-index: 2; }
+.oceaan-bellen i { position: absolute; bottom: 0; left: 40%; width: 18%; aspect-ratio: 1; border-radius: 50%; border: 3px solid #e6fbff; background: rgba(255, 255, 255, .25);
+  animation: oceaan-bel 3.2s ease-in infinite; opacity: 0; }
+.oceaan-bellen i:nth-child(2) { left: 55%; width: 12%; animation-delay: -.8s; }
+.oceaan-bellen i:nth-child(3) { left: 30%; width: 14%; animation-delay: -1.6s; }
+.oceaan-bellen i:nth-child(4) { left: 48%; width: 10%; animation-delay: -2.4s; }
+@keyframes oceaan-bel { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 50% { transform: translate(-30%, -250%); } 100% { transform: translate(20%, -520%); opacity: 0; } }
+.oceaan-veel i { animation-duration: .9s; }
+
+/* scenery */
+.oceaan-d-zeewier [data-part^="wier"] { animation: oceaan-wier 3.6s ease-in-out infinite alternate; }
+.oceaan-d-zeewier [data-part="wier-2"] { animation-delay: -1.2s; }
+.oceaan-d-zeewier [data-part="wier-3"] { animation-delay: -2.4s; }
+.oceaan-snel [data-part^="wier"] { animation-duration: .35s; }
+@keyframes oceaan-wier { from { transform: rotate(-5deg) skewX(4deg); } to { transform: rotate(5deg) skewX(-4deg); } }
+.oceaan-d-koraal .kiek { transform-box: fill-box; transition: transform .4s cubic-bezier(.3, 1.5, .5, 1); }
+.oceaan-kiek .kiek-1 { transform: translate(-70%, -110%); }
+.oceaan-kiek .kiek-2 { transform: translate(60%, -120%); }
+.oceaan-d-wrak .visje { opacity: 0; transform-box: fill-box; }
+.oceaan-uit .visje { animation: oceaan-visje 1.6s ease-in-out; }
+@keyframes oceaan-visje { 0% { opacity: 1; transform: none; } 90% { opacity: 1; } 100% { opacity: 0; transform: translate(260%, -200%); } }
+.oceaan-d-oester [data-part="klep"], .oceaan-schatkist [data-part="deksel"] { transition: transform .45s cubic-bezier(.3, 1.4, .5, 1); }
+.oceaan-open [data-part="klep"] { transform: rotate(-38deg); }
+.oceaan-open [data-part="deksel"] { transform: rotate(-70deg); }
+
+/* characters */
+.oceaan-walvis [data-part="fontein"] { transform: scale(0); }
+.oceaan-spuit [data-part="fontein"] { animation: oceaan-spuit 1.5s ease-out; }
+@keyframes oceaan-spuit { 0% { transform: scale(0); } 25% { transform: scale(1.15, 1.25); } 70% { transform: scale(1); } 100% { transform: scale(0); } }
+.oceaan-haai .mond-open { display: none; }
+.oceaan-lach .mond-open { display: inline; }
+.oceaan-lach .mond-dicht { display: none; }
+.oceaan-haai [data-part="staart"], .oceaan-vis [data-part="staart"], .oceaan-vis-blauw [data-part="staart"], .oceaan-vis-roze [data-part="staart"], .oceaan-dolfijn [data-part="staart"] { animation: oceaan-staart 1.4s ease-in-out infinite alternate; }
+@keyframes oceaan-staart { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+.oceaan-zwem [data-part="staart"] { animation-duration: .2s; }
+.oceaan-draai [data-part="schroef"] { animation: wereld-draai .25s linear 8; }
+.oceaan-duikboot .straal { opacity: 0; transition: opacity .2s; }
+.oceaan-draai .straal { opacity: .85; }
+.oceaan-armen [data-part^="arm-"] { animation: oceaan-arm .3s ease-in-out 6 alternate; }
+.oceaan-armen [data-part="arm-1"], .oceaan-armen [data-part="arm-3"], .oceaan-armen [data-part="arm-5"] { animation-name: oceaan-arm2; }
+@keyframes oceaan-arm { to { transform: rotate(14deg); } }
+@keyframes oceaan-arm2 { to { transform: rotate(-14deg); } }
+.oceaan-knip [data-part^="knip-"] { animation: oceaan-knip .18s ease-in-out 8 alternate; }
+.oceaan-knip [data-part^="poten-"] { animation: oceaan-arm .12s ease-in-out 10 alternate; }
+@keyframes oceaan-knip { to { transform: rotate(-24deg); } }
+.oceaan-kwal [data-part^="tentakel"] { animation: oceaan-arm 1.6s ease-in-out infinite alternate; }
+.oceaan-kwal [data-part="tentakel-2"], .oceaan-kwal [data-part="tentakel-4"] { animation-name: oceaan-arm2; }
+.oceaan-pomp { animation: oceaan-pomp .5s ease-in-out 3; }
+@keyframes oceaan-pomp { 40% { transform: scale(1.12, .8); } 80% { transform: scale(.95, 1.08); } }
+.oceaan-gloei { filter: drop-shadow(0 0 14px #fff8c8) brightness(1.12); transition: filter .3s; }
+.oceaan-schildpad [data-part^="vin"] { animation: oceaan-arm 2.2s ease-in-out infinite alternate; }
+.oceaan-schildpad .oceaan-zwem [data-part^="vin"] { animation-duration: .4s; }
+
+@media (prefers-reduced-motion: reduce) { .oceaan-bellen i, .oceaan-licht .straal, .oceaan-d-zeewier [data-part^="wier"] { animation: none; } }

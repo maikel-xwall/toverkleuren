@@ -1,0 +1,50 @@
+/* Het bos (living colouring page; engine styles in wereld.css) */
+.bos-wereld { background: linear-gradient(#9fdcff 0%, #cdeeff 55%, #e9f8e0 100%); }
+.bos-dennenappel::after, .bos-egel::after { content: ''; position: absolute; inset: -30% -30% -8%; }
+
+/* characters */
+.bos-graas [data-part="kop"] { animation: bos-graas 1.5s ease-in-out; }
+@keyframes bos-graas { 25%, 75% { transform: rotate(18deg); } }
+.bos-pik [data-part="kop"] { animation: bos-pik .16s ease-in-out 8 alternate; }
+@keyframes bos-pik { to { transform: rotate(14deg) translateX(6px); } }
+.bos-bol { animation: bos-bol 1.3s ease-in-out; transform-origin: 50% 60%; }
+@keyframes bos-bol { 15% { transform: scale(.8, .75); } 30% { transform: scale(.7) rotate(calc(120deg * var(--r, 1))); } 70% { transform: scale(.7) rotate(calc(600deg * var(--r, 1))); } 100% { transform: rotate(calc(720deg * var(--r, 1))); } }
+.bos-klim { animation: bos-klim 2.4s ease-in-out; }
+@keyframes bos-klim { 10% { transform: scale(1.05, .92); } 45%, 60% { transform: translateY(-170%) rotate(calc(-8deg * var(--r, 1))); } 100% { transform: none; } }
+.bos-staan { animation: bos-staan 1.2s ease-in-out; }
+@keyframes bos-staan { 30%, 65% { transform: translateY(-8%) scale(.96, 1.12); } }
+.bos-graaf { animation: bos-graaf .14s linear 8 alternate; transform-origin: 70% 100%; }
+@keyframes bos-graaf { to { transform: rotate(calc(-6deg * var(--r, 1))) translateY(3%); } }
+
+/* scenery */
+.bos-d-eik .kruin, .bos-d-eik-2 .kruin, .bos-d-den .kruin, .bos-d-den-2 .kruin { transform-box: fill-box; transform-origin: 50% 100%; }
+.bos-schud .kruin { animation: wereld-wiebel .6s ease-in-out; }
+.bos-d-den .kegel, .bos-d-den-2 .kegel { transition: opacity .3s, transform .4s cubic-bezier(.3, 1.6, .5, 1); transform-box: fill-box; transform-origin: 50% 0; }
+.bos-d-den .kegel.bos-weg, .bos-d-den-2 .kegel.bos-weg { opacity: 0; transform: scale(.2); transition: none; }
+.bos-d-stam .kiek { transform: translateX(40px); transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+.bos-kiek .kiek { transform: translate(-30px, -40px); }
+.bos-d-tent .flap { transform-box: fill-box; transition: transform .45s cubic-bezier(.3, 1.4, .5, 1); }
+.bos-d-tent .flap-l { transform-origin: 0 100%; }
+.bos-d-tent .flap-r { transform-origin: 100% 100%; }
+.bos-open .flap-l { transform: scaleX(.25); }
+.bos-open .flap-r { transform: scaleX(.25); }
+.bos-d-kampvuur .vlammen { transform-box: fill-box; transform-origin: 50% 100%; animation: bos-vlam .5s ease-in-out infinite alternate; }
+@keyframes bos-vlam { from { transform: scale(.95, .9) skewX(-3deg); } to { transform: scale(1.04, 1.08) skewX(3deg); } }
+.bos-fel .vlammen { animation-duration: .12s; scale: 1.25; }
+.bos-d-paddenstoelen .p { transform-box: fill-box; transform-origin: 50% 100%; }
+.bos-boing .p { animation: wereld-hop .5s ease-in-out 2; }
+.bos-boing .p-2 { animation-delay: .12s; }
+.bos-boing .p-3 { animation-delay: .24s; }
+.bos-beek { border-radius: 50%; z-index: 1; }
+.bos-vis { position: absolute; left: 45%; top: 20%; width: 22%; height: 60%; opacity: 0; pointer-events: none; }
+.bos-vis.bos-springt { animation: bos-vis 1.1s ease-in-out; }
+@keyframes bos-vis { 0% { opacity: 0; transform: translate(-60%, 40%) rotate(40deg); } 15% { opacity: 1; } 50% { transform: translate(0, -160%) rotate(0deg); } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(60%, 40%) rotate(-40deg); } }
+.bos-bij, .wereld-laag > .bos-bij { position: absolute; z-index: 7000; pointer-events: none; animation: bos-bij 2.6s ease-in-out forwards; }
+.bos-bij svg { width: 100%; height: 100%; }
+.bos-bij [data-part="vleugels"] { animation: bos-vleugel .08s linear infinite alternate; }
+@keyframes bos-vleugel { to { transform: scaleY(.4); } }
+@keyframes bos-bij { 0% { transform: translate(0, 0) scale(.4); opacity: 0; } 10% { opacity: 1; transform: translate(0, 0); }
+  35% { transform: translate(var(--a), -60%); } 60% { transform: translate(var(--b), 40%); } 85% { transform: translate(calc(var(--a) * -.5), -30%); opacity: 1; } 100% { transform: translate(0, 0) scale(.4); opacity: 0; } }
+.bos-zwemt::before { background: rgba(255, 255, 255, .55); height: 14%; bottom: 14%; left: 2%; right: 2%; }
+
+@media (prefers-reduced-motion: reduce) { .bos-d-kampvuur .vlammen { animation: none; } }
