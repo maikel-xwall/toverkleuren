@@ -19,9 +19,11 @@ const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ?
 const model = arg('model');
 // --xtts <opname.wav>: boots een echte stem na (Coqui XTTS-v2), met --xtts-model <map met model.pth>
 const xtts = arg('xtts'), xttsModel = arg('xtts-model'), xttsPython = arg('python', 'python3');
-if (!model && !(xtts && xttsModel)) { console.error('Geef een stem op: --model <stem.onnx>, of --xtts <opname.wav> --xtts-model <map>'); process.exit(1); }
+// --elevenlabs <voice-id>: ElevenLabs v3 (expressive). The API key is injected by the network proxy (or ELEVENLABS_API_KEY).
+const eleven = arg('elevenlabs');
+if (!model && !(xtts && xttsModel) && !eleven) { console.error('Geef een stem op: --model <stem.onnx>, of --xtts <opname.wav> --xtts-model <map>'); process.exit(1); }
 const spreker = arg('spreker', '0'), tempo = arg('tempo', '1.1');
-const stemNaam = xtts ? `xtts:${path.basename(xtts)}` : `${path.basename(model, '.onnx')}#${spreker}@${tempo}`;
+const stemNaam = eleven ? `eleven-v3:${eleven}` : xtts ? `xtts:${path.basename(xtts)}` : `${path.basename(model, '.onnx')}#${spreker}@${tempo}`;
 
 // Zelfde code als zinCode() in src/audio/verhaal.ts
 function zinCode(zin) {
@@ -75,7 +77,8 @@ if (te_doen.length) {
   const werk = arg('werkmap');
   const tmp = werk ? (fs.mkdirSync(werk, { recursive: true }), werk) : fs.mkdtempSync(path.join(os.tmpdir(), 'stem-'));
   fs.writeFileSync(path.join(tmp, 'lijst.json'), JSON.stringify(te_doen));
-  if (xtts) execFileSync(xttsPython, [path.join(root, 'tools/stem/xtts_maak.py'), path.join(tmp, 'lijst.json'), tmp, xttsModel, xtts], { stdio: 'inherit', env: { ...process.env, COQUI_TOS_AGREED: '1' } });
+  if (eleven) await elevenMaak(te_doen, tmp);
+  else if (xtts) execFileSync(xttsPython, [path.join(root, 'tools/stem/xtts_maak.py'), path.join(tmp, 'lijst.json'), tmp, xttsModel, xtts], { stdio: 'inherit', env: { ...process.env, COQUI_TOS_AGREED: '1' } });
   else execFileSync('python3', [path.join(root, 'tools/stem/piper_maak.py'), path.join(tmp, 'lijst.json'), tmp, model, spreker, tempo], { stdio: 'inherit' });
   // stilte aan begin en eind weg (dan sluiten zinnen mooi aan), mono mp3 met een lage bitrate: spraak blijft helder
   const stilte = 'silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse,apad=pad_dur=0.06';
@@ -91,3 +94,31 @@ for (const f of fs.readdirSync(uit)) if (f.endsWith('.mp3') && !codes.has(f.slic
 const lijst = zinnen.map(zinCode).sort();
 fs.writeFileSync(indexPad, JSON.stringify({ stem: stemNaam, zinnen: lijst }) + '\n');
 console.log(`Klaar: ${lijst.length} opnames in public/stem`);
+
+/** ElevenLabs v3: an emotion tag per sentence (cheerful/curious/warm), 3 at a time (account limit), resumable via --werkmap. */
+async function elevenMaak(lijst, tmp) {
+  const { execFile } = await import('node:child_process');
+  const run = (cmd, args) => new Promise((ok, nee) => execFile(cmd, args, { maxBuffer: 1 << 24 }, (e, so) => e ? nee(e) : ok(so)));
+  const toon = t => /\?\s*$/.test(t) ? '[curious]' : /!/.test(t) ? '[excited]' : '[warmly]';
+  let i = 0, klaar = 0;
+  const werker = async () => {
+    while (i < lijst.length) {
+      const it = lijst[i++], wav = path.join(tmp, it.code + '.wav'), mp3 = path.join(tmp, it.code + '.el.mp3');
+      if (fs.existsSync(wav)) { klaar++; continue; }
+      const body = JSON.stringify({ text: `${toon(it.tekst)} ${it.tekst}`, model_id: 'eleven_v3', language_code: 'nl', voice_settings: { stability: 0.0 } });
+      for (let poging = 1; ; poging++) {
+        const code = (await run('curl', ['-s', '-m', '120', '-o', mp3, '-w', '%{http_code}', '-X', 'POST',
+          `https://api.elevenlabs.io/v1/text-to-speech/${eleven}?output_format=mp3_44100_128`,
+          '-H', `xi-api-key: ${process.env.ELEVENLABS_API_KEY || 'proxy-injected'}`, '-H', 'Content-Type: application/json', '--data-binary', body]).catch(() => '000')).trim();
+        if (code === '200') break;
+        const fout = fs.existsSync(mp3) ? fs.readFileSync(mp3, 'utf8').slice(0, 300) : '';
+        if (code === '401' || code === '402' || /quota|credits/i.test(fout) || poging >= 5) throw new Error(`ElevenLabs ${code}: ${fout}`);
+        await new Promise(r => setTimeout(r, 3000 * poging));
+      }
+      await run('ffmpeg', ['-loglevel', 'error', '-y', '-i', mp3, '-ac', '1', '-ar', '22050', wav]);
+      fs.rmSync(mp3);
+      if (++klaar % 50 === 0) console.log(`  ${klaar}/${lijst.length}`);
+    }
+  };
+  await Promise.all([werker(), werker(), werker()]);
+}
