@@ -163,3 +163,9 @@
   .restaurant-mila { max-width: 26vw; height: min(100%, 300px); margin-bottom: 0; }
   .restaurant-werk { place-items: center; }
 }
+
+/* wrong ingredient tapped: red cross and shake, it is not added */
+.restaurant-tegel.restaurant-nee { animation: restaurant-nee .45s ease-in-out 2; box-shadow: 0 0 0 6px #ff5a6e, 0 6px 0 rgba(43, 34, 51, .14); position: relative; }
+.restaurant-tegel.restaurant-nee::after { content: ''; position: absolute; inset: 14%; pointer-events: none;
+  background: linear-gradient(45deg, transparent 43%, #ff3b55 43%, #ff3b55 57%, transparent 57%), linear-gradient(-45deg, transparent 43%, #ff3b55 43%, #ff3b55 57%, transparent 57%); opacity: .9; }
+@keyframes restaurant-nee { 25% { transform: translateX(-7px) rotate(-4deg); } 75% { transform: translateX(7px) rotate(4deg); } }

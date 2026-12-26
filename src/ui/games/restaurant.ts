@@ -342,6 +342,12 @@ export function start(v: Veld) {
     stil();
     const t = tegels.get(d);
     if (bord.heeft(d)) { her(t, 'schud'); wiebelStuk(d); sound.play('tik'); return; }
+    if (!bestelling.includes(d)) {
+      // wrong ingredient: it is not added; red cross + the guest says they don't want it
+      her(t, 'restaurant-nee'); sound.play('fout'); setTimeout(() => t?.classList.remove('restaurant-nee'), 1000);
+      void zeg(geen(d)).then(() => { const volgende = bestelling.find(x => !bord?.heeft(x)); if (volgende && !v.weg && fase === 'maken') wenk(volgende); });
+      return;
+    }
     if (gerecht === 'ijs' && SCOOPS.includes(d) && bord.aantalBollen() >= 3) { her(t, 'schud'); sound.play('fout'); void zeg(VOL); return; }
     if (bord.op.length >= 6) { her(t, 'schud'); sound.play('fout'); return; }
     sound.play('plop');
