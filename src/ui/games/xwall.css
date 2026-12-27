@@ -1,0 +1,8 @@
+.xwall { position: absolute; inset: 0; z-index: 20; overflow: hidden; }
+.xwall.fruitcrush { background: #0d2a12; }
+.xwall.whackamole { background: #3f8f2f; }
+.xwall iframe { position: absolute; border: 0; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+/* phone held upright: the game is turned a quarter, so it stays big */
+@media (orientation: portrait) { .xwall iframe { width: 100vh; width: 100dvh; height: 100vw; transform-origin: 0 0; transform: translateX(100vw) rotate(90deg); } }
+.xwall-terug { position: absolute; left: calc(16px + var(--safe-l)); top: calc(12px + var(--safe-t)); z-index: 1; }
+@media (orientation: portrait) { .xwall-terug { left: auto; right: calc(12px + var(--safe-r)); } }
