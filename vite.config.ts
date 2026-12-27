@@ -34,7 +34,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,webp,mp3,m4a,ogg,wav,woff2,json}'],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         globIgnores: ['splash/**'],
-        navigateFallback: 'index.html'
+        navigateFallback: 'index.html',
+        navigateFallbackDenylist: [/\/spel\//]
       }
     })
   ]

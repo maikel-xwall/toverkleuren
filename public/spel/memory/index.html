@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>Memory</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>@font-face{font-family:Rubik-Black;src:url(rb.woff2)}@font-face{font-family:LuckiestGuy;src:url(lk.woff2)}@font-face{font-family:Rubik-Medium;src:url(rm.woff2)}html,body{margin:0;height:100%;background:#04281c;overflow:hidden}body{display:grid;place-items:center}canvas{grid-area:1/1;width:min(100vw,177.78vh);height:auto;aspect-ratio:16/9;touch-action:none;cursor:pointer;display:block}</style></head>
+<body><p id="l" style="grid-area:1/1;color:#fff;font:600 20px sans-serif">Spel wordt geladen…</p><canvas id="c" width="1920" height="1080" aria-label="Memory"></canvas>
+<script type="module">
+import {rt,stap} from "./runtime.js";import "./memory.js";
+window.rt=rt;window.stap=stap;rt.goToLayout("StartLayout");
+let v=performance.now();(function l(n){stap(Math.min(.1,Math.max(0,(n-v)/1000)));v=n;requestAnimationFrame(l)})(v);
+window.klaar=true;document.getElementById('l').remove();
+</script></body></html>
