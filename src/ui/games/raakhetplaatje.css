@@ -1,0 +1,5 @@
+.raak { position: absolute; inset: 0; z-index: 20; background: #0b2f47; overflow: hidden; }
+/* the game turns itself a quarter when the phone is held upright */
+.raak iframe { position: absolute; border: 0; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.raak-terug { position: absolute; left: calc(16px + var(--safe-l)); top: calc(12px + var(--safe-t)); z-index: 1; }
+@media (orientation: portrait) { .raak-terug { left: auto; right: calc(12px + var(--safe-r)); } }
