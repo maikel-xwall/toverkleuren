@@ -1,4 +1,4 @@
-// Game "Memory": the X-Wall Memory game (29 themes, 4 ways to play) inside Mila's Speelparadijs.
+// Game "Memory": the X-Wall Memory game (29 themes, 3 ways to play) inside Mila's Speelparadijs.
 // It runs as its own page (public/spel/memory: memory.js + themas.js are copies of the Construct project) in a frame.
 import './memory.css';
 import type { Veld } from '../spellen';
