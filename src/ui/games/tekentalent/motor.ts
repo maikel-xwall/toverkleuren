@@ -137,6 +137,7 @@ export class Motor {
     this.spel = new DrawGame(this);
     this.papier.stand = this.papier.doel = 1;
     el.addEventListener('pointerdown', this.raak);
+    el.addEventListener('mousedown', this.raak);        // systems that only send mouse events
     addEventListener('resize', this.maat);
     this.maat();
     this.raf = requestAnimationFrame(t => { this.vorige = t; this.lus(t); });
@@ -219,11 +220,11 @@ export class Motor {
     this.globalVars.maskerWaarde = b / 2.55;
   }
 
-  private raak = (e: PointerEvent) => {
+  private raak = (e: MouseEvent) => {
     e.preventDefault();
     if (this.papier.doel || this.papier.stand > 0.5) return;
     const r = this.el.getBoundingClientRect(), p = { clientX: e.clientX - r.left, clientY: e.clientY - r.top };
-    this.luister.pointerdown?.forEach(f => f(p));
+    this.luister[e.type]?.forEach(f => f(p));
   };
   private maat = () => {
     const w = this.el.clientWidth || innerWidth, h = this.el.clientHeight || innerHeight, d = Math.min(2, devicePixelRatio || 1);
@@ -272,7 +273,7 @@ export class Motor {
   }
   sluit() {
     this.stop = true; cancelAnimationFrame(this.raf);
-    this.el.removeEventListener('pointerdown', this.raak); removeEventListener('resize', this.maat);
+    this.el.removeEventListener('pointerdown', this.raak); this.el.removeEventListener('mousedown', this.raak); removeEventListener('resize', this.maat);
     this.lijst = []; this.beelden.clear(); this.maskers.clear();
   }
 }

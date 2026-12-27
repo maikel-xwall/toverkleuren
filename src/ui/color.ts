@@ -246,8 +246,15 @@ export function colorScreen(themeId: string, pageId: string): Screen {
   function onPointerUp(e: PointerEvent) {
     if (sleep) return stickerUp(e);
     if (!stroke || !view || e.pointerId !== stroke.pointer) return;
-    const { id, s, moved } = stroke;
+    const { id, s, moved, el } = stroke;
     stroke = null;
+    // one click with the brush (mouse on the X-Wall, or a tap) colours the whole area; dragging still draws
+    if (s.p.k !== 'gum' && moved < (e.pointerType === 'mouse' ? 30 : 12)) {
+      el.remove();
+      undo.pop(); updateUndo();                         // fill() makes its own undo step
+      fill(id, s.pts[0], s.pts[1], e);
+      return;
+    }
     const st = view.state.r[id] ?? (view.state.r[id] = {});
     if (s.p.k === 'gum' && moved < 12) {
       // gum: een tik maakt het hele vlak weer wit

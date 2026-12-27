@@ -16,6 +16,7 @@ import { PLATEN, LABELS, KLEUREN, STEM } from "./platen.js";
 
 // ---- Instellingen die je veilig kunt aanpassen -----------------------------
 const RAAK_MARGE = 48;        // zoveel pixels naast een vlak telt nog als raak
+const RAAK_BINNEN = 110;      // binnen de tekening (op een oog, hoorn of wit stukje): dichtstbijzijnde vlak
 const KIJKTIJD = 5;           // geheugen: seconden voorbeeld aan het begin
 const SPIEKTIJD = 2.5;        // geheugen: seconden als je op het vraagteken gooit
 const VRIJ_WACHT = 3;         // vrij kleuren: rust na het laatste vlak
@@ -71,7 +72,9 @@ export default class DrawGame {
 		this.uitgelegd = "";       // spelvorm waarvan de uitleg al is uitgesproken
 		this.reset("");
 		runtime.addEventListener("tick", () => this.tick());
-		runtime.addEventListener("pointerdown", e => this.pointer(e));
+		// Eén muisklik (of aanraking) is genoeg. Systemen die alleen muisgebeurtenissen sturen, werken via mousedown.
+		runtime.addEventListener("pointerdown", e => { this.heeftPointer = true; this.pointer(e); });
+		runtime.addEventListener("mousedown", e => { if (!this.heeftPointer) this.pointer(e); });
 	}
 
 	// ---- hulpfuncties --------------------------------------------------------
@@ -266,7 +269,7 @@ export default class DrawGame {
 				i.x = K.x + (b.x - ox) * K.s; i.y = K.y + (b.y - oy) * K.s;
 				i.width = b.b * K.s; i.height = b.h * K.s; i.colorRgb = WIT;
 				if (b.col === "") { this.extra.push(i); continue; }
-				K.vlakken.push({ inst: i, id: b.id, doel: b.col.split(",").map(Number), nu: null, beurt: 0, x: i.x, y: i.y, anim: b.anim, fr: b.fr, label: null });
+				K.vlakken.push({ inst: i, id: b.id, doel: b.col.split(",").map(Number), nu: null, x: i.x, y: i.y, anim: b.anim, fr: b.fr, label: null });
 			}
 		});
 	}
@@ -406,8 +409,9 @@ export default class DrawGame {
 	zoek(x, y) {
 		const K = this.kanten[this.team && x > 960 ? 1 : 0];
 		const ids = new Set(K.vlakken.map(v => v.id));
+		const marge = this.masker(x, y) > 0 ? RAAK_BINNEN : RAAK_MARGE;
 		for (const zeker of [true, false]) {
-			for (let r = 0; r <= RAAK_MARGE; r += 8) {
+			for (let r = 0; r <= marge; r += 8) {
 				const n = r === 0 ? 1 : 12;
 				for (let a = 0; a < n; a++) {
 					const px = x + Math.cos(a / n * 6.2832) * r, py = y + Math.sin(a / n * 6.2832) * r;
@@ -433,7 +437,7 @@ export default class DrawGame {
 		}
 		const raak = this.zoek(x, y);
 		if (raak) this.verf(raak.K, raak.id, x, y);
-		else this.spetter(x, y, (this.team && x > 960 ? this.kanten[1] : this.kanten[0]).kleur.rgb);
+		else this.plons(x, y, (this.team && x > 960 ? this.kanten[1] : this.kanten[0]).kleur.rgb);
 	}
 	kiesTube(K, T, metGeluid) {
 		K.kleur = T;
@@ -453,34 +457,28 @@ export default class DrawGame {
 	verf(K, id, x, y) {
 		const vs = K.vlakken.filter(v => v.id === id), T = K.kleur;   // kleur van dít moment onthouden
 		const quiz = ["reken", "woord", "engels"].includes(this.modus);
-		this.geluid("Swoosh");
-		const d = this.maak("sPink", "UI", x, -200);
-		d.width = 61; d.height = 83; d.colorRgb = rgb1(T.rgb); d.opacity = 1; d.angle = 0;
-		const beurt = ++this.worp || (this.worp = 1);
-		for (const v of vs) v.beurt = beurt;
-		this.ani(.28, p => { d.y = -200 + (y + 200) * p; }, { ob: d, ease: E.lin, klaar: () => {
-			this.weg(d);
-			this.geluid("Pop");
-			this.plons(x, y, T.rgb);
-			for (const v of vs) {
-				if (v.beurt !== beurt) continue;                      // later geraakt door iemand anders
-				if (quiz && v.nu) continue;                           // al goed opgelost
-				const goed = zelfde(v.doel, T.rgb);
-				const van = v.nu ? rgb1(v.nu) : WIT, naar = rgb1(T.rgb);
-				if (v.verloop) v.verloop.stop = true;
-				if (quiz && !goed) {
-					v.verloop = this.ani(.6, p => { v.inst.colorRgb = van.map((q, i) => q + (naar[i] - q) * (1 - Math.abs(2 * p - 1))); }, { ease: E.lin, klaar: () => { v.inst.colorRgb = van; } });
-				} else {
-					v.nu = T.rgb;
-					v.verloop = this.ani(.3, p => { v.inst.colorRgb = van.map((q, i) => q + (naar[i] - q) * p); }, { klaar: () => { v.inst.colorRgb = naar; } });
-					if (quiz && v.label) { const L = v.label; v.label = null; this.ani(.2, p => { L.opacity = 1 - p; }, { ob: L, klaar: () => this.weg(L) }); }
-				}
-				if (!goed && this.modus !== "vrij") this.schud(v);
+		// Meteen bij de klik het hele vlak inkleuren
+		this.geluid("Pop");
+		this.plons(x, y, T.rgb);
+		for (const v of vs) {
+			if (quiz && v.nu) continue;                           // al goed opgelost
+			const goed = zelfde(v.doel, T.rgb);
+			const van = v.nu ? rgb1(v.nu) : WIT, naar = rgb1(T.rgb);
+			if (v.verloop) v.verloop.stop = true;
+			if (quiz && !goed) {
+				// fout antwoord: hele vlak kleurt even en wordt dan weer wit
+				v.inst.colorRgb = naar;
+				v.verloop = this.ani(.9, p => { const k = p < .55 ? 1 : (1 - p) / .45; v.inst.colorRgb = van.map((q, i) => q + (naar[i] - q) * k); }, { ease: E.lin, klaar: () => { v.inst.colorRgb = van; } });
+			} else {
+				v.nu = T.rgb;
+				v.verloop = null; v.inst.colorRgb = naar;
+				if (quiz && v.label) { const L = v.label; v.label = null; this.ani(.2, p => { L.opacity = 1 - p; }, { ob: L, klaar: () => this.weg(L) }); }
 			}
-			if (this.modus !== "vrij" && vs.some(v => !zelfde(v.doel, T.rgb)) && !(quiz && vs.every(v => v.nu))) this.geluid("fout");
-			this.rust = 0;
-			this.tel();
-		} });
+			if (!goed && this.modus !== "vrij") this.schud(v);
+		}
+		if (this.modus !== "vrij" && vs.some(v => !zelfde(v.doel, T.rgb)) && !(quiz && vs.every(v => v.nu))) this.geluid("fout");
+		this.rust = 0;
+		this.tel();
 	}
 	schud(v) {
 		if (v.wiebel) v.wiebel.stop = true;
@@ -490,14 +488,6 @@ export default class DrawGame {
 		const f = this.maak("FX_pink", "UI", x, y);
 		f.colorRgb = rgb1(c); f.opacity = 1; f.angle = 0; f.width = f.height = 10;
 		this.ani(.35, p => { f.width = f.height = 10 + 150 * p; f.opacity = 1 - p; }, { ob: f, klaar: () => this.weg(f) });
-	}
-	spetter(x, y, c) {
-		for (let n = 0; n < 3; n++) {
-			const s = this.maak("sInk", "Game", x - (n === 2 ? 32 : 0), y);
-			s.animationFrame = n; s.colorRgb = rgb1(c); s.angle = 0; s.opacity = 1;
-			const y0 = s.y, b = s.width, h = s.height;
-			this.ani(2, p => { if (n === 0) { s.width = b * (1 + .2 * p); s.height = h * (1 + .2 * p); } else s.y = y0 + 64 * p; s.opacity = p > .7 ? (1 - p) / .3 : 1; }, { ob: s, ease: E.lin, klaar: () => this.weg(s) });
-		}
 	}
 
 	// ---- voortgang en winnen -------------------------------------------------
