@@ -28,6 +28,9 @@ export default defineConfig({
         ]
       },
       workbox: {
+        // a new version takes over right away (otherwise it waits until every tab/app window is closed)
+        skipWaiting: true,
+        clientsClaim: true,
         globPatterns: ['**/*.{js,css,html,svg,png,webp,mp3,m4a,ogg,wav,woff2,json}'],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         globIgnores: ['splash/**'],
