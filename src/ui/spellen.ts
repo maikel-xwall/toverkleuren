@@ -22,6 +22,7 @@ import * as ruimte from './games/ruimte';
 import * as bos from './games/bos';
 import * as jungle from './games/jungle';
 import * as milan from './games/milan';
+import * as tekentalent from './games/tekentalent';
 import { DIEREN, DOELKLEUREN, GETAL, KLEUR_DINGEN, TEL_DINGEN, TEL_RONDES, een, hoofd } from './spelData';
 
 export const RONDES = 5;
@@ -37,7 +38,8 @@ export const SPELLEN: SpelInfo[] = [
   { id: 'dierenarts', naam: 'Dierenarts Mila', kleur: '#fff1c9', start: dierenarts.start },
   { id: 'prinses', naam: 'Prinses Mila', kleur: '#f6e1ff', start: prinses.start },
   { id: 'restaurant', naam: "Mila's restaurant", kleur: '#ffe2cc', start: restaurant.start },
-  { id: 'milan', naam: 'Super Milan', kleur: '#d9ecff', start: milan.start }
+  { id: 'milan', naam: 'Super Milan', kleur: '#d9ecff', start: milan.start },
+  { id: 'tekentalent', naam: 'Tekentalent', kleur: '#e4e6ff', start: tekentalent.start }
 ];
 /** The living worlds (sandbox scenes to explore): sub-menu #/levend. */
 export const WERELDEN: SpelInfo[] = [
@@ -69,7 +71,7 @@ function tegelMenu(tegels: HTMLElement[], terug: string, terugIcoon: string, ter
 export function spellenScreen(): Screen {
   const tegels = SPELLEN.map(s => spelTegel(s.id, s.naam, s.kleur, `#/spel/${s.id}`));
   tegels.splice(4, 0, spelTegel('levend', LEVEND, '#fff3c4', '#/levend'));
-  return tegelMenu(tegels, '#/', icons.home, t.thuis);
+  return tegelMenu(tegels, '#/', icons.home, t.thuis, 'spelletjes-tegels');
 }
 
 export function levendScreen(): Screen {
