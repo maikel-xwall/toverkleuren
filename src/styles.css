@@ -460,6 +460,6 @@ img { -webkit-user-drag: none; }
 /* sub-menu living colouring pages: 5 worlds */
 @media (orientation: landscape) { .mila-spellen.levend-tegels { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: minmax(96px, 1fr); } }
 @media (orientation: portrait) { .mila-spellen.levend-tegels { grid-template-rows: repeat(3, minmax(96px, 1fr)); } }
-/* spelletjes: eleven tiles (room for twelve) */
-@media (orientation: landscape) { .mila-spellen.spelletjes-tegels { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-@media (orientation: portrait) { .mila-spellen.spelletjes-tegels { grid-template-rows: repeat(6, minmax(96px, 1fr)); } }
+/* spelletjes: thirteen tiles (room for fourteen) */
+@media (orientation: landscape) { .mila-spellen.spelletjes-tegels { grid-template-columns: repeat(7, minmax(0, 1fr)); } .spelletjes-tegels .tegel { padding-inline: 4px; } .spelletjes-tegels .tegel > span { font-size: clamp(11px, 1.4vw, 24px); } }
+@media (orientation: portrait) { .mila-spellen.spelletjes-tegels { grid-template-rows: repeat(7, minmax(96px, 1fr)); } }

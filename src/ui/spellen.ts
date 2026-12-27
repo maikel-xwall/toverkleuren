@@ -25,6 +25,7 @@ import * as milan from './games/milan';
 import * as tekentalent from './games/tekentalent';
 import * as memory from './games/memory';
 import * as raakhetplaatje from './games/raakhetplaatje';
+import { xwallSpel } from './games/xwall';
 import { DIEREN, DOELKLEUREN, GETAL, KLEUR_DINGEN, TEL_DINGEN, TEL_RONDES, een, hoofd } from './spelData';
 
 export const RONDES = 5;
@@ -35,7 +36,7 @@ export const kies = <T>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 type SpelInfo = { id: string; naam: string; kleur: string; start: (v: Veld) => void };
 export const SPELLEN: SpelInfo[] = [
   { id: 'oversteken', naam: 'Mila steekt over', kleur: '#dff3ff', start: oversteken.start },
-  { id: 'tanden', naam: 'Tandenpoetsen', kleur: '#e3f7e6', start: tanden.start },
+  { id: 'tanden', naam: 'Tanden\u00adpoetsen', kleur: '#e3f7e6', start: tanden.start },
   { id: 'dokter', naam: 'Dokter Mila', kleur: '#ffe4ec', start: dokter.start },
   { id: 'dierenarts', naam: 'Dierenarts Mila', kleur: '#fff1c9', start: dierenarts.start },
   { id: 'prinses', naam: 'Prinses Mila', kleur: '#f6e1ff', start: prinses.start },
@@ -43,7 +44,9 @@ export const SPELLEN: SpelInfo[] = [
   { id: 'milan', naam: 'Super Milan', kleur: '#d9ecff', start: milan.start },
   { id: 'tekentalent', naam: 'Tekentalent', kleur: '#e4e6ff', start: tekentalent.start },
   { id: 'memory', naam: 'Memory', kleur: '#d3f2dc', start: memory.start },
-  { id: 'raakhetplaatje', naam: 'Raak het plaatje', kleur: '#ffe0d1', start: raakhetplaatje.start }
+  { id: 'raakhetplaatje', naam: 'Raak het plaatje', kleur: '#ffe0d1', start: raakhetplaatje.start },
+  { id: 'fruitcrush', naam: 'Fruit Crush', kleur: '#d9f3c4', start: xwallSpel('fruitcrush', 'Fruit Crush') },
+  { id: 'whackamole', naam: 'Whack a Mole', kleur: '#fbf3b8', start: xwallSpel('whackamole', 'Whack a Mole') }
 ];
 /** The living worlds (sandbox scenes to explore): sub-menu #/levend. */
 export const WERELDEN: SpelInfo[] = [
