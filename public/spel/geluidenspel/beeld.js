@@ -29,7 +29,7 @@ export const LOGO = '<svg class="logo" role="img" aria-label="X-Wall" viewBox="0
 // ---- foto's: files/v4_<naam>.webp. Een foto vervangen? Zet een bestand met dezelfde naam terug.
 export const SCENES = new Set('dokter douche lachen leraar lezen man meer mist onweer regen regenboog rennen slapen sneeuw wind'.split(' ')); // deze vullen het hele vak
 export const TOT_ONDER = new Set('astronaut bakker bouwer drinken eten fluiten_mond gapen hand hoesten hoofd huilen klappen kunstenaar niezen piloot politieagent praten schrijven vinger wetenschapper zingen'.split(' ')); // onderaan afgesneden: staan op de rand van het vak
-const ANDERS = { 'pinguïn': 'pinguin', 'maïs': 'mais', 'fluiten': 'fluiten_mond' };
+const ANDERS = { 'pinguïn': 'pinguin', 'maïs': 'mais', 'fluiten': 'fluiten_mond', 'zangeres': 'zanger' };
 const FOTO_THEMAS = new Set('animals farm wild instruments transport weather home human birds rhyme food body emotions jobs verbs'.split(' '));
 export function fotoVan(cat, item) {
  if (cat.id === 'quantity') return 'appel';

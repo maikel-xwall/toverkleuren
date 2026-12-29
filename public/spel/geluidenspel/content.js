@@ -171,7 +171,7 @@ Verlegen|Shy|Schüchtern|😳
 Trots|Proud|Stolz|😌
 Verward|Confused|Verwirrt|😕
 Verliefd|In love|Verliebt|😍`)),
-C('jobs','Beroepen','Jobs','Berufe','👩‍⚕️','city',list(`Dokter|Doctor|Arzt|👩‍⚕️
+C('jobs','Beroepen','Jobs','Berufe','👩‍⚕️','city',list(`Dokter|Doctor|Ärztin|👩‍⚕️
 Bakker|Baker|Bäcker|👨‍🍳
 Politieagent|Police officer|Polizist|👮
 Brandweerman|Firefighter|Feuerwehrmann|👨‍🚒
@@ -179,10 +179,10 @@ Leraar|Teacher|Lehrer|👩‍🏫
 Boer|Farmer|Bauer|👨‍🌾
 Bouwer|Builder|Bauarbeiter|👷
 Piloot|Pilot|Pilot|👩‍✈️
-Kunstenaar|Artist|Künstler|👨‍🎨
+Kunstenaar|Artist|Künstlerin|👨‍🎨
 Astronaut|Astronaut|Astronaut|👩‍🚀
 Wetenschapper|Scientist|Wissenschaftler|👨‍🔬
-Zanger|Singer|Sänger|👩‍🎤`)),
+Zangeres|Singer|Sängerin|👩‍🎤`)),
 C('verbs','Werkwoorden','Actions','Verben','🏃','park',list(`Rennen|Running|Rennen|🏃
 Springen|Jumping|Springen|🤾
 Slapen|Sleeping|Schlafen|😴
@@ -205,18 +205,71 @@ const rhyme=categories.find(c=>c.id==='rhyme');
 rhyme.items=[
 ['Muis','🏠','Huis'],['Roos','📦','Doos'],['Pan','👨','Man'],['Beer','🌊','Meer'],['Kip','👄','Lip'],['Boek','🍪','Koek'],['Zon','🛢️','Ton'],['Sok','🕒','Klok'],['Taart','🃏','Kaart'],['Kraan','🌙','Maan']].map((r,i)=>({id:'rhyme_'+i,nl:r[0],en:r[0],de:r[0],visual:r[1],answer:r[2]}));
 rhyme.nlOnly=true;
+// Frans en Spaans: naam van het thema en de woorden, in dezelfde volgorde als hierboven (_ = spatie).
+const frEs={
+animals:['Animaux','Animales','Chien Chat Vache Canard Cheval Éléphant Lion Grenouille Loup Mouton',
+ 'Perro Gato Vaca Pato Caballo Elefante León Rana Lobo Oveja'],
+numbers:['Chiffres','Números'],
+colors:['Couleurs','Colores','Bleu Vert Jaune Noir Violet Rose Rouge Marron Turquoise Orange Gris',
+ 'Azul Verde Amarillo Negro Morado Rosa Rojo Marrón Turquesa Naranja Gris'],
+shapes:['Formes','Formas','Carré Triangle Cercle Étoile Hexagone Ovale Rectangle Croix',
+ 'Cuadrado Triángulo Círculo Estrella Hexágono Óvalo Rectángulo Cruz'],
+farm:['Animaux de la ferme','Animales de granja','Vache Canard Cheval Mouton Chien Chat Cochon Poule Coq Chèvre Âne Dindon',
+ 'Vaca Pato Caballo Oveja Perro Gato Cerdo Gallina Gallo Cabra Burro Pavo'],
+wild:['Animaux sauvages','Animales salvajes','Éléphant Lion Grenouille Loup Singe Tigre Zèbre Girafe Ours Serpent Rhinocéros Crocodile',
+ 'Elefante León Rana Lobo Mono Tigre Cebra Jirafa Oso Serpiente Rinoceronte Cocodrilo'],
+instruments:['Instruments','Instrumentos','Piano Guitare Trompette Violon Tambour Flûte Saxophone Accordéon Maracas Banjo',
+ 'Piano Guitarra Trompeta Violín Tambor Flauta Saxofón Acordeón Maracas Banjo'],
+transport:['Transports','Transportes','Voiture Train Avion Ambulance Camion_de_pompiers Moto Tracteur Bus Bateau Hélicoptère Vélo Camion',
+ 'Coche Tren Avión Ambulancia Camión_de_bomberos Moto Tractor Autobús Barco Helicóptero Bicicleta Camión'],
+weather:['Nature et météo','Naturaleza y tiempo','Pluie Orage Vent Vagues Feu Neige Soleil Nuages Brouillard Arc-en-ciel',
+ 'Lluvia Tormenta Viento Olas Fuego Nieve Sol Nubes Niebla Arcoíris'],
+home:['Bruits de la maison','Sonidos de casa','Sonnette Téléphone Réveil Robinet Douche Clés Ciseaux Toilettes Micro-ondes Porte',
+ 'Timbre Teléfono Despertador Grifo Ducha Llaves Tijeras Inodoro Microondas Puerta'],
+human:['Bruits humains','Sonidos humanos','Rire Pleurer Éternuer Tousser Siffler Bâiller Applaudir Chanter Dormir Parler',
+ 'Reír Llorar Estornudar Toser Silbar Bostezar Aplaudir Cantar Dormir Hablar'],
+birds:['Oiseaux','Pájaros','Canard Hibou Corbeau Pigeon Coq Perroquet Flamant_rose Manchot Aigle Paon Cygne',
+ 'Pato Búho Cuervo Paloma Gallo Loro Flamenco Pingüino Águila Pavo_real Cisne'],
+letters:['Lettres','Letras'],
+initial:['Premières lettres','Primeras letras','Ballon Chat Souris Poisson Soleil Arbre Chien Pomme Rose Chaussette Stylo Porte Lampe Nez Table',
+ 'Balón Gato Ratón Pez Sol Árbol Perro Manzana Rosa Calcetín Bolígrafo Puerta Lámpara Nariz Mesa'],
+food:['Fruits et légumes','Frutas y verduras','Pomme Banane Carotte Concombre Poire Raisin Fraise Tomate Brocoli Maïs Pastèque Ananas Orange Cerise',
+ 'Manzana Plátano Zanahoria Pepino Pera Uvas Fresa Tomate Brócoli Maíz Sandía Piña Naranja Cereza'],
+body:['Le corps','El cuerpo','Yeux Oreille Nez Bouche Main Pied Bras Jambe Dent Langue Doigt Tête',
+ 'Ojos Oreja Nariz Boca Mano Pie Brazo Pierna Diente Lengua Dedo Cabeza'],
+emotions:['Émotions','Emociones','Content Fâché Triste Effrayé Surpris Fatigué Timide Fier Confus Amoureux',
+ 'Contento Enfadado Triste Asustado Sorprendido Cansado Tímido Orgulloso Confundido Enamorado'],
+jobs:['Métiers','Profesiones','Médecin Boulanger Policier Pompier Maître Fermier Maçon Pilote Artiste Astronaute Scientifique Chanteuse',
+ 'Doctora Panadero Policía Bombero Maestro Granjero Albañil Piloto Artista Astronauta Científico Cantante'],
+verbs:['Verbes','Verbos','Courir Sauter Dormir Nager Faire_du_vélo Lire Écrire Danser Manger Boire Peindre Chanter',
+ 'Correr Saltar Dormir Nadar Montar_en_bici Leer Escribir Bailar Comer Beber Pintar Cantar'],
+numbers20:['Nombres jusqu’à 20','Números hasta 20'],
+arithmetic:['Additions et soustractions','Sumas y restas'],
+quantity:['Quantités','Cantidades'],
+time:['L’heure','La hora']};
+const numsFR='un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize dix-sept dix-huit dix-neuf vingt'.split(' ');
+const numsES='uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte'.split(' ');
+const telwoord=(i,n)=>[numsFR[n],numsES[n]];
+const regels={numbers:telwoord,numbers20:telwoord,letters:i=>[i.nl,i.nl],
+arithmetic:i=>[i.en.replace('minus','moins'),i.en.replace('plus','más').replace('minus','menos')],
+quantity:(i,n)=>n?[numsFR[n]+' pommes',numsES[n]+' manzanas']:['une pomme','una manzana'],
+time:(i,n)=>n?[(n+1)+' heures','Las '+(n+1)]:['1 heure','La 1']};
+for(const c of categories){
+const [fr,es,wFR,wES]=frEs[c.id]||[c.nl,c.nl];c.fr=fr;c.es=es;
+const f=wFR?.split(' '),e=wES?.split(' ');
+c.items.forEach((i,n)=>{[i.fr,i.es]=f?[f[n].replace(/_/g,' '),e[n].replace(/_/g,' ')]:regels[c.id]?regels[c.id](i,n):[i.nl,i.nl];});}
 // Beginning-letter answer is language-specific; use the first letter of spoken word.
-export function visualFor(cat,item,lang){return cat.id==='initial'?item[lang][0].toUpperCase():item.visual;}
+export function visualFor(cat,item,lang){return cat.id==='initial'?item[lang].normalize('NFD')[0].toUpperCase():item.visual;}
 export function answerFor(cat,item,lang){return cat.id==='rhyme'?item.answer:cat.id==='initial'?visualFor(cat,item,lang):cat.id==='arithmetic'?item.visual:cat.id==='time'||cat.id==='quantity'?item[lang]:item[lang];}
 
 // V3: geluiden die sterk op elkaar lijken komen nooit samen als antwoordkeuze in beeld.
 const lookalikes={
-animals:[['Hond','Wolf']],
-farm:[['Schaap','Geit'],['Kip','Kalkoen']],
+animals:[['Hond','Wolf'],['Kikker','Eend']],
+farm:[['Schaap','Geit'],['Kip','Kalkoen'],['Ezel','Eend']],
 wild:[['Leeuw','Tijger','Beer']],
 instruments:[['Gitaar','Banjo'],['Trompet','Saxofoon']],
 transport:[['Ambulance','Brandweerwagen'],['Auto','Vrachtwagen'],['Motor','Tractor','Boot'],['Vliegtuig','Helikopter']],
 weather:[['Wind','Golven']],
 home:[['Waterkraan','Douche','Toilet'],['Wekker','Magnetron']],
-birds:[['Uil','Duif'],['Kraai','Papegaai'],['Eend','Pinguïn']]};
+birds:[['Uil','Duif'],['Kraai','Papegaai'],['Eend','Pinguïn','Zwaan']]};
 export function soundsAlike(cat,a,b){return (lookalikes[cat.id]||[]).some(g=>g.includes(a.nl)&&g.includes(b.nl));}
