@@ -27,9 +27,9 @@ export const medaille = soort => {
 export const LOGO = '<svg class="logo" role="img" aria-label="X-Wall" viewBox="0 0 450.66 141.73" fill="currentColor"><g><g><path d="M132.82,34,82.33,35A4.61,4.61,0,0,1,79,27.11L104.73,1.35a4.61,4.61,0,0,1,6.53,0L136,26.08A4.61,4.61,0,0,1,132.82,34"/><path d="M106.52,70.87l-22-22L37,1.35a4.61,4.61,0,0,0-6.53,0L1.35,30.48a4.61,4.61,0,0,0,0,6.53l21,21a18.23,18.23,0,0,1,0,25.78l-21,21a4.61,4.61,0,0,0,0,6.53l29.12,29.13a4.61,4.61,0,0,0,6.53,0l33.86-33.86.08.08L88.81,88.73l-9.51,22.1a4.62,4.62,0,0,0,1,5.09l24.46,24.46a4.61,4.61,0,0,0,6.53,0l29.12-29.12a4.61,4.61,0,0,0,0-6.53Z"/><path d="M339.14,93.54H327l-5.54-13.61-3.7-9.07-9.15-24.18-9.32,24.18h17.27a.84.84,0,0,1,.78,1.16l-3,7.39a.84.84,0,0,1-.78.52H295.72l-5.37,13.61H278.51l5.92-13.6,3.95-9.07,16-36.78h9.16Z"/><polygon points="358.45 34.08 369.03 34.08 369.03 84.13 394.31 84.13 394.31 93.54 358.45 93.54 358.45 34.08"/><polygon points="414.8 34.08 425.38 34.08 425.38 84.13 450.66 84.13 450.66 93.54 414.8 93.54 414.8 34.08"/><polygon points="204.13 70.54 193.6 70.54 182.94 34.09 194.53 34.09 204.13 70.54"/><polygon points="266.25 34.09 248.87 93.54 238.62 93.54 224.68 48.95 224.51 48.95 210.57 93.54 200.33 93.54 196.25 79.61 205.29 79.61 205.99 77.56 205.99 77.55 208.25 70.87 208.27 70.87 219.3 34.09 230.22 34.09 241.04 70.87 245.09 70.87 254.99 34.09 266.25 34.09"/><path d="M183,70.54l-3.7,9.07H158.57a.84.84,0,0,1-.78-1.16l3-7.39a.84.84,0,0,1,.78-.52Z"/></g></g></svg>';
 
 // ---- foto's: files/v4_<naam>.webp. Een foto vervangen? Zet een bestand met dezelfde naam terug.
-export const SCENES = new Set('dokter douche lachen leraar lezen man meer mist onweer regen regenboog rennen slapen sneeuw wind'.split(' ')); // deze vullen het hele vak
-export const TOT_ONDER = new Set('astronaut bakker bouwer drinken eten fluiten_mond gapen hand hoesten hoofd huilen klappen kunstenaar niezen piloot politieagent praten schrijven vinger wetenschapper zingen'.split(' ')); // onderaan afgesneden: staan op de rand van het vak
-const ANDERS = { 'pinguïn': 'pinguin', 'maïs': 'mais', 'fluiten': 'fluiten_mond', 'zangeres': 'zanger' };
+export const SCENES = new Set('badmeester berg buik buschauffeur dierenarts elleboog fluisteren hagel kapper knie metro nek roepen rug slager storm strand tandarts tanden_poetsen verkoper dokter douche lachen leraar lezen man meer mist onweer regen regenboog rennen slapen sneeuw wind'.split(' ')); // deze vullen het hele vak
+export const TOT_ONDER = new Set('clown haar kin kok tekenen zwaaien astronaut bakker bouwer drinken eten fluiten_mond gapen hand hoesten hoofd huilen klappen kunstenaar niezen piloot politieagent praten schrijven vinger wetenschapper zingen'.split(' ')); // onderaan afgesneden: staan op de rand van het vak
+const ANDERS = { 'pinguïn': 'pinguin', 'maïs': 'mais', 'fluiten': 'fluiten_mond', 'zangeres': 'zanger', 'föhn': 'fohn', 'skiën': 'skien', 'tanden poetsen': 'tanden_poetsen' };
 const FOTO_THEMAS = new Set('animals farm wild instruments transport weather home human birds rhyme food body emotions jobs verbs'.split(' '));
 export function fotoVan(cat, item) {
  if (cat.id === 'quantity') return 'appel';
@@ -43,15 +43,17 @@ export const bestand = naam => 'v4_' + naam + '.webp';
 const VORMEN = {
  Vierkant: '<rect x="14" y="14" width="72" height="72" rx="3"/>', Driehoek: '<path d="M50 12L92 86H8z"/>', Cirkel: '<circle cx="50" cy="50" r="39"/>',
  Ster: '<path d="M50 7l12.500 28.500 31 3.200-23.200 20.700 6.600 30.400L50 74.200 23.100 89.800l6.600-30.400L6.500 38.700l31-3.200z"/>', Zeshoek: '<path d="M50 9l36 20.500v41L50 91 14 70.500v-41z"/>',
- Ovaal: '<ellipse cx="50" cy="50" rx="44" ry="27"/>', Rechthoek: '<rect x="6" y="27" width="88" height="46" rx="3"/>', Kruis: '<path d="M36 10h28v26h26v28H64v26H36V64H10V36h26z"/>'
+ Ovaal: '<ellipse cx="50" cy="50" rx="44" ry="27"/>', Rechthoek: '<rect x="6" y="27" width="88" height="46" rx="3"/>', Kruis: '<path d="M36 10h28v26h26v28H64v26H36V64H10V36h26z"/>',
+ Hart: '<path d="M50 88C18 66 8 50 8 34C8 20 18 11 30 11C39 11 46 16 50 24C54 16 61 11 70 11C82 11 92 20 92 34C92 50 82 66 50 88z"/>', Ruit: '<path d="M50 6L84 50 50 94 16 50z"/>',
+ Pijl: '<path d="M8 38H54V16L92 50 54 84V62H8z"/>', Vijfhoek: '<path d="M50 9L91 39 75.500 87H24.500L9 39z"/>', 'Halve cirkel': '<path d="M8 70A42 42 0 0 1 92 70z"/>'
 };
 export const vorm = naam => '<svg class="tekening" viewBox="0 0 100 100" aria-hidden="true" fill="currentColor">' + VORMEN[naam] + '</svg>';
 export function klok(uur) {
  const p = (h, r) => [50 + r * Math.sin(h * Math.PI / 6), 50 - r * Math.cos(h * Math.PI / 6)].map(x => x.toFixed(1));
  let s = '<svg class="tekening" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#14213D"/><circle cx="50" cy="50" r="41" fill="#fff"/>';
  for (let h = 1; h <= 12; h++) { const [x, y] = p(h, 32); s += '<text x="' + x + '" y="' + (+y + 3.6) + '" font-size="10.500" font-weight="700" text-anchor="middle" fill="#14213D">' + h + '</text>'; }
- const [a, b] = p(uur, 17.500);
- return s + '<path d="M50 50V22" stroke="#14213D" stroke-width="3.400" stroke-linecap="round"/><path d="M50 50L' + a + ' ' + b + '" stroke="#F2583A" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="50" r="3.600" fill="#14213D"/></svg>';
+ const [a, b] = p(uur, 17.500); // bij een half uur wijst de grote wijzer naar de 6
+ return s + '<path d="M50 50V' + (uur % 1 ? 78 : 22) + '" stroke="#14213D" stroke-width="3.400" stroke-linecap="round"/><path d="M50 50L' + a + ' ' + b + '" stroke="#F2583A" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="50" r="3.600" fill="#14213D"/></svg>';
 }
 // Plaatje op de themakaart: een foto, of een tekening bij letters, cijfers, kleuren, vormen en tijd.
 export const KAART = {

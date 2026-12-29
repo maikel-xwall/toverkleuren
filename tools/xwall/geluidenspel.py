@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Makes the web version of the X-Wall game Geluidenspel from its Construct project (.c3p).
 
-  python3 tools/xwall/geluidenspel.py "GeluidenSpel V5.c3p"
+  python3 tools/xwall/geluidenspel.py "GeluidenSpel V6.c3p"
 
 Writes public/spel/geluidenspel/: the game's own scripts (unchanged copies), its sound lists, pictures and
 letters, the tile and the sounds as mp3 in .bin packs: fx (sound effects), muziek, and one pack of voices per language.
