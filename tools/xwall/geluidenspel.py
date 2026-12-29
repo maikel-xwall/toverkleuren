@@ -1,24 +1,26 @@
 #!/usr/bin/env python3
 """Makes the web version of the X-Wall game Geluidenspel from its Construct project (.c3p).
 
-  python3 tools/xwall/geluidenspel.py "GeluidenSpel V4.c3p"
+  python3 tools/xwall/geluidenspel.py "GeluidenSpel V5.c3p"
 
 Writes public/spel/geluidenspel/: the game's own scripts (unchanged copies), its sound lists, pictures and
 letters, the tile and the sounds as mp3 in .bin packs: fx (sound effects), muziek, and one pack of voices per language.
 index.html and web.js there are written by hand: they stand in for Construct. Needs ffmpeg and Pillow.
+The packs carry a checksum in their name (pakken.json has the list), so a phone never mixes an old pack with a new game.
 A pack: 4 bytes length (little endian), JSON {name: [start, size]}, then the mp3 files.
 """
-import base64, io, json, struct, subprocess, sys, zipfile
+import base64, hashlib, io, json, struct, subprocess, sys, zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from PIL import Image
 
+TALEN = ('nl', 'en', 'de', 'fr', 'es')
 UIT = Path(__file__).resolve().parents[2] / 'public/spel/geluidenspel'
 
 
 def pak(naam):
     if naam.startswith('v2_music'): return 'muziek'
-    for taal in ('nl', 'en', 'de'):
+    for taal in TALEN:
         if naam.startswith(f'v3_{taal}_'): return taal
     return 'fx'
 
@@ -54,13 +56,17 @@ def main(bron):
     (UIT / 'beelden.json').write_text(json.dumps([n for n in beelden if n.endswith('.webp')], separators=(',', ':')))
     klanken = sorted(n[6:] for n in zf.namelist() if n.startswith('files/') and n.endswith('.webm'))
     with ThreadPoolExecutor() as p: data = dict(zip(klanken, p.map(lambda n: mp3(n, lees('files/' + n)), klanken)))
-    for naam in ('fx', 'muziek', 'nl', 'en', 'de'):
+    pakken = {}
+    for naam in ('fx', 'muziek', *TALEN):
         lijst, blok = {}, b''
         for n in klanken:
             if pak(n) == naam: lijst[n] = [len(blok), len(data[n])]; blok += data[n]
         kop = json.dumps(lijst, separators=(',', ':')).encode()
-        (UIT / f'{naam}.bin').write_bytes(struct.pack('<I', len(kop)) + kop + blok)
+        alles = struct.pack('<I', len(kop)) + kop + blok
+        pakken[naam] = f'{naam}_{hashlib.sha256(alles).hexdigest()[:8]}.bin'
+        (UIT / pakken[naam]).write_bytes(alles)
         print(naam, len(lijst), 'klanken', (len(blok) + len(kop)) // 1024, 'kB')
+    (UIT / 'pakken.json').write_text(json.dumps(pakken, separators=(',', ':')))
     tegel(lees)
 
 

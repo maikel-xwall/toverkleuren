@@ -8,9 +8,11 @@ const meld = xwall => parent.postMessage({ xwall }, location.origin);
 
 /* ---------- sound packs ---------- */
 const pakken = {};
-const pakVan = n => n.startsWith('v2_music') ? 'muziek' : /^v3_(nl|en|de)_/.exec(n)?.[1] ?? 'fx';
+const bestanden = fetch('pakken.json').then(r => r.json()); // {pack: file name}
+bestanden.catch(() => {});
+const pakVan = n => n.startsWith('v2_music') ? 'muziek' : /^v3_([a-z]{2})_/.exec(n)?.[1] ?? 'fx';
 const pak = naam => pakken[naam] ??= (async () => {
-  const r = await fetch(naam + '.bin');
+  const r = await fetch((await bestanden)[naam]);
   if (!r.ok) throw Error(naam + ' ' + r.status);
   const b = await r.arrayBuffer(), kop = new DataView(b).getUint32(0, true);
   return { lijst: JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, kop))), b, start: 4 + kop };
@@ -103,8 +105,11 @@ void pak('fx').catch(() => {}); void pak('nl').catch(() => {});
 setTimeout(async () => {
   try {
     await navigator.serviceWorker?.ready;
-    const rij = ['fx.bin', 'nl.bin', 'muziek.bin', ...await fetch('beelden.json').then(r => r.json())];
+    const nu = await bestanden, rij = [nu.fx, nu.nl, nu.muziek, ...await fetch('beelden.json').then(r => r.json())];
     await Promise.all([0, 1, 2, 3].map(async () => { for (let n; (n = rij.shift());) if (!await caches.match(new URL(n, location.href).href)) await fetch(n); }));
+    // packs of an earlier version are no longer needed
+    const kast = await caches.open('geluidenspel'), houd = new Set(Object.values(nu));
+    for (const q of await kast.keys()) if (q.url.endsWith('.bin') && !houd.has(q.url.split('/').pop())) await kast.delete(q);
   } catch { /* no internet: what has been seen before is there */ }
 }, 4000);
 if (wil.has("test")) window.spel = spel;
