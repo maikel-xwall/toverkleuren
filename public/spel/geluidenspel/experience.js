@@ -1,4 +1,4 @@
-// Geluidenspel V5: titel > instellingen > thema > spel > uitslag.
+// Geluidenspel V6: titel > instellingen > thema > spel > uitslag.
 // Alle schermen worden als één laag boven het Construct-canvas getekend; de layouts bepalen welk scherm in beeld is.
 import { categories, visualFor, answerFor, soundsAlike } from './content.js';
 import { VoicePlayer } from './voice.js';
@@ -96,7 +96,7 @@ const css = maat(`
 #xw-sound-v2 .answer .beeld{position:absolute;inset:16px;display:flex;align-items:center;justify-content:center}
 #xw-sound-v2 .answer .beeld img{width:100%;height:100%;object-fit:contain}
 #xw-sound-v2 .answer .beeld.onder{bottom:0}#xw-sound-v2 .answer .beeld.onder img{object-position:bottom}
-#xw-sound-v2 .answer .beeld.vol{inset:0}#xw-sound-v2 .answer .beeld.vol img{object-fit:cover}
+#xw-sound-v2 .answer .beeld.vol{inset:0}#xw-sound-v2 .answer .beeld.vol img{object-fit:cover;object-position:50% 18%}
 #xw-sound-v2 .answer .beeld b{font-weight:900;line-height:1;letter-spacing:-.03em}
 #xw-sound-v2 .answer .beeld .tekening{width:88%;height:88%}
 #xw-sound-v2 .answer .beeld .appels{display:grid;justify-content:center;align-content:center;gap:6px}
@@ -117,14 +117,15 @@ const css = maat(`
 #xw-sound-v2 .succes{position:absolute;left:30px;right:30px;top:124px;bottom:30px;border-radius:26px;background:#2C9C5E;border:12px solid #fff;color:#fff;overflow:hidden;animation:xwpop .25s both}
 #xw-sound-v2 .succes .beeld{position:absolute;left:36px;right:36px;top:30px;bottom:236px;display:flex;align-items:center;justify-content:center;color:#fff}
 #xw-sound-v2 .succes .beeld img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
-#xw-sound-v2 .succes .beeld.vol{left:0;right:0;top:0}#xw-sound-v2 .succes .beeld.vol img{object-fit:cover}
+#xw-sound-v2 .succes .beeld.vol{left:0;right:0;top:0}#xw-sound-v2 .succes .beeld.vol img{object-fit:cover;object-position:50% 18%}
+#xw-sound-v2 .succes .beeld.onder img{object-position:bottom}
 #xw-sound-v2 .succes .beeld .tekening{width:80%;height:80%}
 #xw-sound-v2 .succes .beeld b{font-weight:900;line-height:1}
 #xw-sound-v2 .succes .beeld .appels{display:grid;justify-content:center;align-content:center;gap:10px}
 #xw-sound-v2 .succes .beeld.kleur{border-radius:18px;border:8px solid #fff}
 #xw-sound-v2 .succes .woord{position:absolute;left:12px;right:12px;bottom:118px;height:104px;display:flex;align-items:center;justify-content:center;font-weight:900;letter-spacing:-1px;line-height:1;text-align:center;text-wrap:balance}
-#xw-sound-v2 .succes .onder{position:absolute;left:12px;right:12px;bottom:26px;height:80px;display:flex;align-items:center;justify-content:center;gap:16px;font-size:44px;white-space:nowrap}
-#xw-sound-v2 .succes .onder .ic{width:64px;height:64px}
+#xw-sound-v2 .succes div.onder{position:absolute;left:12px;right:12px;bottom:26px;height:80px;display:flex;align-items:center;justify-content:center;gap:16px;font-size:44px;white-space:nowrap}
+#xw-sound-v2 .succes div.onder .ic{width:64px;height:64px}
 #xw-sound-v2 .feedback{position:absolute;left:24px;right:150px;top:20px;height:88px;padding:0 14px;z-index:4;pointer-events:none;border-radius:44px;background:#14213D;color:#fff;line-height:1.05;text-align:center;text-wrap:balance;display:none;align-items:center;justify-content:center}
 #xw-sound-v2 .feedback.zie{display:flex;animation:xwpop .2s both}
 #xw-sound-v2 .pointfloat{position:absolute;z-index:6;pointer-events:none;color:#fff;background:#14213D;border-radius:40px;padding:10px 26px;font-size:52px;font-weight:900;translate:-50% -50%;animation:xwpunten 1s ease-out forwards}
@@ -376,9 +377,10 @@ export class Experience {
   const p = this.roundPlayers[i], info = this.stats[i], B = 1920 / this.cfg.players - 60; let inhoud;
   if (p.finished) {
    const woord = this.cfg.words ? answerFor(this.cat, this.current, this.cfg.lang) : '', b = Math.min(B, 1000);
+   const lof = (info.streak >= 3 ? info.streak + ' × ' : '') + this.t('correct');
    let letter = Math.min(96, (b - 60) / Math.max(1, woord.length) * 1.55);
    if (letter < 50 && woord.includes(' ')) letter = Math.min(50, (b - 60) / Math.max(...woord.split(' ').map(w => w.length)) * 1.4); // smalle baan: over twee regels
-   inhoud = '<div class="succes" style="' + (B > b ? 'left:' + cqw((B + 60 - b) / 2) + ';right:' + cqw((B + 60 - b) / 2) : '') + '">' + this.beeld(this.current, b - 96, 480) + '<div class="woord" style="font-size:' + cqw(letter) + '">' + h(woord) + '</div><div class="onder">' + ICOON.goed + '<span>' + (info.streak >= 3 ? info.streak + ' × ' + h(this.t('correct')) : h(this.t('correct'))) + '</span></div></div>';
+   inhoud = '<div class="succes" style="' + (B > b ? 'left:' + cqw((B + 60 - b) / 2) + ';right:' + cqw((B + 60 - b) / 2) : '') + '">' + this.beeld(this.current, b - 96, 480) + '<div class="woord" style="font-size:' + cqw(letter) + '">' + h(woord) + '</div><div class="onder" style="font-size:' + cqw(Math.min(44, (b - 140) / lof.length * 1.75)) + '">' + ICOON.goed + '<span>' + h(lof) + '</span></div></div>';
   } else if (this.phase === 'listen' || !p.options) {
    inhoud = '<div class="tussen" style="font-size:' + cqw(this.cfg.players > 2 ? 52 : 76) + '"><span class="staafjes">' + [.0, .28, .12, .4, .2].map(d => '<i style="animation-delay:-' + d + 's"></i>').join('') + '</span>' + h(this.t('listen')) + '</div>';
   } else {
