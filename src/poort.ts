@@ -39,6 +39,7 @@ function vraagCode() {
   const beeld = Object.assign(maak('img', 'poort-beeld'), { src: 'icons/icon-192.png', alt: '' });
   const veld = Object.assign(maak('input', 'poort-veld'), { type: 'text', autocomplete: 'off', autocapitalize: 'none', spellcheck: false, enterKeyHint: 'go', placeholder: 'Code', maxLength: 60 });
   veld.setAttribute('aria-label', 'Code');
+  if (slot.cijfers) veld.inputMode = 'numeric';
   const melding = maak('p', 'poort-melding'), knop = maak('button', 'poort-knop', 'Openen');
   melding.setAttribute('role', 'alert');
   kaart.append(beeld, maak('h1', '', "Mila's Speelparadijs"), maak('p', '', 'Vul de code in om binnen te komen.'), veld, melding, knop);
