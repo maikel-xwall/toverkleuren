@@ -32,6 +32,19 @@ function open() {
 
 const maak = <K extends keyof HTMLElementTagNameMap>(soort: K, klas: string, inhoud = '') => { const e = document.createElement(soort); e.className = klas; e.textContent = inhoud; return e; };
 
+// A device that was here before first shows the version it kept, which may still know another code. As soon as the new version
+// has arrived the door reloads; the code that was just typed is tried again by itself.
+const PROBEER = 'speelparadijs:poort-probeer';
+const onthoud = (s: string) => { try { sessionStorage.setItem(PROBEER, s); } catch { /* then it is typed again */ } };
+const typte = () => { try { const s = sessionStorage.getItem(PROBEER); sessionStorage.removeItem(PROBEER); return s ?? ''; } catch { return ''; } };
+/** Is there a newer version of the site online than the one that is on screen? */
+async function nieuwer() {
+  try {
+    const html = await (await fetch(`index.html?${Date.now()}`, { cache: 'no-store' })).text(), hier = document.querySelector<HTMLScriptElement>('script[type=module][src]')?.src.split('/').pop();
+    return !!hier && html.includes('<script') && !html.includes(hier);
+  } catch { return false; }
+}
+
 function vraagCode() {
   vraagt = true;
   document.getElementById('splash')?.remove();
@@ -46,15 +59,23 @@ function vraagCode() {
   laag.append(kaart); document.body.append(laag); veld.focus();
   veld.addEventListener('input', () => { melding.textContent = ''; });
   let bezig = false;
+  navigator.serviceWorker?.addEventListener('controllerchange', () => { if (!vraagt || kaart.querySelector('h1')?.textContent === 'Gelukt!') return; onthoud(veld.value); location.reload(); });
+  const eerder = typte();
   kaart.addEventListener('submit', async e => {
     e.preventDefault(); if (bezig) return; if (!netjes(veld.value)) { melding.textContent = 'Vul eerst de code in.'; veld.focus(); return; }
     bezig = true; knop.disabled = true; knop.textContent = 'Even kijken…'; melding.textContent = '';
-    const s = await sleutelVan(veld.value).catch(() => null);
+    const s = await sleutelVan(veld.value).catch(() => null), goed = await past(s);
+    if (!goed && await nieuwer()) {                       // the kept version is old: fetch the new one, then this code is tried again
+      melding.textContent = 'De site wordt even bijgewerkt…'; onthoud(veld.value);
+      const r = await navigator.serviceWorker?.getRegistration(); void r?.update().catch(() => {});
+      setTimeout(() => location.reload(), r ? 20000 : 300); return;
+    }
     bezig = false; knop.disabled = false; knop.textContent = 'Openen';
-    if (!await past(s)) { melding.textContent = 'Deze code klopt niet. Probeer het nog eens.'; kaart.classList.remove('schud'); void kaart.offsetWidth; kaart.classList.add('schud'); veld.select(); return; }
+    if (!goed) { melding.textContent = 'Deze code klopt niet. Probeer het nog eens.'; kaart.classList.remove('schud'); void kaart.offsetWidth; kaart.classList.add('schud'); veld.select(); return; }
     bewaar(s!); void open();
     if (matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || (navigator as { standalone?: boolean }).standalone) { vraagt = false; laag.remove(); } else klaar(laag, kaart);
   });
+  if (eerder) { veld.value = eerder; kaart.requestSubmit(); }
 }
 
 /** The code was right: offer to install the app, or just play. */
