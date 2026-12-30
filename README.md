@@ -7,6 +7,13 @@ Speel online: https://maikel-xwall.github.io/toverkleuren/ — installeren op je
 
 6 thema's × 10 kleurplaten: Prinsessen, Jungle, Kinderboerderij, Huisdieren, Zee, Eenhoorns en feeën.
 
+## Code
+
+De site opent pas na het invullen van een code (`src/poort.ts`). In deze repository staat alleen een versleutelde controle (`src/poort.json`), nooit de code zelf.
+Een nieuwe code instellen: `node tools/poort.mjs "nieuwe code"`, daarna publiceren. Alle toestellen vragen er dan opnieuw om.
+
+De code houdt bezoekers tegen, maar is geen echte beveiliging: deze repository en de bestanden van de site zijn openbaar.
+
 ## Ontwikkelen
 
 ```bash

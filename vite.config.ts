@@ -1,5 +1,19 @@
-import { defineConfig } from 'vite';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+
+/** Belongs to src/poort.ts: no manifest before the code is filled in, and a game page that is opened by itself goes to the front door. */
+const poort = (): Plugin => ({
+  name: 'poort', apply: 'build', enforce: 'post',
+  transformIndexHtml: { order: 'post', handler: html => html.replace(/\s*<link rel="manifest"[^>]*>/, '') },
+  writeBundle(o) {
+    for (const spel of readdirSync(`${o.dir}/spel`)) {
+      const p = `${o.dir}/spel/${spel}/index.html`;
+      let html: string; try { html = readFileSync(p, 'utf8'); } catch { continue; }
+      writeFileSync(p, html.replace(/<head>/, `<head><meta name="robots" content="noindex"><script>try{if(top===self&&!localStorage.getItem('speelparadijs:poort'))location.replace('../../')}catch(e){}</script>`));
+    }
+  }
+});
 
 export default defineConfig({
   // Relatief pad: werkt op GitHub Pages (https://<gebruiker>.github.io/toverkleuren/) en lokaal.
@@ -53,6 +67,7 @@ export default defineConfig({
         navigateFallback: 'index.html',
         navigateFallbackDenylist: [/\/spel\//]
       }
-    })
+    }),
+    poort()
   ]
 });
