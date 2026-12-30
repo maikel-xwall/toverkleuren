@@ -2,6 +2,8 @@
 
 Adres: **https://maikel-xwall.github.io/toverkleuren/**
 
+De site vraagt eerst om een **code**. Pas daarna kun je spelen en de app installeren. Een toestel onthoudt de code. Op iPhone en iPad vul je hem na het installeren nog één keer in, omdat de app daar een eigen geheugen heeft.
+
 ## iPhone of iPad (Safari)
 
 1. Open **Safari** (het moet Safari zijn, niet Chrome of een andere browser).
