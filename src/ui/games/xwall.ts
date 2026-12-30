@@ -1,6 +1,7 @@
 // Games of the X-Wall (Construct projects) inside Mila's Speelparadijs: Fruit Crush, Whack a Mole and Geluidenspel.
 // Each runs as its own page (public/spel/<id>) in a frame: the first two on the small engine in public/spel/xwall/motor.js,
-// Geluidenspel on its own page code with web.js in place of Construct.
+// Geluidenspel on its own page code with web.js in place of Construct. The four Monkey Town games (Banana Bash, Candy Catch,
+// Color Splash, Jungle Rescue) run their Construct scripts on public/spel/monkeytown/motor.js.
 import './xwall.css';
 import type { Veld } from '../spellen';
 import { h } from '../dom';

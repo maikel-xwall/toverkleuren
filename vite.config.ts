@@ -44,6 +44,11 @@ export default defineConfig({
           urlPattern: /\/spel\/geluidenspel\/\w+\.(bin|webp)$/,
           handler: 'StaleWhileRevalidate',
           options: { cacheName: 'geluidenspel', cacheableResponse: { statuses: [200] } }
+        }, {
+          // Monkey Town games: pictures and sounds per game (4 to 6 MB), kept from the first time on; a new version has a new name
+          urlPattern: /\/spel\/(bananabash|candycatch|colorsplash|junglerescue)\/\w+\.bin$/,
+          handler: 'CacheFirst',
+          options: { cacheName: 'monkeytown', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 8 } }
         }],
         navigateFallback: 'index.html',
         navigateFallbackDenylist: [/\/spel\//]
