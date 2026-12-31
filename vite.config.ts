@@ -47,7 +47,7 @@ export default defineConfig({
         clientsClaim: true,
         globPatterns: ['**/*.{js,css,html,svg,png,webp,mp3,m4a,ogg,wav,woff2,json}'],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
-        globIgnores: ['splash/**', 'spel/geluidenspel/*.webp'],
+        globIgnores: ['splash/**', 'spel/geluidenspel/*.webp', 'spel/tijdrace/Build/**', 'spel/tijdrace/mp/**'],
         // Raak het plaatje: each theme (3 to 4 MB) is fetched when it is chosen, and kept for offline use from then on
         runtimeCaching: [{
           urlPattern: /\/spel\/raakhetplaatje\/\w+\.bin$/,
@@ -63,6 +63,11 @@ export default defineConfig({
           urlPattern: /\/spel\/(bananabash|candycatch|colorsplash|junglerescue)\/\w+\.bin$/,
           handler: 'CacheFirst',
           options: { cacheName: 'monkeytown', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 8 } }
+        }, {
+          // Tijdrace: the Unity build and the pose reader are big, so they are kept from the first time on; a new build has new names
+          urlPattern: /\/spel\/tijdrace\/(Build|mp)\//,
+          handler: 'CacheFirst',
+          options: { cacheName: 'tijdrace', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 12 } }
         }],
         navigateFallback: 'index.html',
         navigateFallbackDenylist: [/\/spel\//]

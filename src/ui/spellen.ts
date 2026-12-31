@@ -51,7 +51,8 @@ export const SPELLEN: SpelInfo[] = [
   { id: 'bananabash', naam: 'Banana Bash', kleur: '#fff0b3', start: xwallSpel('bananabash', 'Banana Bash') },
   { id: 'candycatch', naam: 'Candy Catch', kleur: '#ffdcea', start: xwallSpel('candycatch', 'Candy Catch') },
   { id: 'colorsplash', naam: 'Color Splash', kleur: '#e9e0ff', start: xwallSpel('colorsplash', 'Color Splash') },
-  { id: 'junglerescue', naam: 'Jungle Rescue', kleur: '#d2f0c8', start: xwallSpel('junglerescue', 'Jungle Rescue') }
+  { id: 'junglerescue', naam: 'Jungle Rescue', kleur: '#d2f0c8', start: xwallSpel('junglerescue', 'Jungle Rescue') },
+  { id: 'tijdrace', naam: 'Tijdrace', kleur: '#dcebc8', start: xwallSpel('tijdrace', 'Tijdrace') }
 ];
 /** The living worlds (sandbox scenes to explore): sub-menu #/levend. */
 export const WERELDEN: SpelInfo[] = [

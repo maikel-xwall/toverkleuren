@@ -6,6 +6,7 @@
 .xwall.candycatch { background: #7cc4ee; }
 .xwall.colorsplash { background: #dff0c0; }
 .xwall.junglerescue { background: #4aa8c8; }
+.xwall.tijdrace { background: #26352e; }
 .xwall iframe { position: absolute; border: 0; left: 0; top: 0; width: 100%; height: 100%; display: block; }
 /* phone held upright: the game is turned a quarter, so it stays big */
 @media (orientation: portrait) { .xwall iframe { width: 100vh; width: 100dvh; height: 100vw; transform-origin: 0 0; transform: translateX(100vw) rotate(90deg); } }
