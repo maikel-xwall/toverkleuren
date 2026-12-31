@@ -53,7 +53,8 @@ export const SPELLEN: SpelInfo[] = [
   { id: 'colorsplash', naam: 'Color Splash', kleur: '#e9e0ff', start: xwallSpel('colorsplash', 'Color Splash') },
   { id: 'junglerescue', naam: 'Jungle Rescue', kleur: '#d2f0c8', start: xwallSpel('junglerescue', 'Jungle Rescue') },
   { id: 'tijdrace', naam: 'Tijdrace', kleur: '#dcebc8', start: xwallSpel('tijdrace', 'Tijdrace') },
-  { id: 'gianttrouble', naam: 'Giant Trouble', kleur: '#cfd8f5', start: xwallSpel('gianttrouble', 'Giant Trouble') }
+  { id: 'gianttrouble', naam: 'Giant Trouble', kleur: '#cfd8f5', start: xwallSpel('gianttrouble', 'Giant Trouble') },
+  { id: 'spacebounce', naam: 'Space Bounce', kleur: '#d9dcff', start: xwallSpel('spacebounce', 'Space Bounce') }
 ];
 /** The living worlds (sandbox scenes to explore): sub-menu #/levend. */
 export const WERELDEN: SpelInfo[] = [
