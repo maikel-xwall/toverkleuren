@@ -14,5 +14,7 @@
 @media (orientation: portrait) { .xwall iframe { width: 100vh; width: 100dvh; height: 100vw; transform-origin: 0 0; transform: translateX(100vw) rotate(90deg); } }
 /* not for Giant Trouble: for the camera the phone must really lie on its side, the page itself asks for that */
 @media (orientation: portrait) { .xwall.gianttrouble iframe { width: 100%; height: 100%; transform: none; } }
+/* Tijdrace has its own layout for a phone held upright */
+@media (orientation: portrait) { .xwall.tijdrace iframe { width: 100%; height: 100%; transform: none; } }
 .xwall-terug { position: absolute; left: calc(16px + var(--safe-l)); top: calc(12px + var(--safe-t)); z-index: 1; }
 @media (orientation: portrait) { .xwall-terug { left: auto; right: calc(12px + var(--safe-r)); } }
