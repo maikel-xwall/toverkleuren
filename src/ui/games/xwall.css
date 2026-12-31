@@ -7,8 +7,11 @@
 .xwall.colorsplash { background: #dff0c0; }
 .xwall.junglerescue { background: #4aa8c8; }
 .xwall.tijdrace { background: #26352e; }
+.xwall.gianttrouble { background: #1b2748; }
 .xwall iframe { position: absolute; border: 0; left: 0; top: 0; width: 100%; height: 100%; display: block; }
 /* phone held upright: the game is turned a quarter, so it stays big */
 @media (orientation: portrait) { .xwall iframe { width: 100vh; width: 100dvh; height: 100vw; transform-origin: 0 0; transform: translateX(100vw) rotate(90deg); } }
+/* not for Giant Trouble: for the camera the phone must really lie on its side, the page itself asks for that */
+@media (orientation: portrait) { .xwall.gianttrouble iframe { width: 100%; height: 100%; transform: none; } }
 .xwall-terug { position: absolute; left: calc(16px + var(--safe-l)); top: calc(12px + var(--safe-t)); z-index: 1; }
 @media (orientation: portrait) { .xwall-terug { left: auto; right: calc(12px + var(--safe-r)); } }

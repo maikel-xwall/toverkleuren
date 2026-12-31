@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><title>Giant Trouble</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{margin:0;height:100%;background:#1b2748;overflow:hidden;overscroll-behavior:none;font-family:system-ui,sans-serif;color:#fff1d6;-webkit-user-select:none;user-select:none}
+canvas{position:absolute;left:0;top:0;touch-action:none;display:block;-webkit-touch-callout:none;outline:0}
+.laag{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(4vh,24px);padding:16px max(24px,8vw);box-sizing:border-box;text-align:center;background:#1b2748}
+.laag[hidden]{display:none}h1{margin:0;font-size:clamp(30px,10vh,68px);color:#ffe3a1}p{margin:0;font-size:clamp(15px,4.6vh,24px);line-height:1.35;max-width:32em}.zacht{opacity:.75;font-size:clamp(13px,3.6vh,18px)}
+button{font:inherit;font-weight:800;font-size:clamp(20px,6.5vh,34px);color:#fff;background:#d4581f;border:0;border-radius:14px;padding:.55em 1.3em}#goot{width:min(60vw,520px);height:14px;border-radius:7px;background:#ffffff2a;overflow:hidden}#balk{height:100%;width:0;background:#ffc861}
+#draai{z-index:3}#draai svg{width:90px;height:90px}
+</style></head>
+<body><canvas id="unity-canvas" tabindex="-1" aria-label="Giant Trouble"></canvas>
+<div class="laag" id="start"><h1>Giant Trouble</h1><p data-t="web_uitleg"></p><button id="ga" type="button" data-t="web_tik"></button><p class="zacht" data-t="web_prive"></p></div>
+<div class="laag" id="laden" hidden><div id="goot"><div id="balk"></div></div><p id="melding"></p></div>
+<div class="laag" id="draai" hidden><svg viewBox="0 0 90 90" fill="none" stroke="#ffc861" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="30" width="74" height="42" rx="7"/><path d="M28 18a26 26 0 0 1 34 0m0-11v11H51"/></svg><p data-t="web_draai"></p></div>
+<script src="camera.js"></script><script src="spel.js"></script></body></html>

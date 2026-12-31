@@ -47,7 +47,7 @@ export default defineConfig({
         clientsClaim: true,
         globPatterns: ['**/*.{js,css,html,svg,png,webp,mp3,m4a,ogg,wav,woff2,json}'],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
-        globIgnores: ['splash/**', 'spel/geluidenspel/*.webp', 'spel/tijdrace/Build/**', 'spel/tijdrace/mp/**'],
+        globIgnores: ['splash/**', 'spel/geluidenspel/*.webp', 'spel/tijdrace/Build/**', 'spel/tijdrace/mp/**', 'spel/gianttrouble/Build/**', 'spel/gianttrouble/pose/**'],
         // Raak het plaatje: each theme (3 to 4 MB) is fetched when it is chosen, and kept for offline use from then on
         runtimeCaching: [{
           urlPattern: /\/spel\/raakhetplaatje\/\w+\.bin$/,
@@ -68,6 +68,15 @@ export default defineConfig({
           urlPattern: /\/spel\/tijdrace\/(Build|mp)\//,
           handler: 'CacheFirst',
           options: { cacheName: 'tijdrace', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 12 } }
+        }, {
+          // Giant Trouble: in the same way
+          urlPattern: /\/spel\/gianttrouble\/(Build|pose)\//,
+          handler: 'CacheFirst',
+          options: { cacheName: 'gianttrouble', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 12 } }
+        }, {
+          urlPattern: /\/spel\/gianttrouble\/.+\.xml$/,
+          handler: 'StaleWhileRevalidate',
+          options: { cacheName: 'gianttrouble-tekst', cacheableResponse: { statuses: [200] } }
         }],
         navigateFallback: 'index.html',
         navigateFallbackDenylist: [/\/spel\//]
