@@ -2,7 +2,7 @@
 // Each runs as its own page (public/spel/<id>) in a frame: the first two on the small engine in public/spel/xwall/motor.js,
 // Geluidenspel on its own page code with web.js in place of Construct. The four Monkey Town games (Banana Bash, Candy Catch,
 // Color Splash, Jungle Rescue) run their Construct scripts on public/spel/monkeytown/motor.js.
-// Tijdrace, Giant Trouble and Space Bounce are Unity web builds that read body movement with the camera of the device; the pictures never leave the device.
+// Tijdrace, Giant Trouble, Space Bounce and Zone Quiz are Unity web builds that read body movement with the camera of the device; the pictures never leave the device.
 import './xwall.css';
 import type { Veld } from '../spellen';
 import { h } from '../dom';
@@ -13,7 +13,7 @@ import { settings } from '../../store/save';
 
 export const xwallSpel = (id: string, naam: string) => (v: Veld) => {
   const s = settings.get();
-  const frame = h('iframe', { title: naam, allow: id === 'tijdrace' || id === 'gianttrouble' || id === 'spacebounce' ? 'autoplay; camera; fullscreen; screen-wake-lock' : 'autoplay', src: `spel/${id}/index.html#geluid=${s.geluid ? 1 : 0}&stem=${s.verhaal ? 1 : 0}` });
+  const frame = h('iframe', { title: naam, allow: id === 'tijdrace' || id === 'gianttrouble' || id === 'spacebounce' || id === 'zonequiz' ? 'autoplay; camera; fullscreen; screen-wake-lock' : 'autoplay', src: `spel/${id}/index.html#geluid=${s.geluid ? 1 : 0}&stem=${s.verhaal ? 1 : 0}` });
   const terug = h('button', { class: 'btn rond xwall-terug', type: 'button', 'aria-label': 'Terug', html: icons.back });
   terug.addEventListener('click', () => navigate('#/spelletjes'));
   v.el.append(h('div', { class: `xwall ${id}` }, frame, terug));
