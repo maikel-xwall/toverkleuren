@@ -1,5 +1,5 @@
 // The looks of the cat: fur (thin layers on top of each other, each with fewer hairs), knitted jumper, eyes.
-import { CanvasTexture, Color, DataTexture, InstancedBufferGeometry, LinearFilter, LinearMipmapLinearFilter, MeshStandardMaterial, RedFormat, RepeatWrapping, ShaderMaterial, SRGBColorSpace, Vector3, type BufferGeometry, type Texture } from 'three';
+import { CanvasTexture, Color, DataTexture, InstancedBufferGeometry, LinearFilter, LinearMipmapLinearFilter, MeshStandardMaterial, RedFormat, RepeatWrapping, ShaderMaterial, SRGBColorSpace, Vector3, Vector4, type BufferGeometry, type Texture } from 'three';
 
 /** Height of the hairs, seen from above; repeats in all directions. */
 function haren(): DataTexture {
@@ -20,17 +20,17 @@ export const ZON = new Vector3(-0.5, 0.72, 0.62).normalize();
 
 export function vacht() {
   return new ShaderMaterial({
-    uniforms: { uHaar: { value: haren() }, uLagen: { value: 16 }, uWind: { value: new Vector3() }, uZon: { value: ZON }, uTijd: { value: 0 } },
+    uniforms: { uHaar: { value: haren() }, uLagen: { value: 16 }, uWind: { value: new Vector3() }, uZon: { value: ZON }, uTijd: { value: 0 }, uPlek: { value: Array.from({ length: 5 }, () => new Vector4(0, -9, 0, 0.05)) }, uRood: { value: [0, 0, 0, 0, 0] }, uBleek: { value: 0 }, uGlans: { value: 0 } },
     vertexShader: /* glsl */`
-      attribute vec3 aKleur, aKam; attribute float aVacht, aSchaduw; attribute float aLaag;
+      attribute vec3 aKleur, aKam; attribute float aVacht, aSchaduw; attribute float aLaag, aKlit;
       uniform float uLagen, uTijd; uniform vec3 uWind;
-      varying vec3 vRust, vRustN, vN, vK, vKleur, vOog; varying float vH, vAo, vLang, vY;
+      varying vec3 vRust, vRustN, vN, vK, vKleur, vOog; varying float vH, vAo, vLang, vKlit;
       #include <common>
       #include <morphtarget_pars_vertex>
       #include <skinning_pars_vertex>
       void main() {
         vH = aLaag / (uLagen - 1.);
-        vRust = position; vRustN = normal; vKleur = aKleur; vAo = aSchaduw; vLang = aVacht;
+        vRust = position; vRustN = normal; vKleur = aKleur; vAo = aSchaduw; vLang = aVacht; vKlit = aKlit;
         #include <beginnormal_vertex>
         #include <morphnormal_vertex>
         #include <skinbase_vertex>
@@ -46,13 +46,16 @@ export function vacht() {
         vec3 golf = vec3(sin(uTijd * 1.7 + position.y * 7.), 0., cos(uTijd * 1.3 + position.x * 8.)) * .05;
         // hairs bend over: the further out, the more along the surface
         transformed += aVacht * (N * (vH * (1. - .28 * vH)) + (kam * .62 + uWind + golf) * vH * vH);
-        vec4 w = modelMatrix * vec4(transformed, 1.); vY = w.y;
+        // tangled hair stands up in tufts, all ways
+        vec3 war = vec3(sin(dot(position, vec3(37., 21., 29.))), sin(dot(position, vec3(-23., 35., 17.)) + 2.), sin(dot(position, vec3(27., -33., 23.)) + 4.));
+        transformed += aVacht * aKlit * vH * (N * (.9 + .5 * war.y) + (war - N * dot(war, N)) * 1.9 - kam * .6 * vH);
+        vec4 w = modelMatrix * vec4(transformed, 1.);
         vN = normalize(mat3(modelMatrix) * N); vK = normalize(mat3(modelMatrix) * kam + vN * .55); vOog = cameraPosition - w.xyz;
         gl_Position = projectionMatrix * viewMatrix * w;
       }`,
     fragmentShader: /* glsl */`
-      uniform sampler2D uHaar; uniform vec3 uZon; uniform float uLagen;
-      varying vec3 vRust, vRustN, vN, vK, vKleur, vOog; varying float vH, vAo, vLang, vY;
+      uniform sampler2D uHaar; uniform vec3 uZon; uniform float uLagen, uBleek, uGlans, uRood[5]; uniform vec4 uPlek[5];
+      varying vec3 vRust, vRustN, vN, vK, vKleur, vOog; varying float vH, vAo, vLang, vKlit;
       void main() {
         vec3 p = vRust * 3.6, dx = dFdx(p), dy = dFdy(p), a = abs(vRustN);
         float h, groot;
@@ -73,9 +76,11 @@ export function vacht() {
         licht += vec3(.20, .24, .29) * smoothstep(-.2, 1., dot(N, normalize(vec3(.8, .25, .45)))) * vAo;
         float diep = mix(1., mix(.5, 1.1, vH), smoothstep(.004, .034, vLang));                 // darker between the hairs
         vec3 kleur = vKleur * (1. + (h - .5) * .16 * (1. - kaal));
+        kleur = mix(kleur, vec3(dot(kleur, vec3(.3, .5, .2))) * vec3(.93, 1., .9), uBleek); kleur *= 1. - .3 * vKlit * (1. - h * .5);
+        for (int i = 0; i < 5; i++) { float q = distance(vRust, uPlek[i].xyz) / uPlek[i].w; kleur = mix(kleur, vec3(.86, .07, .06), uRood[i] * (1. - smoothstep(i < 2 ? 0. : .6, 1., q))); }
         vec3 c = kleur * licht * diep;
         float kl = dot(K, normalize(uZon + O)); float glans = pow(max(0., 1. - kl * kl), 22.);
-        c += vec3(1., .9, .75) * glans * .07 * vH * zon * (1. - kaal);
+        c += vec3(1., .9, .75) * glans * (.07 + .3 * uGlans) * vH * zon * (1. - kaal);
         float rim = pow(1. - max(0., dot(N, O)), 3.); c += (kleur * .6 + .25) * vec3(1., .93, .82) * rim * .55 * vH * vAo * (.4 + .6 * smoothstep(-.6, .6, nl));
         // wet lips and tongue
         vec3 H = normalize(uZon + O); c += kaal * vec3(1.) * pow(max(0., dot(N, H)), 60.) * .22 * vAo;
@@ -94,13 +99,16 @@ export function gelaagd(g: BufferGeometry, lagen: number): InstancedBufferGeomet
   return i;
 }
 
+export const TRUIEN = [['#1c8c88', '#f2b549', '#14706f'], ['#d8434c', '#fff0dc', '#b02f3b'], ['#3f78d0', '#ffd25e', '#2f5cab'], ['#8a5cc4', '#9fe3c0', '#6b43a3'], ['#f08cb4', '#fffaf0', '#dd6a98']].map(k => k.map(c => new Color(c)));
 export function trui(env: Texture) {
+  const kleuren = { uA: { value: TRUIEN[0][0].clone() }, uB: { value: TRUIEN[0][1].clone() }, uR: { value: TRUIEN[0][2].clone() } };
   const m = new MeshStandardMaterial({ roughness: 0.92, envMap: env, envMapIntensity: 0.45 });
   m.onBeforeCompile = s => {
+    Object.assign(s.uniforms, kleuren);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aKleur; attribute float aSchaduw; varying vec3 vK, vR, vRn; varying float vAo;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvK = aKleur; vAo = aSchaduw; vR = position; vRn = normal;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-      varying vec3 vK, vR, vRn; varying float vAo;
+      varying vec3 vK, vR, vRn; varying float vAo; uniform vec3 uA, uB, uR;
       float steek(vec2 p) { p.x = abs(fract(p.x) - .5); float y = fract(p.y + p.x * 1.1); float d = length(vec2((p.x - .25) * 2.1, (y - .5) * .75)); return 1. - smoothstep(.12, .62, d); }
       float brei() {
         float arm = step(.5, vK.y), hoek, lang;
@@ -114,14 +122,14 @@ export function trui(env: Texture) {
         float st = vK.x, b = brei(), rand = vK.y > .5 ? step(.86, vK.z) : max(step(vR.y, .402), step(.945, vR.y));
         float band = (1. - smoothstep(.026, .03, abs(st - .535))) + (1. - smoothstep(.026, .03, abs(st - .70)));
         if (vK.y > .5) band = (1. - smoothstep(.05, .056, abs(vK.z - .66)));
-        vec3 k = mix(vec3(.022, .262, .255), vec3(.93, .52, .11), clamp(band, 0., 1.)); k = mix(k, vec3(.014, .17, .175), rand);
+        vec3 k = mix(uA, uB, clamp(band, 0., 1.)); k = mix(k, uR, rand);
         diffuseColor.rgb = k * mix(.55, 1.12, b) * mix(.45, 1., vAo);`)
       .replace('#include <normal_fragment_maps>', `
         vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPosition); float bx = dFdx(b) * .007, by = dFdy(b) * .007;
         vec3 r1 = cross(py, normal), r2 = cross(normal, px); float det = dot(px, r1); normal = normalize(abs(det) * normal - sign(det) * (bx * r1 + by * r2));`)
       .replace('#include <opaque_fragment>', `{ float f = pow(1. - saturate(dot(normal, normalize(vViewPosition))), 3.); outgoingLight += diffuseColor.rgb * f * .9; }\n#include <opaque_fragment>`);
   };
-  return m;
+  return { m, kleuren };
 }
 
 /** Iris with fine lines, and a slit pupil that can grow. */

@@ -238,8 +238,8 @@ def maak():
         o['ao'] = ao * (.55 + .45 * ss(.95, 1.17, o['v'][:, 2])) if naam == 'kop' else ao
     return d
 
-def schrijf(d):
-    buf, kop_ = bytearray(), {'botten': [[n, BOT[n][0], *np.round([BOT[n][1][0], BOT[n][1][2], -BOT[n][1][1]], 5).tolist()] for n in NAMEN], 'net': {}}
+def schrijf(d, uit=UIT, extra=None):
+    buf, kop_ = bytearray(), {**(extra or {'botten': [[n, BOT[n][0], *np.round([BOT[n][1][0], BOT[n][1][2], -BOT[n][1][1]], 5).tolist()] for n in NAMEN]}), 'net': {}}
     yup = lambda a: np.stack([a[:, 0], a[:, 2], -a[:, 1]], -1)
     def zet(a, t):
         while len(buf) % 4: buf.append(0)
@@ -253,5 +253,5 @@ def schrijf(d):
         if 'm' in o: q['m'] = [[zet(np.round(yup(a) * 32000), 'int16'), zet(np.round(np.clip(yup(b), -2, 2) * 16000), 'int16')] for a, b in o['m']]
         kop_['net'][naam] = q; print(naam, len(o['v']), 'punten', len(o['t']), 'driehoeken')
     j = json.dumps(kop_, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4)
-    open(UIT, 'wb').write(len(j).to_bytes(4, 'little') + j + buf); print(os.path.getsize(UIT) // 1024, 'kB')
+    open(uit, 'wb').write(len(j).to_bytes(4, 'little') + j + buf); print(os.path.getsize(uit) // 1024, 'kB')
 if __name__ == '__main__': schrijf(maak())

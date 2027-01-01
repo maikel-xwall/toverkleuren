@@ -6,16 +6,17 @@ type Net = { v: Plek; t: Plek; n: Plek; ao: Plek; c?: Plek; vacht?: Plek; kam?: 
 export type Deel = 'kop' | 'lijf' | 'staart' | 'trui' | 'neus' | 'tong';
 export interface Model { geo: Record<Deel, BufferGeometry>; bot: Record<string, Bone>; skelet: Skeleton; rust: Record<string, Vector3> }
 
-export async function laadModel(url: string): Promise<Model> {
+/** A file with parts (model.py, kleren.py): the header and the shapes. */
+export async function leesBin<K>(url: string) {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`${url}: ${r.status}`);
   const buf = await r.arrayBuffer(), n = new DataView(buf).getUint32(0, true);
-  const kop = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))) as { botten: [string, string | null, number, number, number][]; net: Record<Deel, Net> };
+  const kop = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))) as K & { net: Record<string, Net> };
   const SOORT = { int16: Int16Array, uint16: Uint16Array, uint8: Uint8Array };
   const lees = ([p, aantal, soort]: Plek) => new SOORT[soort](buf.slice(4 + n + p, 4 + n + p + aantal * SOORT[soort].BYTES_PER_ELEMENT));
   const deel = (p: Plek, d: number) => Float32Array.from(lees(p), x => x / d);
-  const geo = {} as Model['geo'];
-  for (const [naam, g] of Object.entries(kop.net) as [Deel, Net][]) {
+  const geo: Record<string, BufferGeometry> = {};
+  for (const [naam, g] of Object.entries(kop.net)) {
     const b = geo[naam] = new BufferGeometry();
     b.setIndex(new BufferAttribute(lees(g.t) as Uint16Array, 1));
     b.setAttribute('position', new BufferAttribute(deel(g.v, 12000), 3));
@@ -32,6 +33,11 @@ export async function laadModel(url: string): Promise<Model> {
       b.morphAttributes.normal = g.m.map(([, v]) => new BufferAttribute(deel(v, 16000), 3));
     }
   }
+  return { kop, geo };
+}
+
+export async function laadModel(url: string): Promise<Model> {
+  const { kop, geo } = await leesBin<{ botten: [string, string | null, number, number, number][] }>(url);
   const bot: Record<string, Bone> = {}, rust: Record<string, Vector3> = {};
   for (const [naam, ouder, x, y, z] of kop.botten) {
     const o = bot[naam] = new Bone(); o.name = naam;
@@ -39,5 +45,5 @@ export async function laadModel(url: string): Promise<Model> {
     o.position.copy(rust[naam]);
     if (ouder) { o.position.sub(rust[ouder]); bot[ouder].add(o); }
   }
-  return { geo, bot, rust, skelet: new Skeleton(kop.botten.map(b => bot[b[0]])) };
+  return { geo: geo as Model['geo'], bot, rust, skelet: new Skeleton(kop.botten.map(b => bot[b[0]])) };
 }

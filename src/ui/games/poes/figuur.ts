@@ -63,7 +63,9 @@ export const TEKENING = `<svg class="poes-svg" viewBox="0 0 800 1000" aria-label
   </g>
 </svg>`;
 
-export type Stand = 'rust' | 'luister' | 'praat' | 'aai' | 'kietel' | 'schrik' | 'zwaai' | 'eet';
+export type Stand = 'rust' | 'luister' | 'praat' | 'aai' | 'kietel' | 'schrik' | 'zwaai' | 'eet'
+  // only the 3D cat knows these
+  | 'drink' | 'boer' | 'trots' | 'nies' | 'meet' | 'snuit' | 'smeer' | 'plak' | 'kam';
 
 export type Raak = 'kop' | 'buik' | 'staart' | 'poot';
 /** What the game needs from a cat: the 3D one (poes3d.ts), or this drawing on devices without WebGL. */
@@ -202,6 +204,7 @@ export class Figuur implements Poes {
 /* faces on the voice buttons */
 const gezicht = (oren: string, kop: string, extra = '') => `<svg viewBox="0 0 100 100"><g stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${oren}<circle cx="50" cy="56" r="33" fill="${kop}"/>${extra}</g><circle cx="38" cy="52" r="5" fill="${INK}"/><circle cx="62" cy="52" r="5" fill="${INK}"/></svg>`;
 export const KNOP = {
+  koffer: `<svg viewBox="0 0 100 100"><path d="M34 30 V22 Q34 14 42 14 H58 Q66 14 66 22 V30" fill="none" stroke="${INK}" stroke-width="7"/><rect x="10" y="29" width="80" height="56" rx="13" fill="#fff" stroke="${INK}" stroke-width="5"/><path d="M43 41 H57 V51 H67 V65 H57 V75 H43 V65 H33 V51 H43Z" fill="#e5484d"/></svg>`,
   poes: gezicht(`<path d="M20 46 V12 L46 26Z" fill="${BRUIN}"/><path d="M80 46 V12 L54 26Z" fill="${KARAMEL}"/>`, VACHT, '<path d="M46 62 H54 L50 67Z" fill="#ff7f93"/><path d="M38 70 Q44 76 50 70 Q56 76 62 70" fill="none"/>'),
   muis: gezicht('<circle cx="22" cy="28" r="18" fill="#ffb8c2"/><circle cx="78" cy="28" r="18" fill="#ffb8c2"/>', '#c9c6d6', '<circle cx="50" cy="66" r="5" fill="#ff7f93"/><path d="M42 76 Q50 82 58 76" fill="none"/>'),
   beer: gezicht('<circle cx="24" cy="28" r="12" fill="#a8703f"/><circle cx="76" cy="28" r="12" fill="#a8703f"/>', '#a8703f', '<ellipse cx="50" cy="69" rx="16" ry="12" fill="#f0d2a8"/><ellipse cx="50" cy="64" rx="6" ry="4" fill="#2b2233"/>'),

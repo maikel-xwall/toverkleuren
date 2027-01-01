@@ -2,3 +2,4 @@ node_modules
 dist
 tools/art/preview
 *.log
+__pycache__/
