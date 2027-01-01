@@ -1,4 +1,4 @@
-// Noedel in 3D: made in Blender (tools/poes3d), moved here. The room behind her is a picture from Blender with the same camera.
+// Minoes in 3D: made in Blender (tools/poes3d), moved here. The room behind her is a picture from Blender with the same camera.
 import {
   AmbientLight, Bone, BufferAttribute, BufferGeometry, CanvasTexture, CatmullRomCurve3, Color, ConeGeometry, DirectionalLight, Group, InstancedBufferAttribute, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial,
   NeutralToneMapping, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Quaternion, Raycaster, Scene, ShadowMaterial, SkinnedMesh, SphereGeometry, SRGBColorSpace, TextureLoader, TubeGeometry, Vector2, Vector3, WebGLRenderer,
@@ -19,10 +19,10 @@ const { sin, abs, max, min, exp } = Math;
 const v3 = (x: number, y: number, z: number) => new Vector3(x, y, z);
 
 export async function maakPoes3D(host: HTMLElement): Promise<Poes3D> {
-  const doek = document.createElement('canvas'); doek.className = 'poes-doek'; doek.setAttribute('aria-label', 'Noedel de poes');
+  const doek = document.createElement('canvas'); doek.className = 'poes-doek'; doek.setAttribute('aria-label', 'Minoes de poes');
   const gl = new WebGLRenderer({ canvas: doek, antialias: true, powerPreference: 'high-performance' });   // throws without WebGL
   try {
-    const [model, kleren, kamer] = await Promise.all([laadModel('spel/poes/noedel.bin'), leesBin<Kleren['kop']>('spel/poes/kleren.bin'), new TextureLoader().loadAsync('spel/poes/kamer.webp')]);
+    const [model, kleren, kamer] = await Promise.all([laadModel('spel/poes/minoes.bin'), leesBin<Kleren['kop']>('spel/poes/kleren.bin'), new TextureLoader().loadAsync('spel/poes/kamer.webp')]);
     kamer.colorSpace = SRGBColorSpace;
     const p = new Poes3D(gl, host, model, kleren, kamer);
     host.prepend(doek);

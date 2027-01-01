@@ -2,7 +2,7 @@
 // The recordings are an ElevenLabs voice turned into the voice of the cat (verdraai() in poes/stem.ts), not the reading voice of the app.
 // GELUID_UIT has no recording: it is only shown, when the sound is off.
 
-export const HOI = 'Hoi, ik ben Noedel! Tik op de microfoon!';
+export const HOI = 'Hoi, ik ben Minoes! Tik op de microfoon!';
 export const PRAAT = 'Zeg maar iets, dan zeg ik je na!';
 export const MIC_UIT = 'Ik kan je niet horen. Vraag een groot mens om de microfoon aan te zetten.';
 export const GELUID_UIT = 'Het geluid staat uit. Vraag een groot mens om het aan te zetten.';

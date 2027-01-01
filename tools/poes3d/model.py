@@ -1,4 +1,4 @@
-"""Noedel in 3D: builds the talking cat and writes public/spel/poes/noedel.bin (read by src/ui/games/poes/model.ts).
+"""Minoes in 3D: builds the talking cat and writes public/spel/poes/minoes.bin (read by src/ui/games/poes/model.ts).
    pip install bpy scikit-image ; python3 tools/poes3d/model.py
    Blender axes while building (z up, she looks to -y); the file has y up and looks to +z."""
 import json, os, sys
@@ -6,7 +6,7 @@ import numpy as np, bpy, bmesh
 from mathutils.bvhtree import BVHTree
 from mathutils import Vector
 from skimage.measure import marching_cubes
-UIT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../public/spel/poes/noedel.bin')
+UIT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../public/spel/poes/minoes.bin')
 A = np.array
 V = lambda *a: np.array(a, float)
 def lin(h):

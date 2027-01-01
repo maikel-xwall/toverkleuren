@@ -1,4 +1,4 @@
-"""The living room of Noedel: renders public/spel/poes/kamer.webp, the picture behind her.
+"""The living room of Minoes: renders public/spel/poes/kamer.webp, the picture behind her.
    python3 tools/poes3d/kamer.py [width] [samples]   The camera is the same as in src/ui/games/poes/poes3d.ts."""
 import bpy, math, os, sys, random
 from mathutils import Vector

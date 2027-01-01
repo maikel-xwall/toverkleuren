@@ -1,4 +1,4 @@
-// Reads noedel.bin (made by tools/poes3d/model.py): the parts of the cat, her bones and her mouth shapes.
+// Reads minoes.bin (made by tools/poes3d/model.py): the parts of the cat, her bones and her mouth shapes.
 import { Bone, BufferAttribute, BufferGeometry, Skeleton, Vector3 } from 'three';
 
 type Plek = [number, number, 'int16' | 'uint16' | 'uint8'];

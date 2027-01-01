@@ -1,4 +1,4 @@
-"""Clothes of Noedel that fit her body, and the places for plasters and ointment: writes public/spel/poes/kleren.bin.
+"""Clothes of Minoes that fit her body, and the places for plasters and ointment: writes public/spel/poes/kleren.bin.
    python3 tools/poes3d/kleren.py   (the other things, like the crown and the food, are made in src/ui/games/poes/spullen.ts)"""
 import os, numpy as np
 import model as M

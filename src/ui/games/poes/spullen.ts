@@ -1,4 +1,4 @@
-// Things for Noedel: clothes, food and drink, brush and doctor's things. What has to fit her body comes from kleren.bin
+// Things for Minoes: clothes, food and drink, brush and doctor's things. What has to fit her body comes from kleren.bin
 // (Blender, tools/poes3d/kleren.py); the rest is made here. Sizes in metres; the cat is 2.1 m.
 import {
   BufferAttribute, BufferGeometry, CanvasTexture, CapsuleGeometry, CircleGeometry, Color, ConeGeometry, CylinderGeometry, DoubleSide, ExtrudeGeometry, Group, LatheGeometry, Mesh, MeshStandardMaterial,

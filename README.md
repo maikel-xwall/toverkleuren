@@ -34,6 +34,6 @@ node tools/test/leven.cjs <poort> <thema> <id>  # test het tot leven komen in de
 - `src/i18n/nl.ts`: alle teksten
 - `assets/pages/<thema>`: kleurplaten (SVG + animatie-JSON), themategel en achtergrond
 - `assets/sounds`: geluiden (zie README daar)
-- `tools/poes3d`: Noedel (Pratende poes) en haar kamer in Blender; `model.py` maakt `noedel.bin`, `kamer.py` maakt `kamer.webp`
+- `tools/poes3d`: Minoes (Pratende poes) en haar kamer in Blender; `model.py` maakt `minoes.bin`, `kamer.py` maakt `kamer.webp`
 - `docs/KLEURPLAAT-FORMAAT.md`: het vaste formaat voor kleurplaten
 - `.github/workflows/pages.yml`: publiceert naar GitHub Pages bij een push naar `main`

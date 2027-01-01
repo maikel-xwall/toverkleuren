@@ -1,4 +1,4 @@
-// Noedel, the talking cat: a calico cat in a striped jumper, drawn and moved in code (one SVG with her living room around it).
+// Minoes, the talking cat: a calico cat in a striped jumper, drawn and moved in code (one SVG with her living room around it).
 const INK = '#2b2233', VACHT = '#fff4e2', KARAMEL = '#eda55d', BRUIN = '#6a4a42', ROZE = '#ff9db0', TRUI = '#2f9c95', BAND = '#ffd866';
 const L = `stroke="${INK}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"`;
 
@@ -30,7 +30,7 @@ const oog = (x: number) => `<g id="oog${x}" transform="translate(${x} 338)"><g c
 const oor = (kant: number) => `<g class="oor${kant < 0 ? 'L' : 'R'}"><path d="M${400 + kant * 205} 262 C${400 + kant * 232} 180 ${400 + kant * 232} 110 ${400 + kant * 208} 66 C${400 + kant * 150} 84 ${400 + kant * 92} 124 ${400 + kant * 56} 176Z" fill="${kant < 0 ? BRUIN : KARAMEL}" ${L}/>
   <path d="M${400 + kant * 186} 218 C${400 + kant * 204} 170 ${400 + kant * 204} 136 ${400 + kant * 194} 110 C${400 + kant * 160} 124 ${400 + kant * 128} 148 ${400 + kant * 108} 178Z" fill="${ROZE}"/></g>`;
 
-export const TEKENING = `<svg class="poes-svg" viewBox="0 0 800 1000" aria-label="Noedel de poes">
+export const TEKENING = `<svg class="poes-svg" viewBox="0 0 800 1000" aria-label="Minoes de poes">
   <defs><clipPath id="poes-kop"><path d="${KOP}"/></clipPath><clipPath id="poes-lijf"><path d="${LIJF}"/></clipPath></defs>
   ${kamer}
   <g class="alles">

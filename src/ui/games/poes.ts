@@ -1,4 +1,4 @@
-// Game "Pratende poes": Noedel the cat (3D, or a drawing on a device without WebGL) repeats what you say in a funny voice. You can also stroke, tickle and feed her.
+// Game "Pratende poes": Minoes the cat (3D, or a drawing on a device without WebGL) repeats what you say in a funny voice. You can also stroke, tickle and feed her.
 // At the bottom: talk, brush, dress, feed and make better. On a device without WebGL there is only talking and the fish.
 // The microphone is only on while the game is on screen; the sound stays in memory on the device and is never stored or sent.
 import './poes.css';
