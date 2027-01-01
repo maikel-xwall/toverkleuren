@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><title>Duck Shooters</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>html,body{margin:0;height:100%;background:#3a0a12;overflow:hidden;overscroll-behavior:none}canvas{position:absolute;left:0;right:0;top:0;bottom:0;margin:auto;width:min(100vw,177.78vh);height:min(100vh,56.25vw);display:block;touch-action:none;outline:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#l{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#3a0a12;color:#fff3d6;font:600 18px system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}#b{width:min(420px,60vw);height:14px;border-radius:7px;background:#fff3d633;overflow:hidden}#b i{display:block;height:100%;width:0;background:#f7c65a;border-radius:7px}</style></head>
+<body><canvas id="unity-canvas" tabindex="-1" aria-label="Duck Shooters"></canvas><div id="l"><div id="t">Duck Shooters laden</div><div id="b"><i></i></div></div>
+<script src="Build/aa618bb21b5c0a08d86b7ca48280eb61.loader.js"></script><script>
+const $ = i => document.getElementById(i), fout = t => { $('l').style.display = 'flex'; $('t').textContent = t; $('b').style.display = 'none'; }, c = $('unity-canvas');
+// elke tik is een bal, als deel van het beeld: 0 tot 1 vanaf linksboven
+window.DS = { raak: [], neer: new Set(), meld: w => { if (parent !== window) parent.postMessage({ xwall: w }, location.origin); } };
+c.addEventListener('pointerdown', e => { e.preventDefault(); DS.neer.add(e.pointerId); if (DS.raak.length < 4) DS.raak.push([e.offsetX / c.clientWidth, e.offsetY / c.clientHeight]); });
+for (const s of ['pointerup', 'pointercancel']) addEventListener(s, e => DS.neer.delete(e.pointerId)); addEventListener('blur', () => DS.neer.clear());
+c.addEventListener('contextmenu', e => e.preventDefault());
+const mobiel = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || navigator.maxTouchPoints > 1;
+createUnityInstance(c, { dataUrl: 'Build/fc41f4f9631af4c721493761adfe61a0.data.unityweb', frameworkUrl: 'Build/5e7c598b661de16246ab87b1dfe78d4f.framework.js.unityweb', codeUrl: 'Build/f1ae02fcf00c185a94e7ca88b481122f.wasm.unityweb', streamingAssetsUrl: 'StreamingAssets', companyName: "Interactive X-Wall", productName: "Duck Shooters", productVersion: "0.1", autoSyncPersistentDataPath: true, devicePixelRatio: Math.min(devicePixelRatio || 1, mobiel ? 2 : 1.5), showBanner: (m, soort) => { if (soort === 'error') fout(m); } },
+  p => { $('b').firstChild.style.width = 100 * p + '%'; }).then(u => { window.unity = u; $('l').style.display = 'none'; }).catch(e => fout('Het spel start niet op dit toestel. ' + (e?.message ?? e)));
+</script></body></html>

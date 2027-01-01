@@ -3,6 +3,7 @@
 // Geluidenspel on its own page code with web.js in place of Construct. The four Monkey Town games (Banana Bash, Candy Catch,
 // Color Splash, Jungle Rescue) run their Construct scripts on public/spel/monkeytown/motor.js.
 // Tijdrace, Giant Trouble, Space Bounce and Zone Quiz are Unity web builds that read body movement with the camera of the device; the pictures never leave the device.
+// Duck Shooters is a Unity web build too, without a camera: every tap is a ball.
 import './xwall.css';
 import type { Veld } from '../spellen';
 import { h } from '../dom';
