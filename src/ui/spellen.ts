@@ -58,7 +58,8 @@ export const SPELLEN: SpelInfo[] = [
   { id: 'gianttrouble', naam: 'Giant Trouble', kleur: '#cfd8f5', start: xwallSpel('gianttrouble', 'Giant Trouble') },
   { id: 'spacebounce', naam: 'Space Bounce', kleur: '#d9dcff', start: xwallSpel('spacebounce', 'Space Bounce') },
   { id: 'zonequiz', naam: 'Zone Quiz', kleur: '#d6ecf7', start: xwallSpel('zonequiz', 'Zone Quiz') },
-  { id: 'duckshooters', naam: 'Duck Shooters', kleur: '#f7d9c4', start: xwallSpel('duckshooters', 'Duck Shooters') }
+  { id: 'duckshooters', naam: 'Duck Shooters', kleur: '#f7d9c4', start: xwallSpel('duckshooters', 'Duck Shooters') },
+  { id: 'icefall', naam: 'Icefall', kleur: '#d3e9f2', start: xwallSpel('icefall', 'Icefall') }
 ];
 /** The living worlds (sandbox scenes to explore): sub-menu #/levend. */
 export const WERELDEN: SpelInfo[] = [

@@ -10,6 +10,7 @@
 .xwall.gianttrouble { background: #1b2748; }
 .xwall.spacebounce { background: #141d36; }
 .xwall.zonequiz { background: #0e2c46; }
+.xwall.icefall { background: #0a1822; }
 .xwall.duckshooters { background: #3a0a12; }
 .xwall iframe { position: absolute; border: 0; left: 0; top: 0; width: 100%; height: 100%; display: block; }
 /* phone held upright: the game is turned a quarter, so it stays big */
@@ -20,5 +21,7 @@
 @media (orientation: portrait) { .xwall.tijdrace iframe { width: 100%; height: 100%; transform: none; } }
 /* so has Space Bounce */
 @media (orientation: portrait) { .xwall.spacebounce iframe { width: 100%; height: 100%; transform: none; } }
+/* Icefall too */
+@media (orientation: portrait) { .xwall.icefall iframe { width: 100%; height: 100%; transform: none; } }
 .xwall-terug { position: absolute; left: calc(16px + var(--safe-l)); top: calc(12px + var(--safe-t)); z-index: 1; }
 @media (orientation: portrait) { .xwall-terug { left: auto; right: calc(12px + var(--safe-r)); } }
