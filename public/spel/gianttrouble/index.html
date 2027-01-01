@@ -1,15 +1,20 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8"><title>Giant Trouble</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>
-html,body{margin:0;height:100%;background:#1b2748;overflow:hidden;overscroll-behavior:none;font-family:system-ui,sans-serif;color:#fff1d6;-webkit-user-select:none;user-select:none}
-canvas{position:absolute;left:0;top:0;touch-action:none;display:block;-webkit-touch-callout:none;outline:0}
-.laag{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(4vh,24px);padding:16px max(24px,8vw);box-sizing:border-box;text-align:center;background:#1b2748}
-.laag[hidden]{display:none}h1{margin:0;font-size:clamp(30px,10vh,68px);color:#ffe3a1}p{margin:0;font-size:clamp(15px,4.6vh,24px);line-height:1.35;max-width:32em}.zacht{opacity:.75;font-size:clamp(13px,3.6vh,18px)}
-button{font:inherit;font-weight:800;font-size:clamp(20px,6.5vh,34px);color:#fff;background:#d4581f;border:0;border-radius:14px;padding:.55em 1.3em}#goot{width:min(60vw,520px);height:14px;border-radius:7px;background:#ffffff2a;overflow:hidden}#balk{height:100%;width:0;background:#ffc861}
-#draai{z-index:3}#draai svg{width:90px;height:90px}
-</style></head>
-<body><canvas id="unity-canvas" tabindex="-1" aria-label="Giant Trouble"></canvas>
-<div class="laag" id="start"><h1>Giant Trouble</h1><p data-t="web_uitleg"></p><button id="ga" type="button" data-t="web_tik"></button><p class="zacht" data-t="web_prive"></p></div>
-<div class="laag" id="laden" hidden><div id="goot"><div id="balk"></div></div><p id="melding"></p></div>
-<div class="laag" id="draai" hidden><svg viewBox="0 0 90 90" fill="none" stroke="#ffc861" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="30" width="74" height="42" rx="7"/><path d="M28 18a26 26 0 0 1 34 0m0-11v11H51"/></svg><p data-t="web_draai"></p></div>
-<script src="camera.js"></script><script src="spel.js"></script></body></html>
+<style>html,body{margin:0;height:100%;background:#1b2748;overflow:hidden;overscroll-behavior:none}canvas{position:absolute;left:0;right:0;top:0;bottom:0;margin:auto;width:min(100vw,177.78vh);height:min(100vh,56.25vw);display:block;touch-action:none;outline:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#l{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#1b2748;color:#fff1d6;font:600 18px system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}#b{width:min(420px,60vw);height:14px;border-radius:7px;background:#fff1d633;overflow:hidden}#u{font-weight:400;opacity:.85;max-width:24em;line-height:1.4}#b i{display:block;height:100%;width:0;background:#ffc861;border-radius:7px}
+#d{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#1b2748;color:#fff1d6;font:600 24px system-ui,sans-serif;text-align:center;padding:32px;box-sizing:border-box}</style></head>
+<body><canvas id="unity-canvas" tabindex="-1" aria-label="Giant Trouble"></canvas><div id="l"><div id="t"></div><div id="b"><i></i></div><div id="u"></div></div><div id="d"></div>
+<script src="camera.js"></script><script src="Build/056120b92ebad912d93673d7f43d7b8b.loader.js"></script><script>
+const $ = i => document.getElementById(i), T = {}, fout = t => { $('u').textContent = ''; $('l').style.display = 'flex'; $('t').textContent = t; $('b').style.display = 'none'; };
+// staand vult het spel het hele scherm, liggend blijft het 16 bij 9. Tijdens een ronde blijft de stand zoals hij was: 1 staand, 2 liggend
+window.kijk = () => { const w = innerWidth, h = innerHeight, staand = h > w * 1.05, c = $('unity-canvas').style, vast = window.TR?.stand || 0; c.width = staand ? '100%' : ''; c.height = staand ? '100%' : ''; $('d').style.display = vast && (vast === 1) !== staand ? 'flex' : 'none'; };
+addEventListener('resize', kijk); kijk();
+// de teksten komen uit hetzelfde taalbestand als de game
+fetch('translate.xml').then(r => r.text()).then(x => { for (const m of x.matchAll(/<string\s+name="([^"]+)"\s*>([\s\S]*?)<\/string>/g)) T[m[1]] = m[2].trim(); $('d').textContent = T.web_draai; if ($('b').style.display !== 'none') { $('t').textContent = T.web_laden; $('u').textContent = T.web_uitleg + ' ' + T.web_prive; } });
+// Unity gebruikt in Chrome een nieuwe functie (JSPI) die botst met aanraken. Zonder draait hij zoals in Safari
+try { delete WebAssembly.promising; delete WebAssembly.Suspending; } catch { /* dan met */ }
+const wakker = () => navigator.wakeLock?.request('screen').catch(() => {}); wakker(); document.addEventListener('visibilitychange', () => { if (!document.hidden) wakker(); });
+const mobiel = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || navigator.maxTouchPoints > 1;
+createUnityInstance($('unity-canvas'), { dataUrl: 'Build/47882603bdebcaabc819d9581100d71f.data.unityweb', frameworkUrl: 'Build/037e25949638f9d3521de85b09b4a384.framework.js.unityweb', codeUrl: 'Build/e143d3ad5470360e0b3a8c509a880551.wasm.unityweb', streamingAssetsUrl: 'StreamingAssets', companyName: "Interactive X-Wall", productName: "Giant Trouble", productVersion: "1.0", devicePixelRatio: Math.min(devicePixelRatio || 1, mobiel ? 1.5 : 2), showBanner: (m, soort) => { if (soort === 'error') fout(m); } },
+  p => { $('b').firstChild.style.width = 100 * p + '%'; }).then(u => { window.unity = u; $('l').style.display = 'none'; }).catch(e => { console.error(e); fout(T.web_fout || String(e)); });
+</script></body></html>

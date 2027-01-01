@@ -52,7 +52,7 @@
 <string name="gt_zonder">ZONDER CAMERA (TEST)</string>
 <string name="gt_camera">CAMERA</string>
 <string name="gt_pauze">PAUZE</string>
-<string name="gt_kwijt">Speler {0}, kom terug in je vak</string>
+<string name="gt_kwijt">Speler {0}, kom terug in beeld</string>
 <string name="gt_klaarknop">KLAAR</string>
 <string name="gt_ks_kop">Ga allemaal in je eigen vak staan</string>
 <string name="gt_ks_kop1">Ga in het midden staan</string>
@@ -63,15 +63,15 @@
 <string name="gt_ks_klaar">Klaar!</string>
 <string name="gt_cam_toestemming">De camera staat nog uit. Geef in de browser toestemming voor de camera.</string>
 <string name="web_tik">Tik om te beginnen</string>
-<string name="web_uitleg">Zet je telefoon rechtop en dwars neer. Ga zo staan dat je helemaal in beeld bent, ook je voeten.</string>
-<string name="web_draai">Draai je telefoon. Staat het beeld vast? Zet dan de draaivergrendeling uit.</string>
+<string name="web_uitleg">Zet je telefoon neer en ga naar achteren, tot je helemaal in beeld bent.</string>
+<string name="web_draai">Draai je telefoon terug om verder te spelen.</string>
 <string name="web_prive">De camerabeelden blijven op dit toestel. Er wordt niets opgeslagen of verstuurd.</string>
 <string name="web_fout">De game kan niet starten op dit toestel. Probeer een nieuwere telefoon of een laptop.</string>
 <string name="gt_cam_geen">Geen camera gevonden. Controleer of de camera is aangesloten.</string>
 <string name="gt_cam_bezet">De camera start niet. Sluit andere programma's die de camera gebruiken.</string>
 <string name="gt_cam_fout">De bewegingsherkenning start niet. Start de game opnieuw.</string>
 <string name="gt_cam_start">De camera start</string>
-<string name="gt_cam_werkt">Camera: {1} per seconde, herkenning: {2} per seconde</string>
+<string name="gt_cam_werkt">{0}: camera {1}, herkenning {2} per seconde</string>
 <string name="gt_cam_volgende">ANDERE CAMERA</string>
 <string name="gt_cam_spiegel">SPIEGELEN: AAN</string>
 <string name="gt_cam_nietspiegel">SPIEGELEN: UIT</string>
@@ -94,4 +94,9 @@
 <string name="gt_tip_pc">De computer is druk. Sluit andere programma's.</string>
 <string name="gt_oef_ren">Ren op de plaats</string>
 <string name="gt_hint_hand">Steek je hand op en houd hem stil om te beginnen</string>
+<string name="gt_cam_voor">Voorkant</string>
+<string name="gt_cam_achter">Achterkant</string>
+<string name="gt_vegen">ZONDER CAMERA</string>
+<string name="gt_uitleg_veeg">Veeg omhoog, omlaag, links of rechts. Tik snel om te rennen.</string>
+<string name="web_laden">Giant Trouble laden</string>
 </document>

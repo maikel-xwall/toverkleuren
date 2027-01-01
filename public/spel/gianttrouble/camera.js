@@ -1,53 +1,41 @@
-// De camera van telefoon of laptop. Beelden gaan alleen naar de herkenning op dit toestel en worden nooit opgeslagen of verstuurd.
-// Staat: 0 uit, 1 wacht op toestemming of start op, 2 geen camera, 3 toestemming geweigerd, 5 werkt.
-(() => {
-  const video = document.createElement('video'); video.muted = true; video.playsInline = true; video.setAttribute('playsinline', '');
-  const doek = (w, h, o) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d', o)]; };
-  const [klein, kleinC] = doek(480, 270), [mini, miniC] = doek(32, 18, { willReadFrequently: true }), knip = [];
-  let stroom = null, beurt = 0, licht = -1, lichtTot = 0, lijst = [], werker = null, vorige = 0;
-  const lezers = []; // { staat: 0 laden, 1 klaar, 2 bezig, -1 fout; vers; p; t; ms }
-  const G = window.GtCam = {
-    staat: 0, beelden: 0, gpu: null,
-    breed: () => video.videoWidth || 0, hoog: () => video.videoHeight || 0,
-    namen: () => lijst.map(d => d.label || 'Camera').join('\n'),
-    async start(naam) {
-      const b = ++beurt; G.staat = 1; if (!navigator.mediaDevices?.getUserMedia) { G.staat = 2; return; }
-      const maat = { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } }, dev = naam && lijst.find(d => d.label === naam);
-      try {
-        const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: dev ? { ...maat, deviceId: { exact: dev.deviceId } } : { ...maat, facingMode: 'user' } });
-        if (b !== beurt) { s.getTracks().forEach(t => t.stop()); return; }
-        stroom = s; video.srcObject = s; await video.play(); lijst = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput'); if (b !== beurt) return; G.staat = 5; tel(b);
-      } catch (e) { if (b === beurt) { console.warn('Camera: ' + e.name); G.staat = e.name === 'NotAllowedError' || e.name === 'SecurityError' ? 3 : 2; } }
-    },
-    stop() { beurt++; if (stroom) stroom.getTracks().forEach(t => t.stop()); stroom = null; video.srcObject = null; G.staat = 0; licht = -1; },
-    lezer(i, aan) {
-      if (!aan) { if (lezers[i]) lezers[i].aan = false; return; }
-      if (!werker) {
-        werker = new Worker('herken.js'); werker.onerror = e => { console.warn('Herkenning: ' + e.message); lezers.forEach(l => { l.staat = -1; }); };
-        werker.onmessage = ({ data: d }) => { const l = lezers[d.i]; if (!l) return; if (d.fout) { console.warn('Herkenning: ' + d.fout); l.staat = -1; return; } l.staat = 1; if (d.klaar) { G.gpu = d.gpu; return; } l.vers = l.aan && d.t >= l.van; l.p = d.p; l.t = d.t; l.ms = d.ms; };
+// De camera van de telefoon voor Giant Trouble. Beelden blijven op het toestel: ze worden niet opgeslagen en niet verstuurd.
+// staat: 0 uit, 1 zoeken, 2 geen camera, 3 bezet, 4 laden, 5 fout, 6 werkt, 7 geen toestemming
+window.TR = (() => {
+  const T = { staat: 0, breed: 0, hoog: 0, camera: 0, licht: -1, fout: '', uit: [], bron: '' }; let video, stroom, werker, vakken = 0, klaar = 0, bezig = false, nieuw = false, kant = 'user', teller = 0, telVan = 0, lichtVan = 0, stempel = 0, beurt = 0; const doeken = []; let klein;
+  const tik = () => { if (!stroom) return; nieuw = true; teller++; const nu = performance.now(); if (nu - telVan > 1000) { T.camera = teller * 1000 / (nu - telVan); teller = 0; telVan = nu; } stuur(nu); volg(); };
+  const volg = () => { if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(tik); else { let laatst = -1; const kijk = () => { if (!stroom) return; if (video.currentTime !== laatst) tik(); else requestAnimationFrame(kijk); laatst = video.currentTime; }; requestAnimationFrame(kijk); } };
+  const maakWerker = () => { werker = new Worker(new URL('pose-werker.js', location.href), { type: 'module' }); werker.onerror = e => { T.staat = 5; T.fout = e.message || 'werker'; }; werker.onmessage = e => { const m = e.data; if (m.wat === 'klaar') { klaar = m.n; T.bron = m.bron; if (T.staat === 4) T.staat = 6; bezig = false; } else if (m.wat === 'fout') { T.staat = 5; T.fout = m.tekst; bezig = false; } else { bezig = false; if (m.wat === 'punten' && m.vakken === vakken) m.uit.forEach((u, i) => { T.uit[i] = { ...u, tijd: m.tijd, vers: true, plek: T.plek[i] }; }); if (nieuw) stuur(performance.now()); } }; };
+  const stuur = async nu => {
+    if (bezig || !stroom || !video.videoWidth || klaar !== vakken || !vakken) return; bezig = true; nieuw = false; const w = T.breed = video.videoWidth, h = T.hoog = video.videoHeight, beelden = []; T.plek = [];
+    try {
+      for (let i = 0; i < vakken; i++) {
+        const v = T.venster[i] ?? [0, 1], x = Math.max(0, Math.floor(v[0] * w)), b = Math.max(32, Math.min(w, Math.ceil(v[1] * w)) - x), s = Math.min(1, (h > w ? 640 : 384) / h), d = doeken[i] ??= document.createElement('canvas'), bw = Math.round(b * s), bh = Math.round(h * s); if (d.width !== bw || d.height !== bh) { d.width = bw; d.height = bh; }
+        d.getContext('2d', { alpha: false }).drawImage(video, x, 0, b, h, 0, 0, bw, bh); T.plek[i] = [x / w, b / w, b / h]; beelden.push(await createImageBitmap(d));
       }
-      if (lezers[i] && lezers[i].staat > 0) { Object.assign(lezers[i], { aan: true, vers: false, van: performance.now() }); return; }
-      lezers[i] = { staat: 0, aan: true, vers: false, van: 0 }; werker.postMessage({ doe: 'maak', i });
-    },
-    lezerStaat: i => lezers[i] ? lezers[i].staat : 0,
-    geef(i, van, breed, leeg) {
-      const l = lezers[i], h = video.videoHeight; if (!l || l.staat !== 1 || !h) return 0;
-      const s = Math.min(1, 384 / h), w = Math.max(16, Math.round(breed * s)), k = Math.round(h * s); let c = knip[i]; if (!c) c = knip[i] = doek(w, k); if (c[0].width !== w || c[0].height !== k) { c[0].width = w; c[0].height = k; }
-      if (leeg) { c[1].fillStyle = '#787878'; c[1].fillRect(0, 0, w, k); } else c[1].drawImage(video, van, 0, breed, h, 0, 0, w, k);
-      l.staat = 2; const t = vorige = Math.max(performance.now(), vorige + .5);
-      createImageBitmap(c[0]).then(b => werker.postMessage({ doe: 'zoek', i, t, beeld: b }, [b]), () => { l.staat = 1; }); return 1;
-    },
-    neem(i) { const l = lezers[i]; if (!l || !l.vers) return null; l.vers = false; return { p: l.p, oud: (performance.now() - l.t) / 1000, ms: l.ms }; },
-    foto() { if (!video.videoWidth) return null; kleinC.drawImage(video, 0, 0, 480, 270); return klein; },
-    licht() {
-      const nu = performance.now(); if (nu < lichtTot || !video.videoWidth) return licht; lichtTot = nu + 500; miniC.drawImage(video, 0, 0, 32, 18); const d = miniC.getImageData(0, 0, 32, 18).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += d[i] * 3 + d[i + 1] * 6 + d[i + 2]; return licht = s / (d.length / 4 * 10);
-    }
+      if (nu - lichtVan > 600) { lichtVan = nu; klein ??= Object.assign(document.createElement('canvas'), { width: 32, height: 18 }); const c = klein.getContext('2d', { willReadFrequently: true }); c.drawImage(video, 0, 0, 32, 18); const p = c.getImageData(0, 0, 32, 18).data; let som = 0; for (let i = 0; i < p.length; i += 4) som += (p[i] * 3 + p[i + 1] * 6 + p[i + 2]) / 10; T.licht = som / (p.length / 4); }
+      stempel = Math.max(stempel + 1, Math.round(nu)); werker.postMessage({ wat: 'beeld', beelden, stempel, tijd: nu / 1000, vakken, plek: T.plek }, beelden);
+    } catch (e) { bezig = false; T.fout = String(e); }
   };
-  function tel(b) {
-    if (b !== beurt) return; let laatste = -1;
-    if (video.requestVideoFrameCallback) { const f = () => { if (b !== beurt) return; G.beelden++; video.requestVideoFrameCallback(f); }; video.requestVideoFrameCallback(f); }
-    else { const f = () => { if (b !== beurt) return; if (video.currentTime !== laatste) { laatste = video.currentTime; G.beelden++; } requestAnimationFrame(f); }; f(); }
-  }
-  // na het vergrendelen van de telefoon staat de video stil: opnieuw starten
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && stroom) video.play().catch(() => {}); });
+  T.start = async () => {
+    const ik = ++beurt; T.staat = 1; if (!navigator.mediaDevices?.getUserMedia) { T.staat = 2; return; }
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: kant, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 }, resizeMode: { ideal: 'none' } } }); if (ik !== beurt) { s.getTracks().forEach(t => t.stop()); return; }
+      video ??= Object.assign(document.createElement('video'), { muted: true, playsInline: true, autoplay: true }); video.setAttribute('playsinline', ''); if (!video.isConnected) { video.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none'; document.body.append(video); }
+      video.srcObject = stroom = s; await video.play(); s.getVideoTracks()[0].onended = () => { if (stroom === s) { T.stop(); T.staat = 2; } }; telVan = performance.now(); teller = 0; T.staat = klaar === vakken && vakken ? 6 : 4; if (!werker) maakWerker(); volg();
+    } catch (e) { if (ik === beurt) { T.fout = String(e); T.staat = e.name === 'NotAllowedError' || e.name === 'SecurityError' ? 7 : e.name === 'NotFoundError' || e.name === 'OverconstrainedError' ? 2 : 3; } }
+  };
+  T.stop = () => { beurt++; stroom?.getTracks().forEach(t => t.stop()); stroom = null; if (video) video.srcObject = null; T.staat = 0; T.licht = -1; T.camera = 0; T.uit = []; };
+  T.vakken = n => { if (n === vakken) return; vakken = n; T.uit = []; if (!werker) maakWerker(); if (T.staat === 6) T.staat = 4; werker.postMessage({ wat: 'vakken', n }); };
+  T.wissel = () => { kant = kant === 'user' ? 'environment' : 'user'; T.stop(); };
+  T.video = () => stroom && video.videoWidth && video.readyState >= 2 ? video : null; T.voor = () => kant === 'user';
+  T.venster = [];
+  // aanraken: elke tik en elke veeg komt in een rij, zodat er ook bij een traag beeld nooit een verloren gaat. 1 tik, 2 links, 3 rechts, 4 omhoog, 5 omlaag, met de plek waar de vinger neerkwam
+  T.raak = []; T.neer = new Map(); T.vinger = [0, 0];
+  const doek = () => document.getElementById('unity-canvas'), plek = e => { const c = doek(), r = c.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * c.width, (r.bottom - e.clientY) / r.height * c.height]; };
+  addEventListener('pointerdown', e => { if (e.target !== doek()) return; const p = plek(e); T.vinger = p; T.neer.set(e.pointerId, { x: e.clientX, y: e.clientY, p, veeg: false }); if (T.raak.length < 40) T.raak.push([1, ...p]); try { doek().setPointerCapture(e.pointerId); } catch {} }, true);
+  const beweeg = e => { if (e.target === doek()) T.vinger = plek(e); const v = T.neer.get(e.pointerId); if (!v || v.veeg) return; const dx = e.clientX - v.x, dy = e.clientY - v.y; if (Math.hypot(dx, dy) < Math.max(18, Math.min(innerWidth, innerHeight) * .055)) return; v.veeg = true; T.raak.push([Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 2 : 3) : dy < 0 ? 4 : 5, ...v.p]); };
+  addEventListener('pointermove', beweeg, true); addEventListener('pointerup', e => { beweeg(e); T.neer.delete(e.pointerId); }, true); addEventListener('pointercancel', e => { beweeg(e); T.neer.delete(e.pointerId); }, true);
+  T.stand = 0; T.vast = n => { T.stand = n; window.kijk?.(); };
+  T.meld = wat => { if (parent !== window) parent.postMessage({ xwall: wat }, location.origin); };
+  return T;
 })();

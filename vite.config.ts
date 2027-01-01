@@ -47,7 +47,7 @@ export default defineConfig({
         clientsClaim: true,
         globPatterns: ['**/*.{js,css,html,svg,png,webp,mp3,m4a,ogg,wav,woff2,json}', 'spel/poes/*.bin'],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
-        globIgnores: ['splash/**', 'spel/geluidenspel/*.webp', 'spel/tijdrace/Build/**', 'spel/tijdrace/mp/**', 'spel/gianttrouble/Build/**', 'spel/gianttrouble/pose/**', 'spel/spacebounce/Build/**', 'spel/zonequiz/Build/**', 'spel/duckshooters/Build/**', 'spel/zonequiz/mp/**'],
+        globIgnores: ['splash/**', 'spel/geluidenspel/*.webp', 'spel/tijdrace/Build/**', 'spel/tijdrace/mp/**', 'spel/gianttrouble/Build/**', 'spel/spacebounce/Build/**', 'spel/zonequiz/Build/**', 'spel/duckshooters/Build/**', 'spel/zonequiz/mp/**'],
         // Raak het plaatje: each theme (3 to 4 MB) is fetched when it is chosen, and kept for offline use from then on
         runtimeCaching: [{
           urlPattern: /\/spel\/raakhetplaatje\/\w+\.bin$/,
@@ -74,8 +74,8 @@ export default defineConfig({
           handler: 'CacheFirst',
           options: { cacheName: 'spacebounce', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 8 } }
         }, {
-          // Giant Trouble: in the same way
-          urlPattern: /\/spel\/gianttrouble\/(Build|pose)\//,
+          // Giant Trouble: in the same way; it reads poses with the files of Tijdrace too
+          urlPattern: /\/spel\/gianttrouble\/Build\//,
           handler: 'CacheFirst',
           options: { cacheName: 'gianttrouble', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 12 } }
         }, {
