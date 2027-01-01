@@ -1,5 +1,10 @@
 // Zoekt mensen met MediaPipe Pose, buiten het spel om, zodat het beeld vloeiend blijft. Alles gebeurt op dit toestel.
 import { FilesetResolver, PoseLandmarker } from './mp/vision_bundle.mjs';
+// MediaPipe wil gebruikscijfers naar Google sturen. Dat mag hier niet: dit onderdeel praat alleen met onze eigen site
+const eigen = u => new URL(u?.url ?? u, location.href).origin === location.origin, haal = self.fetch.bind(self);
+self.fetch = (u, o) => eigen(u) ? haal(u, o) : Promise.resolve(new Response(null, { status: 204 }));
+const open = XMLHttpRequest.prototype.open;
+XMLHttpRequest.prototype.open = function (w, u, ...r) { if (!eigen(u)) throw new Error('alleen eigen site'); return open.call(this, w, u, ...r); };
 let fabriek, bestanden, lezer, bron = 'GPU', bezig = Promise.resolve(), heel, stuk;
 const maak = async () => {
   bestanden ??= await FilesetResolver.forVisionTasks(new URL('./mp', import.meta.url).href, true);
