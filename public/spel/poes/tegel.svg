@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 30 720 530"><defs><clipPath id="poes-kop"><path d="M400 152 C520 152 628 212 638 342 C646 462 540 530 400 530 C260 530 154 462 162 342 C172 212 280 152 400 152Z"/></clipPath><clipPath id="poes-lijf"><path d="M286 520 C246 610 228 760 252 838 C262 884 320 896 400 896 C480 896 538 884 548 838 C572 760 554 610 514 520Z"/></clipPath></defs><g class="alles" transform="translate(0 0)">
+    
+    
+    <g class="kop" transform="translate(0 0.5358272905104681) rotate(6.999999999999997 400 500)">
+      <g class="oorL" transform="rotate(0 270 220) translate(0 0)"><path d="M195 262 C168 180 168 110 192 66 C250 84 308 124 344 176Z" fill="#6a4a42" stroke="#2b2233" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M214 218 C196 170 196 136 206 110 C240 124 272 148 292 178Z" fill="#ff9db0"/></g><g class="oorR" transform="rotate(0 530 220) translate(0 0)"><path d="M605 262 C632 180 632 110 608 66 C550 84 492 124 456 176Z" fill="#eda55d" stroke="#2b2233" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M586 218 C604 170 604 136 594 110 C560 124 528 148 508 178Z" fill="#ff9db0"/></g>
+      <g data-raak="kop"><path d="M400 152 C520 152 628 212 638 342 C646 462 540 530 400 530 C260 530 154 462 162 342 C172 212 280 152 400 152Z" fill="#fff4e2"/>
+      <g clip-path="url(#poes-kop)"><path d="M424 120 C410 220 430 300 400 340 L470 420 C560 440 620 420 680 380 V100Z" fill="#eda55d"/><path d="M100 100 H330 C330 190 290 250 236 262 C200 270 170 290 140 320Z" fill="#6a4a42"/><path d="M400 150 V206 M366 152 V190" stroke="#6a4a42" stroke-width="13" stroke-linecap="round"/></g>
+      <path d="M400 152 C520 152 628 212 638 342 C646 462 540 530 400 530 C260 530 154 462 162 342 C172 212 280 152 400 152Z" fill="none" stroke="#2b2233" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g class="gezicht" pointer-events="none">
+        <ellipse cx="226" cy="424" rx="38" ry="23" fill="#ff9db0" opacity=".65"/><ellipse cx="574" cy="424" rx="38" ry="23" fill="#ff9db0" opacity=".75"/>
+        <g id="oog300" transform="translate(300 338)"><g class="bol" transform="scale(1 0.31535533709579044)">
+  <ellipse rx="53" ry="60" fill="#fff" stroke="#2b2233" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><g class="kijk" transform="translate(0 0)"><ellipse rx="37" ry="43" fill="#7bb661"/><ellipse class="pupil" rx="21" ry="33" fill="#2b2233" transform="scale(1 1)"/><circle cx="-12" cy="-17" r="11" fill="#fff"/><circle cx="13" cy="15" r="5.5" fill="#fff"/></g></g>
+  <path class="lach" d="M-46 12 Q0 -46 46 12" fill="none" stroke="#2b2233" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" style="display:none"/></g><g id="oog500" transform="translate(500 338)"><g class="bol" transform="scale(1 0.31535533709579044)">
+  <ellipse rx="53" ry="60" fill="#fff" stroke="#2b2233" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><g class="kijk" transform="translate(0 0)"><ellipse rx="37" ry="43" fill="#7bb661"/><ellipse class="pupil" rx="21" ry="33" fill="#2b2233" transform="scale(1 1)"/><circle cx="-12" cy="-17" r="11" fill="#fff"/><circle cx="13" cy="15" r="5.5" fill="#fff"/></g></g>
+  <path class="lach" d="M-46 12 Q0 -46 46 12" fill="none" stroke="#2b2233" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" style="display:none"/></g>
+        <path class="brauwen" d="M262 254 Q296 236 330 250 M470 250 Q504 236 538 254" fill="none" stroke="#2b2233" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0)"/>
+        <path d="M150 400 L70 384 M152 436 L66 444 M650 400 L730 384 M648 436 L734 444" stroke="#2b2233" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="bek" fill="#74233d" stroke="#2b2233" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M341.84 438 Q370.92 462 400 440 Q429.08 462 458.16 438 C455.252 494 344.748 494 341.84 438Z" style=""/><path class="tong" fill="#ff7f93" d="M372.0832 476.896 Q400 459.76 427.9168 476.896 Q400 483.17920000000004 372.0832 476.896Z" style=""/><path class="bek-lijn" fill="none" stroke="#2b2233" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M341.84 438 Q370.92 462 400 440 Q429.08 462 458.16 438"/>
+        <path d="M374 400 Q400 388 426 400 Q424 420 400 430 Q376 420 374 400Z" fill="#ff7f93" stroke="#2b2233" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+    
+    
+  </g></svg>

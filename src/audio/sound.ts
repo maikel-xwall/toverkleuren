@@ -127,6 +127,19 @@ class Sound {
     (SYNTH[name] ?? generic(name))(this.ac, this.sfx, this.ac.currentTime + 0.01);
   }
 
+  /** Spinnende poes: laag geruis dat ongeveer 24 keer per seconde aanzwelt. */
+  speelSpin(duur: number) {
+    if (!this.ac || !settings.get().geluid) return;
+    const ac = this.ac, n = Math.ceil(ac.sampleRate * duur), buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0);
+    let laag = 0;
+    for (let i = 0; i < n; i++) {
+      const t = i / ac.sampleRate;
+      laag += (Math.random() * 2 - 1 - laag) * 0.06;
+      d[i] = laag * 2.6 * (0.5 + 0.5 * Math.sin(2 * Math.PI * 24 * t)) ** 2 * Math.sin(Math.PI * t / duur) ** 0.5;
+    }
+    const s = ac.createBufferSource(); s.buffer = buf; s.connect(this.sfx); s.start();
+  }
+
   heeft(name: string) { return fileByName.has(name); }
   /** Een lang bestand (zoals een ingesproken verhaaltje), met duur en stopknop. */
   async speelLang(name: string): Promise<{ duur: number; stop: () => void } | null> {
@@ -199,9 +212,9 @@ class Sound {
     if (this.musicNode) { this.musicNode.stop(); this.musicNode = null; }
   }
   /** Muziek zachter tijdens het tot leven komen. */
-  duck(on: boolean | 'stil') {
+  duck(on: boolean | 'stil' | 'uit') {
     if (!this.ac) return;
-    this.musicGain.gain.setTargetAtTime(on === 'stil' ? 0.04 : on ? 0.12 : 0.35, this.ac.currentTime, 0.2);
+    this.musicGain.gain.setTargetAtTime(on === 'uit' ? 0 : on === 'stil' ? 0.04 : on ? 0.12 : 0.35, this.ac.currentTime, 0.2);
   }
   suspendAll(hidden: boolean) {
     if (!this.ac) return;

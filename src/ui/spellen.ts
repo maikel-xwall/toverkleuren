@@ -25,6 +25,7 @@ import * as milan from './games/milan';
 import * as tekentalent from './games/tekentalent';
 import * as memory from './games/memory';
 import * as raakhetplaatje from './games/raakhetplaatje';
+import * as poes from './games/poes';
 import { xwallSpel } from './games/xwall';
 import { DIEREN, DOELKLEUREN, GETAL, KLEUR_DINGEN, TEL_DINGEN, TEL_RONDES, een, hoofd } from './spelData';
 
@@ -42,6 +43,7 @@ export const SPELLEN: SpelInfo[] = [
   { id: 'prinses', naam: 'Prinses Mila', kleur: '#f6e1ff', start: prinses.start },
   { id: 'restaurant', naam: "Mila's restaurant", kleur: '#ffe2cc', start: restaurant.start },
   { id: 'milan', naam: 'Super Milan', kleur: '#d9ecff', start: milan.start },
+  { id: 'poes', naam: 'Pratende poes', kleur: '#ffe6c7', start: poes.start },
   { id: 'tekentalent', naam: 'Tekentalent', kleur: '#e4e6ff', start: tekentalent.start },
   { id: 'memory', naam: 'Memory', kleur: '#d3f2dc', start: memory.start },
   { id: 'raakhetplaatje', naam: 'Raak het plaatje', kleur: '#ffe0d1', start: raakhetplaatje.start },

@@ -460,6 +460,8 @@ img { -webkit-user-drag: none; }
 /* sub-menu living colouring pages: 5 worlds */
 @media (orientation: landscape) { .mila-spellen.levend-tegels { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: minmax(96px, 1fr); } }
 @media (orientation: portrait) { .mila-spellen.levend-tegels { grid-template-rows: repeat(3, minmax(96px, 1fr)); } }
-/* spelletjes: twenty-one tiles, 7 x 3 on its side and 3 x 7 upright, so everything stays in view */
-@media (orientation: landscape) { .mila-spellen.spelletjes-tegels { grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(96px, 1fr)); } .spelletjes-tegels .tegel { padding-inline: 4px; } .spelletjes-tegels .tegel > span { font-size: clamp(11px, 1.4vw, 24px); } }
-@media (orientation: portrait) { .mila-spellen.spelletjes-tegels { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(7, minmax(84px, 1fr)); } .spelletjes-tegels .tegel { padding-inline: 4px; } .spelletjes-tegels .tegel > span { font-size: clamp(11px, 3.2vw, 24px); } }
+/* spelletjes: 8 in a row on its side and 4 in a row upright. Rows are added by themselves, so a new game never falls out of view; above 24 games the page scrolls */
+.mila-spellen.spelletjes-tegels { grid-template-rows: none; grid-auto-rows: minmax(76px, 1fr); }
+.spelletjes-tegels .tegel { padding-inline: 2px; }
+@media (orientation: landscape) { .mila-spellen.spelletjes-tegels { grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: none; } .spelletjes-tegels .tegel > span { font-size: clamp(10px, 1.25vw, 24px); } }
+@media (orientation: portrait) { .mila-spellen.spelletjes-tegels { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; } .spelletjes-tegels .tegel > span { font-size: clamp(10px, 2.7vw, 24px); } }

@@ -1,0 +1,42 @@
+/* Game "Pratende poes" */
+.speelveld.poes-veld { position: static; padding: 0; }
+.screen.spel:has(.poes-veld) { overflow: hidden; background: #f9dcbf; }
+.screen.spel:has(.poes-veld) .spel-kop { position: relative; z-index: 3; }
+.screen.spel:has(.poes-veld) .rondes { padding: 6px 10px; border-radius: 999px; background: rgba(255, 255, 255, .8); }
+.poes-podium { position: absolute; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+/* the room is drawn far beyond the cat, so it fills every screen shape */
+.poes-svg { position: absolute; left: 0; right: 0; width: 100%; top: calc(84px + var(--safe-t)); height: calc(100% - 232px - var(--safe-t) - var(--safe-b)); overflow: visible; }
+.poes-svg [data-raak] { cursor: pointer; }
+
+.poes-balk { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(16px + var(--safe-b)); display: flex; justify-content: center; align-items: center; gap: 18px; }
+.poes-stemmen { display: flex; gap: 8px; padding: 8px; border-radius: 999px; background: rgba(255, 255, 255, .85); box-shadow: 0 5px 0 rgba(43, 34, 51, .18); }
+.poes-knop { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; }
+.poes-knop svg { width: 82%; height: 82%; }
+.poes-knop.nu { background: #ffd866; box-shadow: inset 0 0 0 4px #2b2233; }
+.poes-eten { width: 76px; height: 76px; background: #fff; box-shadow: 0 5px 0 rgba(43, 34, 51, .18); }
+
+.poes-mic, .poes-golf { position: absolute; z-index: 2; left: 50%; bottom: calc(108px + var(--safe-b)); }
+.poes-mic { width: 104px; height: 104px; margin-left: -52px; border-radius: 50%; display: grid; place-items: center; background: #e5484d; box-shadow: 0 7px 0 #a82e33, 0 0 0 7px #fff; animation: poes-klop 1.3s ease-in-out infinite; }
+.poes-mic[hidden] { display: none; }
+.poes-mic.wacht { opacity: .6; animation: none; }
+@keyframes poes-klop { 50% { transform: scale(1.09); } }
+.poes-golf { display: flex; align-items: center; justify-content: center; gap: 7px; width: 112px; height: 52px; margin-left: -56px; border-radius: 999px; background: #fff; box-shadow: 0 5px 0 rgba(43, 34, 51, .18); opacity: 0; transform: translateY(12px); transition: opacity .2s, transform .2s; pointer-events: none; }
+.oor-open .poes-golf { opacity: 1; transform: none; }
+.poes-golf i { width: 9px; height: 34px; border-radius: 9px; background: #2f9c95; transform: scaleY(.25); }
+.hoort .poes-golf i { background: #e5484d; }
+
+.screen.spel:has(.poes-veld) .spel-zin { bottom: auto; top: calc(92px + var(--safe-t)); }
+
+@media (orientation: landscape) {
+  .poes-svg { top: calc(8px + var(--safe-t)); height: calc(100% - 20px - var(--safe-t) - var(--safe-b)); }
+  .screen.spel:has(.poes-veld) .spel-kop { pointer-events: none; }
+  .screen.spel:has(.poes-veld) .spel-kop .btn { pointer-events: auto; }
+  .screen.spel:has(.poes-veld) .rondes { margin-right: auto; }
+  .poes-balk { left: auto; right: calc(16px + var(--safe-r)); gap: 12px; }
+  .poes-mic, .poes-golf { left: calc(90px + var(--safe-l)); bottom: calc(28px + var(--safe-b)); }
+  .screen.spel:has(.poes-veld) .spel-zin { top: auto; bottom: calc(104px + var(--safe-b)); max-width: 46vw; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .poes-knop { width: 52px; height: 52px; } .poes-eten { width: 62px; height: 62px; } .poes-stemmen { gap: 4px; padding: 6px; }
+  .poes-mic { width: 84px; height: 84px; margin-left: -42px; }
+}
