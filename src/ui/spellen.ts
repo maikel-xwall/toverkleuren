@@ -86,10 +86,31 @@ function tegelMenu(tegels: HTMLElement[], terug: string, terugIcoon: string, ter
   return { el, destroy: () => hint.destroy() };
 }
 
+const PER_PAGINA = 12;                                       // 3 x 4 upright, 6 x 2 on its side
+/** The page that is open; after a game you come back to the same page. */
+let spelPagina = 0;
 export function spellenScreen(): Screen {
   const tegels = SPELLEN.map(s => spelTegel(s.id, s.naam, s.kleur, `#/spel/${s.id}`));
   tegels.splice(4, 0, spelTegel('levend', LEVEND, '#fff3c4', '#/levend'));
-  return tegelMenu(tegels, '#/', icons.home, t.thuis, 'spelletjes-tegels');
+  const menu = tegelMenu(tegels, '#/', icons.home, t.thuis, 'spelletjes-tegels');
+  // pages: a new game in SPELLEN gets its place by itself, and after PER_PAGINA tiles a new page starts
+  const paginas = Math.ceil(tegels.length / PER_PAGINA);
+  const grid = menu.el.querySelector<HTMLElement>('.tegels')!;
+  const stippen = h('div', { class: 'pagina-stippen' }, ...Array.from({ length: paginas }, () => h('i')));
+  const toon = (p: number, kant = 0) => {
+    spelPagina = Math.max(0, Math.min(paginas - 1, p));
+    grid.replaceChildren(...tegels.slice(spelPagina * PER_PAGINA, (spelPagina + 1) * PER_PAGINA));
+    vorige.classList.toggle('leeg', spelPagina === 0); vorige.disabled = spelPagina === 0;
+    volgende.classList.toggle('leeg', spelPagina === paginas - 1); volgende.disabled = spelPagina === paginas - 1;
+    [...stippen.children].forEach((s, i) => s.classList.toggle('nu', i === spelPagina));
+    stippen.setAttribute('aria-label', `Pagina ${spelPagina + 1} van ${paginas}`);
+    if (kant) grid.animate([{ transform: `translateX(${kant * 60}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'ease-out' });
+  };
+  const vorige = button('rond pagina-knop', icons.back, () => toon(spelPagina - 1, -1), { label: 'Vorige pagina' });
+  const volgende = button('rond pagina-knop volgende', icons.back, () => toon(spelPagina + 1, 1), { label: 'Volgende pagina' });
+  if (paginas > 1) menu.el.append(h('div', { class: 'pagina-balk' }, vorige, stippen, volgende));
+  toon(spelPagina);
+  return menu;
 }
 
 export function levendScreen(): Screen {

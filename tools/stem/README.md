@@ -6,6 +6,8 @@ Current voice: **a parent's own voice**, imitated with Coqui XTTS-v2 from a shor
 
 Fallback voice: **Ronnie** (Piper, `nl_NL-ronnie-medium`, license CC0, speed 1.1). See below.
 
+Exception: the sentences of Pratende poes (`src/ui/games/poes-zinnen.ts`) are spoken by the cat itself: ElevenLabs voice Melanie, raised with `verdraai()` from `src/ui/games/poes/stem.ts`. Recording everything again with another voice replaces them too, so restore those mp3s from git afterwards.
+
 ## Re-recording with Ronnie (Piper)
 
 ```bash

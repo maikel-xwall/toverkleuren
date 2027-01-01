@@ -460,8 +460,15 @@ img { -webkit-user-drag: none; }
 /* sub-menu living colouring pages: 5 worlds */
 @media (orientation: landscape) { .mila-spellen.levend-tegels { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: minmax(96px, 1fr); } }
 @media (orientation: portrait) { .mila-spellen.levend-tegels { grid-template-rows: repeat(3, minmax(96px, 1fr)); } }
-/* spelletjes: 8 in a row on its side and 4 in a row upright. Rows are added by themselves, so a new game never falls out of view; above 24 games the page scrolls */
-.mila-spellen.spelletjes-tegels { grid-template-rows: none; grid-auto-rows: minmax(76px, 1fr); }
-.spelletjes-tegels .tegel { padding-inline: 2px; }
-@media (orientation: landscape) { .mila-spellen.spelletjes-tegels { grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: none; } .spelletjes-tegels .tegel > span { font-size: clamp(10px, 1.25vw, 24px); } }
-@media (orientation: portrait) { .mila-spellen.spelletjes-tegels { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; } .spelletjes-tegels .tegel > span { font-size: clamp(10px, 2.7vw, 24px); } }
+/* spelletjes: pages of twelve tiles, 6 x 2 on its side and 3 x 4 upright, with a bar to turn the page */
+.spelletjes-tegels .tegel { padding-inline: 4px; }
+@media (orientation: landscape) { .mila-spellen.spelletjes-tegels { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(84px, 1fr)); padding-bottom: 10px; } .spelletjes-tegels .tegel > span { font-size: clamp(11px, 1.6vw, 26px); } }
+@media (orientation: portrait) { .mila-spellen.spelletjes-tegels { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(84px, 1fr)); padding-bottom: 10px; } .spelletjes-tegels .tegel > span { font-size: clamp(11px, 3.3vw, 26px); } }
+.pagina-balk { flex: none; display: flex; align-items: center; justify-content: center; gap: 22px; padding: 6px 16px calc(14px + var(--safe-b)); }
+.pagina-knop { background: #ffd23f; }
+.pagina-knop.volgende svg { transform: scaleX(-1); }
+.pagina-knop.leeg { visibility: hidden; }
+.pagina-stippen { display: flex; gap: 10px; }
+.pagina-stippen i { width: 14px; height: 14px; border-radius: 50%; background: rgba(43, 34, 51, .2); transition: transform .2s, background .2s; }
+.pagina-stippen i.nu { background: var(--ink); transform: scale(1.3); }
+@media (orientation: landscape) and (max-height: 500px) { .pagina-balk { padding: 2px 16px calc(8px + var(--safe-b)); } .pagina-knop { width: 54px; height: 54px; } }
