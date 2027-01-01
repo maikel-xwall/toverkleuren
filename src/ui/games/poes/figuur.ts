@@ -65,8 +65,20 @@ export const TEKENING = `<svg class="poes-svg" viewBox="0 0 800 1000" aria-label
 
 export type Stand = 'rust' | 'luister' | 'praat' | 'aai' | 'kietel' | 'schrik' | 'zwaai' | 'eet';
 
+export type Raak = 'kop' | 'buik' | 'staart' | 'poot';
+/** What the game needs from a cat: the 3D one (poes3d.ts), or this drawing on devices without WebGL. */
+export interface Poes {
+  stand: Stand;
+  zet(s: Stand, t: number): void;
+  kijkNaar(x: number, y: number, t: number): void;
+  beeld(t: number, dt: number, mond: { open: number; rond: number } | null, niveau: number): void;
+  plek(s: Raak): [number, number];
+  raak(x: number, y: number): Raak | null;
+  sluit(): void;
+}
+
 /** Moves the drawing: call beeld() every frame. */
-export class Figuur {
+export class Figuur implements Poes {
   stand: Stand = 'rust';
   private sinds = 0;
   private knip = 2;
@@ -182,7 +194,9 @@ export class Figuur {
     if (s === 'eet') { const g = Math.min(1, d / 0.75), x = 760 - 360 * g, yy = 900 - 420 * g - zin(g * Math.PI) * 210; hap.setAttribute('transform', `translate(${x} ${yy}) rotate(${-50 * g}) scale(${1.15 - g * 0.75})`); }
   }
   /** Middle of a part on the screen, for hearts and stars. */
-  plek(s: string): [number, number] { const r = this.q(s).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+  plek(s: Raak): [number, number] { const r = this.q(s === 'kop' ? '.kop' : `[data-raak=${s}]`).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+  raak(x: number, y: number) { return (document.elementFromPoint(x, y)?.closest('[data-raak]')?.getAttribute('data-raak') ?? null) as Raak | null; }
+  sluit() { /* nothing to clean up */ }
 }
 
 /* faces on the voice buttons */

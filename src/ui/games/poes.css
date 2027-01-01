@@ -6,6 +6,10 @@
 .poes-podium { position: absolute; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
 /* the room is drawn far beyond the cat, so it fills every screen shape */
 .poes-svg { position: absolute; left: 0; right: 0; width: 100%; top: calc(84px + var(--safe-t)); height: calc(100% - 232px - var(--safe-t) - var(--safe-b)); overflow: visible; }
+.poes-doek { position: absolute; inset: 0; width: 100%; height: 100%; display: block; animation: poes-in .5s ease-out; }
+@keyframes poes-in { from { opacity: 0; } }
+.poes-podium.laadt::after { content: ''; position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px; border-radius: 50%; border: 8px solid rgba(255, 255, 255, .6); border-top-color: #2f9c95; animation: poes-laad 1s linear infinite; }
+@keyframes poes-laad { to { transform: rotate(1turn); } }
 .poes-svg [data-raak] { cursor: pointer; }
 
 .poes-balk { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(16px + var(--safe-b)); display: flex; justify-content: center; align-items: center; gap: 18px; }

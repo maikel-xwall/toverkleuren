@@ -1,4 +1,4 @@
-// Game "Pratende poes": Noedel the cat repeats what you say in a funny voice. You can also stroke, tickle and feed her.
+// Game "Pratende poes": Noedel the cat (3D, or a drawing on a device without WebGL) repeats what you say in a funny voice. You can also stroke, tickle and feed her.
 // The microphone is only on while the game is on screen; the sound stays in memory on the device and is never stored or sent.
 import './poes.css';
 import type { Veld } from '../spellen';
@@ -9,16 +9,27 @@ import { stilte } from '../../audio/verhaal';
 import { settings } from '../../store/save';
 import { geefStempel } from '../beloning';
 import { RONDES } from '../spellen';
-import { Figuur, KNOP, TEKENING, type Stand } from './poes/figuur';
+import { Figuur, KNOP, TEKENING, type Poes, type Raak, type Stand } from './poes/figuur';
 import { Stem, verdraai, type StemSoort } from './poes/stem';
 import { GELUID_UIT, HOI, MIC_UIT, PRAAT } from './poes-zinnen';
 
 const wacht = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 
 export function start(v: Veld) {
-  const podium = h('div', { class: 'poes-podium', html: TEKENING });
-  const svg = podium.querySelector('svg') as SVGSVGElement;
-  const poes = new Figuur(svg);
+  const podium = h('div', { class: 'poes-podium laadt' });
+  v.veld.classList.add('poes-veld');
+  v.veld.replaceChildren(podium);
+  void (async () => {
+    let poes: Poes;
+    try { poes = await (await import('./poes/poes3d')).maakPoes3D(podium); }
+    catch (e) { console.warn('Pratende poes: no 3D, so the drawing', e); podium.innerHTML = TEKENING; poes = new Figuur(podium.querySelector('svg') as SVGSVGElement); }
+    if (v.weg) { poes.sluit(); return; }
+    speel(v, podium, poes);
+    podium.classList.remove('laadt');
+  })();
+}
+
+function speel(v: Veld, podium: HTMLElement, poes: Poes) {
   let soort: StemSoort = 'poes', laatste: Float32Array | null = null, sterren = 0, beurt = 0, bezig = false, wilMic = false, openen = false;
   const nu = () => performance.now() / 1000;
 
@@ -55,7 +66,7 @@ export function start(v: Veld) {
     v.ronde(++sterren);
     if (sterren === RONDES) {
       poes.zet('kietel', nu());
-      const [a, b] = poes.plek('.kop');
+      const [a, b] = poes.plek('kop');
       fx.spawn('sterren', a, b, 14, 0.9);
       await geefStempel('spel', 'poes');
     }
@@ -67,22 +78,23 @@ export function start(v: Veld) {
   const babbelt = async (tekst: string) => { const b = babbel = ++teller; await v.zeg(tekst); if (babbel === b) babbel = 0; };
 
   const reactie = (stand: Stand, duur: number, geluid: () => void) => doe(async geldig => { poes.zet(stand, nu()); geluid(); await wacht(duur); if (!geldig()) return; });
-  const hartjes = (s: string, n = 5) => { const [x, y] = poes.plek(s); fx.spawn('hartjes', x, y - 40, n, 0.6); };
+  const hartjes = (s: Raak, n = 5) => { const [x, y] = poes.plek(s); fx.spawn('hartjes', x, y - 40, n, 0.6); };
   const giechel = () => { for (let i = 0; i < 4; i++) setTimeout(() => { if (!v.weg && poes.stand === 'kietel') void sound.play('pop'); }, i * 190); };
-  const raak: Record<string, () => void> = {
-    kop: () => void reactie('aai', 1700, () => { spin(); hartjes('.kop'); }),
+  const raak: Record<Raak, () => void> = {
+    kop: () => void reactie('aai', 1700, () => { spin(); hartjes('kop'); }),
     buik: () => void reactie('kietel', 1100, giechel),
     staart: () => void reactie('schrik', 1100, () => void sound.play('dier-kat')),
     poot: () => void reactie('zwaai', 1300, () => void sound.play('kies'))
   };
   /** Purring: low noise that swells about 24 times per second. */
   const spin = () => { void sound.speelSpin(1.5); };
-  svg.addEventListener('pointerdown', e => {
+  podium.addEventListener('pointerdown', e => {
+    if ((e.target as Element).closest('button, .poes-balk')) return;
     poes.kijkNaar(e.clientX, e.clientY, nu());
-    const deel = (e.target as Element).closest('[data-raak]')?.getAttribute('data-raak');
+    const deel = poes.raak(e.clientX, e.clientY);
     if (deel && !openen) raak[deel]();
   });
-  const voer = () => void reactie('eet', 2000, () => { void sound.play('plop'); setTimeout(() => { if (!v.weg && poes.stand === 'eet') { void sound.play('bubbels'); hartjes('.kop', 3); } }, 800); });
+  const voer = () => void reactie('eet', 2000, () => { void sound.play('plop'); setTimeout(() => { if (!v.weg && poes.stand === 'eet') { void sound.play('bubbels'); hartjes('kop', 3); } }, 800); });
 
   /* microphone */
   const mic = button('poes-mic', KNOP.mic, () => void zetAan(), { label: 'Microfoon aanzetten', sound: null });
@@ -124,8 +136,6 @@ export function start(v: Veld) {
   const staafjes = [...golf.children] as HTMLElement[];
   podium.append(golf, mic, balk);
 
-  v.veld.classList.add('poes-veld');
-  v.veld.replaceChildren(podium);
   v.ronde(0);
   v.opdracht = () => { if (openen) return; if (laatste) void zegNa(false); else void spreek(stem.aan ? PRAAT : HOI); };
 
@@ -133,7 +143,7 @@ export function start(v: Veld) {
   const beeld = () => {
     if (v.weg) {
       document.removeEventListener('visibilitychange', verborgen);
-      stem.sluit(); laatste = null; sound.duck(false);
+      stem.sluit(); poes.sluit(); laatste = null; sound.duck(false);
       return;
     }
     const t = nu(), dt = Math.min(0.05, t - vorig); vorig = t;

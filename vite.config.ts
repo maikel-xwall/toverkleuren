@@ -45,7 +45,7 @@ export default defineConfig({
         // a new version takes over right away (otherwise it waits until every tab/app window is closed)
         skipWaiting: true,
         clientsClaim: true,
-        globPatterns: ['**/*.{js,css,html,svg,png,webp,mp3,m4a,ogg,wav,woff2,json}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,mp3,m4a,ogg,wav,woff2,json}', 'spel/poes/*.bin'],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         globIgnores: ['splash/**', 'spel/geluidenspel/*.webp', 'spel/tijdrace/Build/**', 'spel/tijdrace/mp/**', 'spel/gianttrouble/Build/**', 'spel/gianttrouble/pose/**', 'spel/spacebounce/Build/**', 'spel/zonequiz/Build/**', 'spel/duckshooters/Build/**', 'spel/zonequiz/mp/**'],
         // Raak het plaatje: each theme (3 to 4 MB) is fetched when it is chosen, and kept for offline use from then on
