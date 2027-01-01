@@ -1,6 +1,6 @@
 // Minoes in 3D: made in Blender (tools/poes3d), moved here. The room behind her is a picture from Blender with the same camera.
 import {
-  AmbientLight, Bone, BufferAttribute, BufferGeometry, CanvasTexture, CatmullRomCurve3, Color, ConeGeometry, DirectionalLight, Group, InstancedBufferAttribute, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial,
+  AmbientLight, Bone, BufferAttribute, BufferGeometry, CanvasTexture, CatmullRomCurve3, Color, ConeGeometry, DirectionalLight, Group, InstancedBufferAttribute, type Texture, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial,
   NeutralToneMapping, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Quaternion, Raycaster, Scene, ShadowMaterial, SkinnedMesh, SphereGeometry, SRGBColorSpace, TextureLoader, TubeGeometry, Vector2, Vector3, WebGLRenderer,
   type Material, type Object3D, type ShaderMaterial
 } from 'three';
@@ -8,9 +8,11 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import type { Poes, Raak, Stand } from './figuur';
 import { laadModel, leesBin, type Model } from './model';
 import { maakSpullen, DRINKEN, type Hap, type Kleding, type Spullen } from './spullen';
+import { maakSpeelgoed, type Hulp, type Prijs, type Speelgoed } from './speelgoed';
 import { gelaagd, oogbol, trui, TRUIEN, vacht, ZON } from './stof';
 
 type Punt = [string, number, number, number, number, number, number];            // bone, place, direction
+export type Kamer = 'kamer' | 'tuin' | 'strand' | 'sneeuw' | 'slaapkamer';
 interface Kleren { kop: { plek: Record<'kras' | 'jeuk' | 'wang', Punt[]> }; geo: Record<string, BufferGeometry> }
 
 const CAM = new Vector3(0, 1.25, 6.4), KAMER = { b: 6.2, laag: -1.05, hoog: 2.95 };   // the same as in tools/poes3d/kamer.py
@@ -39,7 +41,14 @@ export class Poes3D implements Poes {
   private ogen: { bol: Group; boven: Group; onder: Group }[] = []; private pupil: { value: number };
   private tong: Mesh; private tanden: Mesh[] = [];
   private spul: Spullen; private aan: Record<string, Group> = {}; private trui: ReturnType<typeof trui>; private truiNr = 0;
-  private hap: Hap = 'vis'; private waar = v3(0, 1.3, 0.7); private klit: { b: BufferAttribute; g: BufferGeometry; bot: Uint8Array; telt: Uint8Array }[] = []; private klitWeg = 1;
+  private hap: Hap = 'vis'; private waar = v3(0, 1.3, 0.7); private klit: { b: BufferAttribute; g: BufferGeometry; bot: Uint8Array; telt: Uint8Array; bad: BufferAttribute; bloot: boolean }[] = [];
+  private sg: Speelgoed; private huiden: Record<string, Object3D[]> = {}; private achter: Mesh; private kamers = new Map<Kamer, Texture>(); private isKamer: Kamer = 'kamer'; private lampen: [DirectionalLight, DirectionalLight, AmbientLight]; private donker = 0;
+  private inBed = false; private inBad = false; private badDoel: [number, number, number] | null = null; private hulp: Hulp = 'borstel'; private pluis = 0; private feestlicht = false;
+  /** Dancing: the style and the beat (set by the game every frame), and the kick of a clap. */
+  dansStijl = 0; tel = 0; private klapE = 0;
+  private bolP = v3(0.6, 0.145, 1.05); private bolDoel: Vector3 | null = null; private bolVast = false; private bolRol = new Vector3(); private plaats = v3(0, 0, 0); private sprongVan = v3(0, 0, 0);
+  private dotDoel: Vector3 | null = null; private dot = v3(0, 1, 0.8); private dotBij = 0;
+  private muisAan = false; private muisHop = -9; muisPraat = 0; private cadeauT = -1; private openT = -1; private klitWeg = 1;
   private borstelDoel: [number, number] | null = null; private metBorstel = false; private onder = 138;
   private plekken: Kleren['kop']['plek']; private krassen: { kras: Mesh; pleister: Group; t: number }[] = []; private klodders: { o: Mesh; t: number }[] = []; private jeuk = [0, 0, 0]; private koorts = 0; private ziek = 0; private loop = 0; private kwik = 0; private vlek: Mesh; private kop: SkinnedMesh;
   private trap = 0; private beelden = 0; private maat = ''; private straal = new Raycaster();
@@ -55,13 +64,14 @@ export class Poes3D implements Poes {
     this.cam.position.copy(CAM);
 
     const f = (CAM.z + 3.5) / CAM.z, achter = new Mesh(new PlaneGeometry(KAMER.b * f, (KAMER.hoog - KAMER.laag) * f), new MeshBasicMaterial({ map: kamer, toneMapped: false, depthWrite: false }));
+    this.achter = achter; this.kamers.set('kamer', kamer);
     achter.position.set(0, CAM.y + ((KAMER.hoog + KAMER.laag) / 2 - CAM.y) * f, -3.5); achter.renderOrder = -10; scene.add(achter);
 
     const zon = new DirectionalLight('#ffdcae', 3.1); zon.position.copy(ZON).multiplyScalar(6).add(v3(0, 1, 0)); zon.target.position.set(0, 0.9, 0);
     zon.castShadow = true; zon.shadow.mapSize.set(1024, 1024); zon.shadow.radius = 5; zon.shadow.bias = -0.002; zon.shadow.normalBias = 0.03;
     Object.assign(zon.shadow.camera, { left: -1.5, right: 1.5, top: 1.6, bottom: -1.4, near: 1, far: 11 });
     const vul = new DirectionalLight('#cfe2ff', 0.55); vul.position.set(4, 1.5, 2.5);
-    scene.add(zon, zon.target, vul, new AmbientLight('#ffeedd', 0.55));
+    const rondom = new AmbientLight('#ffeedd', 0.55); this.lampen = [zon, vul, rondom]; scene.add(zon, zon.target, vul, rondom);
     const grond = new Mesh(new PlaneGeometry(6, 4), new ShadowMaterial({ color: '#3a1f12', opacity: 0.36 })); grond.rotation.x = -Math.PI / 2; grond.position.set(0, 0.035, 0); grond.receiveShadow = true; scene.add(grond);
     const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d')!, g = x.createRadialGradient(64, 64, 4, 64, 64, 64);
     g.addColorStop(0, 'rgba(45,20,10,.85)'); g.addColorStop(0.45, 'rgba(45,20,10,.5)'); g.addColorStop(1, 'rgba(45,20,10,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
@@ -77,16 +87,17 @@ export class Poes3D implements Poes {
     };
     this.bont.uniforms.uLagen.value = LAGEN[0];
     let kop!: SkinnedMesh;
-    for (const d of ['lijf', 'staart', 'kop'] as const) {
-      const g0 = m.geo[d], n0 = g0.attributes.position.count, b0 = new BufferAttribute(new Float32Array(n0), 1), bot0 = new Uint8Array(n0), telt = new Uint8Array(n0); g0.setAttribute('aKlit', b0);
+    const bloot = kleren.geo.bloot;
+    for (const d of ['lijf', 'staart', 'kop', 'bloot'] as const) {
+      const g0 = d === 'bloot' ? bloot : m.geo[d], n0 = g0.attributes.position.count, b0 = new BufferAttribute(new Float32Array(n0), 1), bot0 = new Uint8Array(n0), telt = new Uint8Array(n0); g0.setAttribute('aKlit', b0); const bad0 = new BufferAttribute(new Float32Array(n0 * 3), 3); g0.setAttribute('aBad', bad0);
       for (let i = 0; i < n0; i++) { let h = 0; for (let k = 1; k < 4; k++) if (g0.attributes.skinWeight.getComponent(i, k) > g0.attributes.skinWeight.getComponent(i, h)) h = k; bot0[i] = g0.attributes.skinIndex.getComponent(i, h); telt[i] = g0.attributes.aVacht.getX(i) > 0.02 && g0.attributes.normal.getZ(i) > 0.25 ? 1 : 0; }
-      this.klit.push({ b: b0, g: g0, bot: bot0, telt });
-      const o = huid(bontLaag(m.geo[d]), this.bont); o.renderOrder = d === 'kop' ? 3 : 1;
-      const s = huid(m.geo[d], stil); s.castShadow = true;
+      this.klit.push({ b: b0, g: g0, bot: bot0, telt, bad: bad0, bloot: d === 'bloot' });
+      const o = huid(bontLaag(g0), this.bont); o.renderOrder = d === 'kop' ? 3 : 1;
+      const s = huid(g0, stil); s.castShadow = true; this.huiden[d] = [o, s];
       if (d === 'kop') kop = o;
     }
     this.kop = kop;
-    this.trui = trui(env); const t = huid(m.geo.trui, this.trui.m); t.castShadow = t.receiveShadow = true;
+    this.trui = trui(env); const t = huid(m.geo.trui, this.trui.m); t.castShadow = t.receiveShadow = true; this.huiden.trui = [t]; for (const o of this.huiden.bloot) o.visible = false;
 
     /* everything that sits on her head; positions are those of the resting pose */
     for (const b of ['kop', 'borst', 'romp', 'voet']) { const q = this.aan[b] = new Group(); q.position.copy(m.rust[b]).negate(); m.bot[b].add(q); }
@@ -125,8 +136,11 @@ export class Poes3D implements Poes {
       gg.setAttribute('aKleur', va(3, (_, k) => kl.toArray()[k])); gg.setAttribute('aVacht', va(1, () => haar)); gg.setAttribute('aKam', va(3, (_, k) => (k === 1 ? -0.5 : 0))); gg.setAttribute('aSchaduw', va(1, i => 0.75 + 0.25 * gg.attributes.normal.getY(i)));
       const o = new Mesh(bontLaag(gg), this.bont); o.frustumCulled = false; o.renderOrder = 5; return o;
     };
-    const S = this.spul = maakSpullen(env, kleren.geo, bontbol);
-    for (const { o, bot } of Object.values(S.kleren)) { o.visible = false; this.aan[bot].add(o); }
+    const S = this.spul = maakSpullen(env, kleren.geo, bontbol), G = this.sg = maakSpeelgoed(env, kleren.geo, g => { const o = new Mesh(bontLaag(g), this.bont); o.frustumCulled = false; return o; }, bontbol);
+    for (const o of [G.bed, G.bad, G.spons, G.douche, G.fohn, G.druppels.o, G.bellen.o, G.vlokken.o, G.discobol, G.wolbol, G.wolDraad, G.lichtje, G.cadeau, G.muis]) scene.add(o);
+    for (const o of [G.spons, G.douche, G.fohn]) o.visible = false; aanKop.add(G.slaapmuts, G.zangmic);
+    G.eendje.position.set(0.5, 0.77, 0.26); G.cadeau.position.set(0.52, 0.03, 0.9); G.muis.position.set(-0.52, 0.03, 0.72); G.muis.rotation.y = 0.22;
+    for (const { o, bot } of [...Object.values(S.kleren), ...Object.values(G.prijzen)]) { o.visible = false; this.aan[bot].add(o); }
     for (const o of [...Object.values(S.hapjes), S.borstel, S.zakdoek, S.tube]) { o.visible = false; scene.add(o); }
     for (const o of [S.snot, S.thermometer]) { o.visible = false; aanKop.add(o); }
     S.thermometer.position.set(0.11, 1.13, 0.66); S.thermometer.rotation.set(-1.15, 0.25, 0.75);
@@ -138,19 +152,19 @@ export class Poes3D implements Poes {
   }
 
   /* ---------- clothes ---------- */
-  trek(k: Kleding, aan: boolean) { this.spul.kleren[k].o.visible = aan; }
-  heeftAan(k: Kleding) { return this.spul.kleren[k].o.visible; }
+  trek(k: Kleding | Prijs, aan: boolean) { (k in this.spul.kleren ? this.spul.kleren[k as Kleding] : this.sg.prijzen[k as Prijs]).o.visible = aan; }
   zetTrui(n: number) { this.truiNr = (n + TRUIEN.length) % TRUIEN.length; return this.truiNr; }
   /* ---------- food ---------- */
   geef(h: Hap) { this.hap = h; return DRINKEN.includes(h) ? 'drink' as const : 'eet' as const; }
   /* ---------- brushing ---------- */
   maakWar() { this.klitWeg = 1; for (const k of this.klit) { const p = k.g.attributes.position; for (let i = 0; i < p.count; i++) k.b.setX(i, 0.55 + 0.45 * sin(p.getX(i) * 9 + 1) * sin(p.getY(i) * 8) * sin(p.getZ(i) * 7 + 2)); k.b.needsUpdate = true; } }
-  borstel(aan: boolean, plek: [number, number] | null = null) { this.metBorstel = aan; this.borstelDoel = plek; }
+  borstel(aan: boolean, plek: [number, number] | null = null, hulp: Hulp = 'borstel') { this.metBorstel = aan; this.borstelDoel = plek; this.hulp = hulp; }
   /** Brush at this place of the screen; gives how much of her hair is smooth (0..1). */
   kam(x: number, y: number): number {
     const r = this.host.getBoundingClientRect(), R = 0.24 * this.schaal, M = new Matrix4(), w = new Vector3(), e = new Matrix4().multiplyMatrices(this.cam.projectionMatrix, this.cam.matrixWorldInverse); let som = 0, n = 0;
     const px = x - r.left, py = y - r.top;
     for (const k of this.klit) {
+      if (k.bloot) continue;
       const p = k.g.attributes.position, mats = this.m.skelet.bones.map((b, i) => M.clone().multiplyMatrices(e, b.matrixWorld).multiply(this.m.skelet.boneInverses[i]));
       for (let i = 0; i < p.count; i++) {
         if (!k.telt[i]) continue;
@@ -165,6 +179,69 @@ export class Poes3D implements Poes {
   }
   /** The last bits become smooth by themselves. */
   gladjes() { this.klitWeg = 0; }
+  /* ---------- rooms ---------- */
+  async kamer(k: Kamer) {
+    this.isKamer = k; let t = this.kamers.get(k);
+    if (!t) { t = await new TextureLoader().loadAsync(`spel/poes/${k}.webp`); t.colorSpace = SRGBColorSpace; this.kamers.set(k, t); }
+    if (this.isKamer !== k) return;
+    const m = this.achter.material as MeshBasicMaterial; m.map = t; m.needsUpdate = true; this.v.flits = 0;
+  }
+  /** 0 = light on, 1 = light off. */
+  nacht(v: number) { this.donker = v; }
+  disco(aan: boolean) { this.feestlicht = aan; }
+  /* ---------- bed and bath ---------- */
+  bed(aan: boolean) { this.inBed = aan; this.sg.bed.visible = this.sg.slaapmuts.visible = aan; this.laatZien(); }
+  bad(aan: boolean) { this.inBad = aan; this.sg.bad.visible = aan; this.pluis = 0; this.badDoel = aan ? null : [0, 0, 0]; if (aan) this.vul(1, 0, 0); this.laatZien(); }
+  private laatZien() {
+    const z = (n: string, a: boolean) => { for (const o of this.huiden[n]) o.visible = a; };
+    z('trui', !this.inBad); z('bloot', this.inBad); z('lijf', !this.inBed); z('staart', !this.inBed);
+  }
+  private vul(a: number, b: number, c: number) { for (const k of this.klit) { for (let i = 0; i < k.bad.count; i++) k.bad.setXYZ(i, a, b, c); k.bad.needsUpdate = true; } }
+  /** In the bath: 0 = sponge (mud off, foam on), 1 = shower (foam off, wet), 2 = dryer. Gives how far it is (0..1). */
+  was(x: number, y: number, fase: 0 | 1 | 2): number {
+    const r = this.host.getBoundingClientRect(), R = 0.27 * this.schaal, w = new Vector3(), e = new Matrix4().multiplyMatrices(this.cam.projectionMatrix, this.cam.matrixWorldInverse), px = x - r.left, py = y - r.top; let som = 0, n = 0;
+    for (const k of this.klit) {
+      if (k.g === this.m.geo.lijf) continue;
+      const p = k.g.attributes.position, a = k.bad.array as Float32Array, mats = this.m.skelet.bones.map((b, i) => new Matrix4().multiplyMatrices(e, b.matrixWorld).multiply(this.m.skelet.boneInverses[i]));
+      for (let i = 0; i < p.count; i++) {
+        if (!k.telt[i] || p.getY(i) < 0.72) continue;
+        w.fromBufferAttribute(p, i).applyMatrix4(mats[k.bot[i]]);
+        const d = Math.hypot((w.x + 1) / 2 * r.width - px, (1 - w.y) / 2 * r.height - py) / R, s = d < 1 ? 0.3 * (1.15 - d) : 0.002, j = i * 3;
+        if (fase === 0) { a[j] = max(0, a[j] - s); if (d < 1) a[j + 1] = min(1, a[j + 1] + s * 0.8); som += a[j]; }
+        else if (fase === 1) { const q = min(a[j + 1], s); a[j + 1] -= q; a[j + 2] = min(1, a[j + 2] + s); som += a[j + 1]; }
+        else { a[j + 2] = max(0, a[j + 2] - s * 0.7); som += a[j + 2]; }
+        n++;
+      }
+      k.bad.needsUpdate = true;
+    }
+    return 1 - som / n;
+  }
+  /** The rest of her goes along by itself. */
+  wasKlaar(fase: 0 | 1 | 2) { this.badDoel = ([[0, 1, 0], [0, 0, 1], [0, 0, 0]] as [number, number, number][])[fase]; if (fase === 2) this.pluis = 1; }
+  /* ---------- dancing, toys, friend, present ---------- */
+  klap() { this.klapE = 1; }
+  wol(aan: boolean) { this.sg.wolbol.visible = aan; this.bolVast = false; this.bolDoel = null; this.plaats.set(0, 0, 0); this.bolP.set(0.5, 0.145, 1.05); }
+  private vloer(x: number, y: number) {       // the place on the floor (or in the air before her) under a finger
+    const r = this.host.getBoundingClientRect(); this.straal.setFromCamera(new Vector2((x - r.left) / r.width * 2 - 1, 1 - (y - r.top) / r.height * 2), this.cam); const q = this.straal.ray, b = r.width / 2 / this.schaal;
+    const g = q.direction.y < -0.02 ? q.at((0.145 - q.origin.y) / q.direction.y, new Vector3()) : v3(q.direction.x * 6, 0.145, 0.7);
+    g.x = max(-b * 0.72, min(b * 0.72, g.x)); g.z = max(0.62, min(1.5, g.z)); return g;
+  }
+  gooi(x: number, y: number) { this.bolDoel = this.vloer(x, y); this.bolVast = false; this.v.bolT = 0; this.bolRol.copy(this.bolP); }
+  spring(t: number) { const d = this.bolDoel ?? this.bolP; this.sprongVan.copy(this.plaats); this.plaats.set(d.x * 0.62, 0, max(0, d.z - 0.72)); this.zet('spring', t); }
+  vang(t: number) { this.bolVast = true; this.zet('vang', t); }
+  loslaten() { if (!this.bolVast) return; this.bolVast = false; this.bolRol.copy(this.bolP); this.v.bolT = 0; this.bolDoel = v3(this.plaats.x > 0 ? -0.5 : 0.5, 0.145, 1.1); this.sprongVan.copy(this.plaats); this.plaats.set(0, 0, 0); }
+  /** The little light: where the finger is, or gone. Gives true when she has caught it. */
+  licht(x: number | null, y = 0): boolean {
+    if (x === null) { this.dotDoel = null; return false; }
+    const r = this.host.getBoundingClientRect(); this.straal.setFromCamera(new Vector2((x - r.left) / r.width * 2 - 1, 1 - (y - r.top) / r.height * 2), this.cam); const q = this.straal.ray; this.dotDoel = q.at((0.62 - q.origin.z) / q.direction.z, new Vector3()); this.dotDoel.y = max(0.1, this.dotDoel.y);
+    if (this.dotBij > 0.5) { this.dotBij = 0; return true; } return false;
+  }
+  vriend(aan: boolean, t: number) { this.muisAan = aan; if (aan) this.muisHop = t; }
+  muisSpring(t: number) { this.muisHop = t; }
+  geefCadeau(t: number) { this.cadeauT = t; this.openT = -1; }
+  openCadeau(t: number) { this.openT = t; }
+  cadeauWeg() { this.cadeauT = -1; }
+  cadeauPlek() { return this.opScherm(this.sg.cadeau.getWorldPosition(new Vector3()).add(v3(0, 0.25, 0))); }
   /* ---------- doctor ---------- */
   maakZiek() { this.ziek = 1; this.koorts = 1; this.loop = 1; this.jeuk = [1, 1, 1]; this.krassen.forEach(k => { k.kras.visible = true; k.pleister.visible = false; }); }
   maakBeter(alles = false) { this.ziek = this.koorts = this.loop = 0; this.jeuk = [0, 0, 0]; this.krassen.forEach(k => { k.kras.visible = false; if (alles) k.pleister.visible = false; }); }
@@ -222,9 +299,14 @@ export class Poes3D implements Poes {
     if (s === 'meet') { open = 0.12; rond = 0.8; }
     if (s === 'plak' || s === 'smeer') open = max(open, d < 0.5 ? 0.25 : 0);
     if (s === 'trots') open = max(open, 0.5);
+    if (s === 'gaap') { open = sin(min(1, d / 1.7) * Math.PI) * 1.05; rond = 0.75; }
+    if (s === 'slaap') { open = 0.1 + max(0, sin(d * 1.96)) * 0.12; rond = 1; }
+    if (s === 'dans') open = max(open, 0.35 + 0.2 * sin(this.tel * Math.PI));
+    if (s === 'vang') open = max(open, 0.5);
+    if (s === 'spring') open = 0.4;
     const zk = z('ziek', this.ziek, 4);
     this.mond += (open - this.mond) * (1 - exp(-dt * 28)); this.ronding += (rond - this.ronding) * (1 - exp(-dt * 13));
-    const m = this.mond, lach = z('lach', s === 'kietel' || s === 'zwaai' || s === 'aai' ? 1 : s === 'eet' && d > 0.75 ? 0.9 : s === 'praat' ? 0.45 : s === 'schrik' || s === 'meet' ? 0 : s === 'trots' || s === 'kam' ? 1 : 0.6 - zk * 0.9, 10);
+    const m = this.mond, lach = z('lach', s === 'kietel' || s === 'zwaai' || s === 'aai' ? 1 : s === 'eet' && d > 0.75 ? 0.9 : s === 'praat' ? 0.45 : s === 'schrik' || s === 'meet' ? 0 : s === 'trots' || s === 'kam' || s === 'bad' || s === 'dans' || s === 'vang' || s === 'zing' || s === 'wacht' ? 1 : 0.6 - zk * 0.9, 10);
     this.kop.morphTargetInfluences![0] = m * 1.04; this.kop.morphTargetInfluences![1] = this.ronding * m * 0.95; this.kop.morphTargetInfluences![2] = lach;
     this.tong.visible = m > 0.04; for (const o of this.tanden) o.visible = m > 0.15; this.tong.position.set(0, (1 - m) * 0.07 - 0.004, (1 - m) * -0.13); this.tong.scale.set(1 - this.ronding * m * 0.3, 1, 1);
 
@@ -245,27 +327,47 @@ export class Poes3D implements Poes {
     if (s === 'snuit') { knik = 0.05 + sin(d * 16) * 0.03; kant = sin(d * 9) * 0.05; }
     if (s === 'trots') { hop = abs(sin(d * 5.2)) * 0.1; kant = sin(d * 5.2) * 0.1; draai = sin(d * 2.6) * 0.3; }
     if (s === 'kam') { kant = sin(t * 2.2) * 0.07; knik = 0.05; draai = this.borstelDoel ? kx * -0.12 : 0; }
-    const snel = s === 'kietel' || s === 'nies' ? 40 : 11; kant = z('kant', kant, snel); knik = z('knik', knik, 15); draai = z('draai', draai, 9);
+    let om = 0; const tb = this.tel, sw = sin(tb * Math.PI), hp = abs(sin(tb * Math.PI));
+    this.klapE *= exp(-dt * 4);
+    if (s === 'gaap') { knik = -0.22 * sin(min(1, d / 1.7) * Math.PI); kant = 0.05; }
+    if (s === 'slaap') { kant = 0.16 + sin(d * 0.98) * 0.01; knik = 0.06 + sin(d * 1.96) * 0.022; draai = 0.1; }
+    if (s === 'bad') { kant = sin(t * 2.2) * 0.07; knik = 0.02; draai = this.borstelDoel ? kx * -0.1 : 0; }
+    if (s === 'zing') { kant = sin(t * 2.1) * 0.12; knik = -0.07 - m * 0.06; draai = sin(t * 1.05) * 0.12; }
+    if (s === 'loer') { kant = sin(d * 24) * 0.02; knik = 0.16; draai = z('bolkijk', this.bolP.x * 0.9, 8); schud = sin(d * 24) * 0.012; }
+    if (s === 'vang') { kant = sin(d * 7) * 0.09; knik = 0.1; }
+    if (s === 'tikt') { draai = kx * 0.34; knik = -ky * 0.12; }
+    if (s === 'wacht') { hop = abs(sin(d * 6)) * 0.05; draai = 0.3; knik = 0.12; kant = sin(d * 6) * 0.05; }
+    if (s === 'dans') {
+      const st = this.dansStijl;
+      if (st === 0) { hop = hp * 0.09; kant = sw * 0.13; draai = sin(tb * Math.PI / 2) * 0.25; if (tb % 16 > 12) om = (tb % 16 - 12) / 4 * Math.PI * 2; }
+      if (st === 1) { hop = hp * 0.05; kant = sw * 0.17; draai = sin(tb * Math.PI) * 0.2; schud = sin(tb * Math.PI) * 0.08; if (tb % 16 > 14) om = (tb % 16 - 14) / 2 * Math.PI * 2; }
+      if (st === 2) { hop = hp * 0.03; draai = sw * 0.5; kant = sin(tb * Math.PI / 2) * 0.12; knik = hp * 0.1; }
+      if (st === 3) { const e = this.klapE; hop = e * (1 - e) * 1.0; kant = sin(t * 3) * 0.03 + e * 0.16 * (Math.floor(tb) % 2 ? 1 : -1); knik = -e * 0.08; }
+    }
+    const snel = s === 'kietel' || s === 'nies' || s === 'loer' ? 40 : s === 'dans' ? 22 : 11; kant = z('kant', kant, snel); knik = z('knik', knik, 15); draai = z('draai', draai, 9);
     B.kop.rotation.set(knik * 0.85 - ky * 0.13, draai, -kant * 0.9, 'YXZ');
     const adem = sin(t * 2.1) * 0.012, druk = s === 'schrik' && d > 0.45 && d < 0.75 ? -0.05 * sin((d - 0.45) / 0.3 * Math.PI) : 0;
     B.romp.rotation.set(0, draai * 0.12, -kant * 0.12 + sin(t * 1.05) * 0.008); B.borst.rotation.set(knik * 0.15, draai * 0.25, -kant * 0.16); B.borst.scale.set(1 + adem, 1 + adem * 0.6, 1 + adem * 1.6); B.kop.scale.set(1 / (1 + adem), 1 / (1 + adem * 0.6), 1 / (1 + adem * 1.6));
-    this.poes.position.set(schud, hop, 0); this.poes.scale.set(1 - druk * 0.6, 1 + druk, 1 - druk * 0.6);
+    const sp = s === 'spring' ? min(1, d / 0.42) : 1, px = this.sprongVan.x + (this.plaats.x - this.sprongVan.x) * sp, pz = this.sprongVan.z + (this.plaats.z - this.sprongVan.z) * sp; if (s === 'spring') hop = sin(sp * Math.PI) * 0.32;
+    const X = s === 'spring' ? (this.v.px = px) : z('px', this.plaats.x, 7), Z = s === 'spring' ? (this.v.pz = pz) : z('pz', this.plaats.z, 7), laag = z('laag', this.inBed ? -0.08 : s === 'loer' ? -0.05 : 0, 10);
+    this.poes.position.set(X + schud, hop + laag, Z); this.poes.rotation.set(s === 'loer' ? 0.06 : s === 'spring' ? sin(sp * Math.PI) * 0.16 : 0, om, 0); this.vlek.position.set(X, 0.04, Z); this.vlek.visible = !this.inBad && !this.inBed; this.poes.scale.set(1 - druk * 0.6, 1 + druk, 1 - druk * 0.6);
     (this.vlek.material as MeshBasicMaterial).opacity = 1 - hop * 3; this.vlek.scale.setScalar(1 + hop);
 
     /* ears */
-    const spits = z('spits', s === 'luister' ? 1 : s === 'aai' ? -1.3 : s === 'schrik' ? 1.4 : -zk * 1.1, 12), tril = s === 'luister' ? sin(t * 24) * min(0.07, niveau) : 0, tik = sin(t * 0.7) > 0.985 ? sin(t * 40) * 0.13 : 0, tik2 = sin(t * 0.53 + 2) > 0.985 ? sin(t * 40) * 0.13 : 0;
+    const spits = z('spits', s === 'luister' ? 1 : s === 'aai' ? -1.3 : s === 'schrik' ? 1.4 : s === 'spring' || s === 'loer' ? 0.8 : s === 'slaap' ? -0.9 : s === 'bad' ? -0.5 : -zk * 1.1, 12), tril = s === 'luister' ? sin(t * 24) * min(0.07, niveau) : 0, tik = sin(t * 0.7) > 0.985 ? sin(t * 40) * 0.13 : 0, tik2 = sin(t * 0.53 + 2) > 0.985 ? sin(t * 40) * 0.13 : 0;
     B.oorL.rotation.set(spits > 0 ? 0.1 * spits : 0.12 * -spits * -1, 0.15 * min(0, -spits), -spits * 0.13 + tril + tik + (spits < 0 ? -spits * 0.22 : 0)); B.oorR.rotation.set(spits > 0 ? 0.1 * spits : -0.12 * -spits, -0.15 * min(0, -spits), spits * 0.13 + tril - tik2 - (spits < 0 ? -spits * 0.22 : 0));
 
     /* eyes */
     if (t > this.knip + 0.17) this.knip = t + 1.6 + Math.random() * 3.5;
-    const dicht = t > this.knip ? sin((t - this.knip) / 0.17 * Math.PI) : 0, blij = s === 'aai' || s === 'kietel' || (s === 'eet' && d > 0.8) || s === 'snuit' || (s === 'nies' && d > 0.45 && d < 1.1) || (s === 'drink' && d > 0.5) || (s === 'trots' && sin(d * 2.6) > 0.2);
+    const dicht = t > this.knip ? sin((t - this.knip) / 0.17 * Math.PI) : 0, blij = s === 'aai' || s === 'kietel' || (s === 'eet' && d > 0.8) || s === 'snuit' || (s === 'nies' && d > 0.45 && d < 1.1) || (s === 'drink' && d > 0.5) || (s === 'trots' && sin(d * 2.6) > 0.2) || s === 'vang' || s === 'bad' && this.borstelDoel !== null || (s === 'zing' && sin(t * 0.8) > 0.3) || (s === 'dans' && tb % 8 > 5) || (s === 'gaap' && d > 0.3 && d < 1.6);
     const wijd = z('wijd', s === 'schrik' ? 1 : s === 'luister' ? 0.55 : s === 'praat' ? 0.25 + m * 0.3 : 0.15, 16) - zk * 1.25, lk = z('blij', blij ? 1 : 0, 18);
-    this.pupil.value = z('pupil', s === 'luister' || s === 'eet' ? 0.95 : s === 'schrik' ? 0.15 : 0.62, 10);
+    this.pupil.value = z('pupil', s === 'luister' || s === 'eet' || s === 'loer' || s === 'tikt' || s === 'wacht' ? 0.95 : s === 'schrik' ? 0.15 : 0.62, 10);
+    const sl = z('slaapt', s === 'slaap' ? 1 : 0, 3.5);
     for (const o of this.ogen) {
       o.bol.rotation.set(-ky * 0.3, kx * 0.38, 0);
       let b = -0.72 - wijd * 0.3 - ky * 0.16, l = 0.86 + wijd * 0.12 - lach * 0.1;            // the edge of each lid, as an angle from the middle
       b += (0.12 - b) * dicht; l += (0.14 - l) * dicht; b += (-0.32 - b) * lk; l += (-0.44 - l) * lk;
-      o.boven.rotation.x = b; o.onder.rotation.x = l;
+      b += (0.3 - b) * sl; l += (0.2 - l) * sl; o.boven.rotation.x = b; o.onder.rotation.x = l;
     }
 
     /* arms: where the paws go, in metres */
@@ -283,6 +385,22 @@ export class Poes3D implements Poes {
     if (s === 'trots') { beide(0.6, 1.02, 0.18); L.y += sin(d * 10.4) * 0.05; R.y -= sin(d * 10.4) * 0.05; hL = hR = [-0.6, 0, 0.3]; }
     if (s === 'nies') beide(d < 0.75 ? 0.3 : 0.12, d < 0.75 ? 0.75 : 0.9, 0.36);
     if (s === 'rust' && zk > 0.5) beide(0.17, 0.6, 0.34);
+    if (s === 'gaap') { beide(0.55, 1.05, 0.16); hL = hR = [-0.5, 0, 0.3]; }
+    if (this.inBed) { beide(0.3, 0.6, 0.2); hL = hR = [0, 0, 0]; }
+    if (this.inBad && s !== 'zwaai' && s !== 'trots') beide(0.36, 0.8, 0.42);
+    if (s === 'zing') { R.x = 0.13; R.y = 0.98; R.z = 0.44; L.x = -0.52 - sin(t * 2.1) * 0.08; L.y = 0.9 + sin(t * 2.1) * 0.12; L.z = 0.22; hL = [-0.5, 0, 0.3]; }
+    if (s === 'loer') beide(0.2, 0.52, 0.38);
+    if (s === 'spring') beide(0.18, 0.86, 0.46);
+    if (s === 'vang') beide(0.16, 0.74, 0.42);
+    if (s === 'wacht') beide(0.12, 0.84, 0.4);
+    if (s === 'tikt') { const D = this.dot, k = D.x - X > 0 ? R : L; k.x = D.x - X; k.y = D.y; k.z = 0.5; const a = k === R ? L : R; a.y = 0.66; a.z = 0.3; }
+    if (s === 'dans') {
+      const st = this.dansStijl, rechts = Math.floor(tb / 2) % 2 === 0;
+      if (st === 0) { const o = rechts ? R : L, a = rechts ? L : R, k = rechts ? 1 : -1; o.x = k * (0.55 + 0.08 * hp); o.y = 0.98 + 0.16 * hp; o.z = 0.16; a.x = -k * 0.3; a.y = 0.58; a.z = 0.3; hL = hR = [-0.4, 0, 0.3]; }
+      if (st === 1) { L.x = -0.5; R.x = 0.5; L.y = 0.78 + 0.14 * sw; R.y = 0.78 - 0.14 * sw; L.z = R.z = 0.28; hL = hR = [-0.4, 0, 0.3]; }
+      if (st === 2) { L.x = -0.34 + sw * 0.14; R.x = 0.34 + sw * 0.14; L.y = R.y = 0.68 + hp * 0.05; L.z = 0.3 + sw * 0.08; R.z = 0.3 - sw * 0.08; }
+      if (st === 3) { const e = this.klapE; beide(0.11 + (1 - e) * 0.2, 0.84 + e * 0.1, 0.4); }
+    }
     for (const [k, p, h] of [['L', L, hL], ['R', R, hR]] as const) this.arm(k, v3(z(k + 'x', p.x, 15), z(k + 'y', p.y + sin(t * 2.1) * 0.006, 15), z(k + 'z', p.z, 15)), [z(k + 'a', h[0], 12), z(k + 'b', h[1], 12), z(k + 'c', h[2], 20)]);
 
     /* tail */
@@ -300,14 +418,50 @@ export class Poes3D implements Poes {
     }
 
     /* brush: follows the finger, or waits beside her and shows how */
-    S.borstel.visible = this.metBorstel;
+    const G = this.sg, hulp = { borstel: S.borstel, spons: G.spons, douche: G.douche, fohn: G.fohn }[this.hulp]; for (const o of [S.borstel, G.spons, G.douche, G.fohn]) o.visible = this.metBorstel && o === hulp;
     if (this.metBorstel) {
       let bx = 0.42 + sin(t * 1.6) * 0.1, by = 1.55 - ((t * 0.55) % 1) * 0.45;
       if (this.borstelDoel) { const r = this.host.getBoundingClientRect(); this.straal.setFromCamera(new Vector2((this.borstelDoel[0] - r.left) / r.width * 2 - 1, 1 - (this.borstelDoel[1] - r.top) / r.height * 2), this.cam); const q = this.straal.ray.at((0.68 - CAM.z) / this.straal.ray.direction.z, new Vector3()); bx = q.x; by = q.y; }
-      const ox = this.v.bx ?? bx; S.borstel.position.set(z('bx', bx, 26), z('by', by, 26), z('bz', 0.64, 12)); S.borstel.rotation.set(0.12, 0, z('br', max(-0.7, min(0.7, (ox - bx) * 4)) + 0.5, 10));
+      const ox = this.v.bx ?? bx; hulp.position.set(z('bx', bx, 26), z('by', by, 26), z('bz', 0.64, 12)); hulp.rotation.set(0.12, 0, z('br', max(-0.7, min(0.7, (ox - bx) * 4)) + 0.5, 10));
+      if (this.hulp === 'douche') { hulp.position.y += 0.3; hulp.rotation.z = -0.1; if (this.borstelDoel) for (let i = 0; i < 2; i++) G.druppels.maak(hulp.position.clone().add(v3((Math.random() - 0.5) * 0.2, -0.05, (Math.random() - 0.5) * 0.12)), v3((Math.random() - 0.5) * 0.3, -1.8, -0.1), 0.5, 0.7 + Math.random() * 0.8); }
+      if (this.hulp === 'fohn') { hulp.position.x += 0.34; hulp.position.z += 0.1; hulp.rotation.z = -0.12; if (this.borstelDoel) this.wind.x -= 0.5 * sin(t * 30) * 0.25 + 0.16; }
+      if (this.hulp === 'spons' && this.borstelDoel && Math.random() < 0.3) G.bellen.maak(hulp.position.clone().add(v3((Math.random() - 0.5) * 0.3, 0.05, 0.05)), v3((Math.random() - 0.5) * 0.35, 0.25, 0.1), 1.6 + Math.random(), 0.4 + Math.random() * 0.8);
     }
     if (!this.klitWeg) for (const k of this.klit) { const a = k.b.array as Float32Array; if (a[0] < 0) continue; let top = 0; for (let i = 0; i < a.length; i++) { a[i] = a[i] < 0.004 ? 0 : a[i] * exp(-dt * 5); top = max(top, a[i]); } k.b.needsUpdate = true; if (!top) this.klitWeg = 2; }
     this.bont.uniforms.uGlans.value = z('glans', s === 'trots' ? 1 : 0, 3);
+
+    /* bath, bed, rooms and light */
+    if (this.badDoel) { let ver = 0; const q = 1 - exp(-dt * 4); for (const k of this.klit) { const a = k.bad.array as Float32Array; for (let i = 0; i < a.length; i++) { const e = this.badDoel[i % 3] - a[i]; a[i] += e * q; ver = max(ver, abs(e)); } k.bad.needsUpdate = true; } if (ver < 0.01) { this.vul(...this.badDoel); this.badDoel = null; } }
+    this.bont.uniforms.uPluis.value = z('haarpluis', this.pluis * 0.75, 2.5);
+    if (this.inBad) { G.eendje.position.y = 0.775 + sin(t * 1.7) * 0.012; G.eendje.rotation.set(sin(t * 1.3) * 0.08, sin(t * 0.4) * 0.6, sin(t * 1.9) * 0.08); if (Math.random() < dt * 1.2) G.bellen.maak(v3((Math.random() - 0.5) * 1.3, 0.8, (Math.random() - 0.3) * 0.5), v3((Math.random() - 0.5) * 0.1, 0.12, 0), 2.6, 0.4 + Math.random() * 0.8); }
+    if (this.isKamer === 'sneeuw') for (let i = 0; i < 2; i++) if (Math.random() < dt * 11) G.vlokken.maak(v3((Math.random() - 0.5) * 4.4, 2.9, Math.random() * 2.4 - 1.2), v3((Math.random() - 0.5) * 0.2, -0.42 - Math.random() * 0.2, 0), 7, 0.6 + Math.random());
+    G.druppels.stap(dt); G.bellen.stap(dt); G.vlokken.stap(dt);
+    const dk = z('donker', this.donker, 3), dc = z('disco', this.feestlicht ? 1 : 0, 3), fl = z('flits', 1, 5), am = this.achter.material as MeshBasicMaterial, K = { kamer: [1, 1, 1], tuin: [1.02, 1.03, 0.98], strand: [1.06, 1.03, 0.98], sneeuw: [0.95, 1, 1.1], slaapkamer: [1, 0.9, 0.86] }[this.isKamer];
+    const pc = (o: number) => 1 - dc * (0.34 - 0.3 * max(0, sin(tb * Math.PI / 2 + o))), rr = z('kr', K[0], 4) * (1 - dk * 0.62) * pc(0), gg = z('kg', K[1], 4) * (1 - dk * 0.52) * pc(2.1), bb = z('kb', K[2], 4) * (1 - dk * 0.22) * pc(4.2);
+    am.color.setRGB(fl * (1 - dk * 0.8) * pc(0) * (1 - dc * 0.25), fl * (1 - dk * 0.74) * pc(2.1) * (1 - dc * 0.25), fl * (1 - dk * 0.5) * pc(4.2) * (1 - dc * 0.25));
+    (this.bont.uniforms.uLicht.value as Color).setRGB(rr, gg, bb); this.gl.toneMappingExposure = 1.02 * (1 - dk * 0.42); this.lampen[0].color.setRGB(rr, 0.72 * gg, 0.43 * bb); this.lampen[2].color.setRGB(rr, 0.87 * gg, 0.74 * bb); this.lampen[1].intensity = 0.55 * (1 - dk * 0.3);
+    G.discobol.visible = dc > 0.02; G.discobol.position.set(-0.52, 2.06 + (1 - dc) * 0.9, 0.1); G.discobol.rotation.y = t * 1.2;
+    G.zangmic.visible = s === 'zing'; if (G.zangmic.visible) { G.zangmic.position.set(0.05, 1.1, 0.66); G.zangmic.rotation.set(-0.35, 0, 0.42); }
+    const vl = s === 'dans' || s === 'trots' ? 9 : 2.4; this.v.vl = (this.v.vl ?? 0) + dt * vl; G.vleugel.forEach((o, i) => { o.rotation.y = (i ? -1 : 1) * (0.25 + 0.3 * sin(this.v.vl)); });
+    if (G.prijzen.cape.o.visible) { const P = G.capeDoek.geometry.attributes.position; for (let i = 0; i < P.count; i++) { const u = (i % 25) / 24 - 0.5, q = Math.floor(i / 25) / 20; P.setXYZ(i, u * (0.52 + q * 0.95), 1.0 - q * 0.86 + abs(u) * 0.04, -0.26 - q * 0.2 + 0.05 * q * sin(u * 17 + t * 2.1) + 0.05 * q * sin(t * 1.6 + q * 4) + (0.25 - u * u) * 0.1 * (1 - q)); } P.needsUpdate = true; G.capeDoek.geometry.computeVertexNormals(); }
+
+    /* ball of wool and the little light */
+    if (G.wolbol.visible) {
+      const vp = this.bolP, oud = vp.clone(), bt = this.v.bolT = (this.v.bolT ?? 0) + dt;
+      if (this.bolVast) { const a = this.punt('handL', 0, -0.06, 0.05), b = this.punt('handR', 0, -0.06, 0.05); vp.lerp(a.add(b).multiplyScalar(0.5).add(v3(0, 0.02, 0.06)), 1 - exp(-dt * 18)); }
+      else if (this.bolDoel) { const g = min(1, bt / 0.75), e = 1 - (1 - g) ** 2; vp.lerpVectors(this.bolRol, this.bolDoel, e); vp.y = this.bolRol.y * (1 - e) + 0.145 * e + abs(sin(g * Math.PI * 2.5)) * 0.3 * (1 - g); }
+      const dx = vp.x - oud.x, dz = vp.z - oud.z; G.wolbol.position.copy(vp); G.wolbol.rotateOnWorldAxis(v3(1, 0, 0), dz / 0.145); G.wolbol.rotateOnWorldAxis(v3(0, 0, 1), -dx / 0.145);
+      if (s === 'loer' || s === 'rust') { this.blik = [max(-1, min(1, (vp.x - X) * 1.3)), -0.9]; this.volgendeBlik = t + 0.2; }
+    }
+    G.lichtje.visible = !!this.dotDoel; if (this.dotDoel) { this.dot.lerp(this.dotDoel, 1 - exp(-dt * 20)); G.lichtje.position.copy(this.dot); G.lichtje.position.z += 0.25; G.lichtje.scale.setScalar(1 + sin(t * 9) * 0.08); this.blik = [max(-1, min(1, this.dot.x * 1.6)), max(-1, min(1, (this.dot.y - 1.4) * 1.3))]; this.volgendeBlik = t + 0.3; const a = this.punt(this.dot.x > X ? 'handR' : 'handL', 0, -0.05); this.dotBij = Math.hypot(a.x - this.dot.x, a.y - this.dot.y) < 0.17 ? this.dotBij + dt : 0; } else this.dotBij = 0;
+
+    /* the mouse */
+    const mz = z('muis', this.muisAan ? 1 : 0, 6); G.muis.visible = mz > 0.02; if (G.muis.visible) {
+      const e = t - this.muisHop, h = e < 0.5 ? sin(e / 0.5 * Math.PI) * 0.22 : 0, dans = s === 'dans' ? hp * 0.06 : 0; G.muis.position.y = 0.03 + h + dans; G.muis.scale.setScalar(mz); G.muis.rotation.z = s === 'dans' ? sw * 0.12 : sin(t * 1.3) * 0.02; const o = z('muismond', this.muisPraat, 28);
+      G.muisKop.rotation.set(-o * 0.12 + sin(t * 1.1) * 0.02, sin(t * 0.6) * 0.14 + (this.muisPraat ? sin(t * 5) * 0.08 : 0.1), sin(t * 2.3) * 0.05); G.muisMond.scale.set(1 - o * 0.25, 0.1 + o * 0.95, 0.6); const kn = (t * 0.37) % 1 > 0.965 ? 0.1 : 1; for (const q of G.muisOgen) q.scale.y = 1.2 * kn;
+    }
+    /* the present */
+    G.cadeau.visible = this.cadeauT >= 0; if (G.cadeau.visible) { const e = t - this.cadeauT, o = this.openT >= 0 ? t - this.openT : -1, val = max(0, 1 - e / 0.5); G.cadeau.position.y = 0.03 + val * val * 1.6 + (o < 0 ? max(0, sin(t * 3)) ** 6 * 0.07 : 0); G.cadeau.rotation.set(0, -0.35 + (o < 0 ? sin(t * 22) * 0.05 * max(0, sin(t * 3)) : 0), 0); G.deksel.position.set(o > 0 ? o * 0.5 : 0, 0.31 + (o > 0 ? o * 2.2 - o * o * 2.4 : 0), 0); G.deksel.rotation.z = o > 0 ? -o * 4 : 0; G.cadeau.scale.setScalar(o > 0.9 ? max(0.001, 1 - (o - 0.9) * 3) : 1); if (s === 'rust') this.blik = [0.8, -0.8]; }
 
     /* doctor */
     S.thermometer.visible = s === 'meet'; this.kwik = s === 'meet' ? min(1, max(0, (d - 0.5) / 1.3)) * (this.koorts ? 0.95 : 0.5) : 0; S.kwik.scale.y = max(0.05, this.kwik);
@@ -349,6 +503,7 @@ export class Poes3D implements Poes {
   private opScherm(p: Vector3): [number, number] { const r = this.host.getBoundingClientRect(), q = p.project(this.cam); return [r.left + (q.x + 1) / 2 * r.width, r.top + (1 - q.y) / 2 * r.height]; }
   private punt(n: string, x = 0, y = 0, zz = 0) { const b = this.m.bot[n] as Bone; b.updateWorldMatrix(true, false); return b.localToWorld(v3(x, y, zz)); }
   plek(s: Raak) { return this.opScherm(s === 'kop' ? this.punt('kop', 0, 0.55, 0.3) : s === 'staart' ? this.punt('staart3') : s === 'poot' ? this.punt('handR') : this.punt('romp', 0, 0.2, 0.3)); }
+  raakMuis(x: number, y: number) { if (!this.muisAan) return false; const [a, b] = this.opScherm(this.sg.muis.getWorldPosition(new Vector3()).add(v3(0, 0.33, 0))); return Math.hypot(a - x, b - y) < 0.3 * this.schaal; }
   raak(x: number, y: number): Raak | null {
     const r = this.host.getBoundingClientRect(); this.straal.setFromCamera(new Vector2((x - r.left) / r.width * 2 - 1, 1 - (y - r.top) / r.height * 2), this.cam);
     const bij = (p: Vector3, a: number) => this.straal.ray.distanceToPoint(p) < a;
@@ -358,5 +513,5 @@ export class Poes3D implements Poes {
     for (let i = 1; i < 5; i++) if (bij(this.punt('staart' + i), 0.16)) return 'staart';
     return null;
   }
-  sluit() { this.scene.traverse(o => { const q = o as Mesh; q.geometry?.dispose(); for (const a of [q.material].flat()) a?.dispose(); }); this.gl.dispose(); this.gl.forceContextLoss(); this.gl.domElement.remove(); }
+  sluit() { for (const t of this.kamers.values()) t.dispose(); this.scene.traverse(o => { const q = o as Mesh; q.geometry?.dispose(); for (const a of [q.material].flat()) a?.dispose(); }); this.gl.dispose(); this.gl.forceContextLoss(); this.gl.domElement.remove(); }
 }

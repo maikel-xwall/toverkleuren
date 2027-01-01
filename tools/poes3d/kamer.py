@@ -1,29 +1,7 @@
-"""The living room of Minoes: renders public/spel/poes/kamer.webp, the picture behind her.
-   python3 tools/poes3d/kamer.py [width] [samples]   The camera is the same as in src/ui/games/poes/poes3d.ts."""
-import bpy, math, os, sys, random
-from mathutils import Vector
-B = int(sys.argv[1]) if len(sys.argv) > 1 else 2700; N = int(sys.argv[2]) if len(sys.argv) > 2 else 160
-UIT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../public/spel/poes/kamer.webp')
-CAM, BREED, LAAG, HOOG = (0, -6.4, 1.25), 6.2, -1.05, 2.95       # what the picture covers at the place of the cat
-bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; random.seed(3)
-def hexk(h): return [((c / 12.92) if c <= .04045 else ((c + .055) / 1.055) ** 2.4) for c in (int(h[i:i+2], 16) / 255 for i in (1, 3, 5))] + [1]
-def mat(naam, kleur, ruw=.6, **k):
-    m = bpy.data.materials.new(naam); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = hexk(kleur); b.inputs['Roughness'].default_value = ruw
-    for n, v in k.items(): b.inputs[n.replace('_', ' ')].default_value = v
-    return m
-def klaar(m, naam='x', rond=0, seg=3, glad=True):
-    o = bpy.context.object; o.name = naam; o.data.materials.append(m)
-    if rond: md = o.modifiers.new('b', 'BEVEL'); md.width = rond; md.segments = seg; md.limit_method = 'ANGLE'
-    if glad: bpy.ops.object.shade_smooth()
-    return o
-def doos(c, s, m, rond=.01): bpy.ops.mesh.primitive_cube_add(size=1, location=c); o = bpy.context.object; o.scale = s; bpy.ops.object.transform_apply(location=False, rotation=False); return klaar(m, rond=rond, glad=False)
-def bol(c, r, m, s=(1, 1, 1)): bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=r, location=c); bpy.context.object.scale = s; return klaar(m)
-def cil(c, r, h, m, r2=None, rond=.01, rot=(0, 0, 0)): bpy.ops.mesh.primitive_cone_add(vertices=64, radius1=r, radius2=r if r2 is None else r2, depth=h, location=c, rotation=rot); return klaar(m, rond=rond)
-def draad(ps, r, m, cyc=False):
-    cu = bpy.data.curves.new('d', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = r; cu.bevel_resolution = 3; s = cu.splines.new('NURBS'); s.points.add(len(ps) - 1); s.use_endpoint_u = True; s.use_cyclic_u = cyc
-    for p, q in zip(s.points, ps): p.co = (*q, 1)
-    o = bpy.data.objects.new('d', cu); sc.collection.objects.link(o); cu.materials.append(m); return o
-
+"""The rooms of Minoes: renders public/spel/poes/kamer.webp (day) and slaapkamer.webp (evening), the pictures behind her.
+   python3 tools/poes3d/kamer.py kamer|slaapkamer [width] [samples]"""
+from basis import *
+NACHT = len(sys.argv) > 1 and sys.argv[1] == 'slaapkamer'
 # floor: oak boards
 hout = mat('vloer', '#b9783f', .38); nt = hout.node_tree; L = nt.links.new; b = nt.nodes['Principled BSDF']
 co = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); br = nt.nodes.new('ShaderNodeTexBrick'); br.inputs['Scale'].default_value = 1; br.inputs['Brick Width'].default_value = 2.1; br.inputs['Row Height'].default_value = .2; br.inputs['Mortar Size'].default_value = .004; br.inputs['Mortar'].default_value = hexk('#5b3216')
@@ -32,19 +10,19 @@ ns = nt.nodes.new('ShaderNodeTexNoise'); ns.inputs['Scale'].default_value = 3; n
 mx = nt.nodes.new('ShaderNodeMixRGB'); mx.blend_type = 'MULTIPLY'; mx.inputs['Fac'].default_value = .55; rp = nt.nodes.new('ShaderNodeValToRGB'); rp.color_ramp.elements[0].position = .35; rp.color_ramp.elements[0].color = (.42, .33, .27, 1); rp.color_ramp.elements[1].position = .62; L(ns.outputs['Fac'], rp.inputs['Fac']); L(br.outputs['Color'], mx.inputs['Color1']); L(rp.outputs['Color'], mx.inputs['Color2']); L(mx.outputs['Color'], b.inputs['Base Color'])
 doos((0, -2, -.05), (14, 9, .1), hout, 0)
 # wall: soft green above white panels
-muur = mat('muur', '#9fbfa8', .9); wit = mat('wit', '#f4ead9', .5); doos((0, 2.3, 2.4), (14, .2, 5), muur, 0)
+muur = mat('muur', '#7c8cc6' if NACHT else '#9fbfa8', .9); wit = mat('wit', '#f4ead9', .5); doos((0, 2.3, 2.4), (14, .2, 5), muur, 0)
 doos((0, 2.18, .47), (14, .06, .94), wit, 0); doos((0, 2.13, .1), (14, .07, .2), wit, .015); doos((0, 2.13, .96), (14, .1, .05), wit, .015)
 for i in range(-7, 8):
     x = i * .78 + .39
     for a, c in (((.58, .03, .03), (x, 2.14, .82)), ((.58, .03, .03), (x, 2.14, .3)), ((.03, .03, .55), (x - .29, 2.14, .56)), ((.03, .03, .55), (x + .29, 2.14, .56))): doos(c, a, wit, .012)
 # window on the left, with curtains
 lucht = bpy.data.materials.new('lucht'); lucht.use_nodes = True; e = lucht.node_tree.nodes.new('ShaderNodeEmission'); g = lucht.node_tree.nodes.new('ShaderNodeTexGradient'); r = lucht.node_tree.nodes.new('ShaderNodeValToRGB'); c = lucht.node_tree.nodes.new('ShaderNodeTexCoord'); m = lucht.node_tree.nodes.new('ShaderNodeMapping'); m.inputs['Rotation'].default_value = (0, math.radians(90), 0)
-r.color_ramp.elements[0].color = hexk('#9fd4f2'); r.color_ramp.elements[1].color = hexk('#fff6e0'); e.inputs['Strength'].default_value = 1.5; l = lucht.node_tree.links.new; l(c.outputs['Generated'], m.inputs['Vector']); l(m.outputs['Vector'], g.inputs['Vector']); l(g.outputs['Color'], r.inputs['Fac']); l(r.outputs['Color'], e.inputs['Color']); l(e.outputs['Emission'], lucht.node_tree.nodes['Material Output'].inputs['Surface'])
+r.color_ramp.elements[0].color = hexk('#16235c' if NACHT else '#9fd4f2'); r.color_ramp.elements[1].color = hexk('#4a5cae' if NACHT else '#fff6e0'); e.inputs['Strength'].default_value = .8 if NACHT else 1.5; l = lucht.node_tree.links.new; l(c.outputs['Generated'], m.inputs['Vector']); l(m.outputs['Vector'], g.inputs['Vector']); l(g.outputs['Color'], r.inputs['Fac']); l(r.outputs['Color'], e.inputs['Color']); l(e.outputs['Emission'], lucht.node_tree.nodes['Material Output'].inputs['Surface'])
 X = -2.35; doos((X, 2.185, 2.05), (1.5, .02, 1.65), lucht, 0)
-groen = mat('struik', '#6fa04e', .9, Emission_Color=hexk('#7fb35a'), Emission_Strength=.5)
+groen = mat('struik', '#22384a' if NACHT else '#6fa04e', .9, Emission_Color=hexk('#7fb35a'), Emission_Strength=.0 if NACHT else .5)
 for i in range(9): bol((X - .7 + i * .175, 2.17, 1.42 + .07 * math.sin(i * 2.1)), .2, groen, (1, .03, 1))
 for a, c in (((1.66, .14, .09), (X, 2.15, 2.9)), ((1.9, .3, .07), (X, 2.1, 1.2)), ((.09, .14, 1.7), (X - .78, 2.15, 2.05)), ((.09, .14, 1.7), (X + .78, 2.15, 2.05)), ((.05, .08, 1.65), (X, 2.15, 2.05)), ((1.5, .08, .05), (X, 2.15, 2.25))): doos(c, a, wit, .012)
-stof = mat('gordijn', '#e7a05c', .95); messing = mat('messing', '#c99a4a', .3, Metallic=1.)
+stof = mat('gordijn', '#f0cf7a' if NACHT else '#e7a05c', .95); messing = mat('messing', '#c99a4a', .3, Metallic=1.)
 draad([(X - 1.25, 2.0, 3.06), (X + 1.25, 2.0, 3.06)], .022, messing)
 for k in (-1, 1):
     n = 90; vs, fs = [], []
@@ -83,7 +61,7 @@ for i, k in enumerate(('#e8795a', '#f2c14e', '#4f9aa0', '#e58aa0', '#f4ead9', '#
 # basket with a cushion behind her on the left, toys on the floor
 riet = mat('riet', '#c89a62', .8); M = Vector((-1.75, 1.05, 0))
 for j in range(7): R_ = .46 + .035 * j; draad([M + Vector((math.cos(t / 40 * 6.283) * R_ * (1.15), math.sin(t / 40 * 6.283) * R_ * .8, .05 + j * .055 + .012 * math.sin(t * 2.5 + j * 3.1))) for t in range(40)], .034, riet, True)
-k = bol(M + Vector((0, 0, .36)), .5, mat('kussen', '#6fa7b8', .95), (1.1, .76, .33))
+k = bol(M + Vector((0, 0, .36)), .5, mat('kussen', '#e6a3b8' if NACHT else '#6fa7b8', .95), (1.1, .76, .33))
 bol((1.45, -.35, .15), .15, mat('bal', '#4f9aa0', .85))
 for i in range(22):
     a, bb = random.random() * 3.14, random.random() * 3.14; u = Vector((math.cos(a) * math.sin(bb), math.sin(a) * math.sin(bb), math.cos(bb))); v = u.orthogonal().normalized(); w = u.cross(v)
@@ -91,26 +69,32 @@ for i in range(22):
 draad([(1.5, -.48, .03), (1.7, -.7, .012), (1.35, -.85, .012), (1.6, -1.05, .012), (1.95, -.95, .012)], .008, mat('dr3', '#4f9aa0', .9))
 # round rug with pile
 kleed = mat('kleed', '#e9b9a4', 1.); nt = kleed.node_tree; L = nt.links.new; co = nt.nodes.new('ShaderNodeTexCoord'); ln = nt.nodes.new('ShaderNodeVectorMath'); ln.operation = 'LENGTH'; rp = nt.nodes.new('ShaderNodeValToRGB'); rp.color_ramp.interpolation = 'CONSTANT'; el = rp.color_ramp.elements
-el[0].color = hexk('#f6e4cf'); el[1].position = .36; el[1].color = hexk('#e58f74'); 
-for p, kl in ((.52, '#f6e4cf'), (.74, '#f0b95c'), (.84, '#f6e4cf')): q = el.new(p); q.color = hexk(kl)
+el[0].color = hexk(('#efe6f5' if NACHT else '#f6e4cf')); el[1].position = .36; el[1].color = hexk(('#8f83c9' if NACHT else '#e58f74')); 
+for p, kl in ((.52, ('#efe6f5' if NACHT else '#f6e4cf')), (.74, ('#f0cf7a' if NACHT else '#f0b95c')), (.84, ('#efe6f5' if NACHT else '#f6e4cf'))): q = el.new(p); q.color = hexk(kl)
 L(co.outputs['Object'], ln.inputs[0]); dv = nt.nodes.new('ShaderNodeMath'); dv.operation = 'DIVIDE'; dv.inputs[1].default_value = 1.3; L(ln.outputs['Value'], dv.inputs[0]); L(dv.outputs[0], rp.inputs['Fac']); L(rp.outputs['Color'], nt.nodes['Principled BSDF'].inputs['Base Color'])
 bpy.ops.mesh.primitive_circle_add(vertices=96, radius=1.3, fill_type='TRIFAN', location=(0, .05, .012)); o = klaar(kleed)
 ps = o.modifiers.new('h', 'PARTICLE_SYSTEM').particle_system.settings; ps.type = 'HAIR'; ps.count = 42000; ps.hair_length = .035; ps.use_advanced_hair = True; ps.brownian_factor = .018; ps.root_radius = .5; ps.tip_radius = .25; ps.radius_scale = .008; ps.child_type = 'SIMPLE'; ps.rendered_child_count = 5; ps.child_radius = .02; ps.roughness_2 = .01
 
-# light: sun through a window behind us on the left, soft sky from the front
-W = sc.world = bpy.data.worlds.new('w'); W.use_nodes = True; W.node_tree.nodes['Background'].inputs[0].default_value = hexk('#ffe9d2'); W.node_tree.nodes['Background'].inputs[1].default_value = .42
-sun = bpy.data.lights.new('zon', 'SUN'); sun.energy = 4.2; sun.angle = .02; sun.color = (1, .86, .66); so = bpy.data.objects.new('zon', sun); sc.collection.objects.link(so); D = Vector((.52, 1, -.42)).normalized(); so.rotation_euler = D.to_track_quat('-Z', 'Y').to_euler()
-# the sun only comes in through four panes: a mask between sun and room, unseen by the camera
-zw = mat('masker', '#000000', 1); mid = Vector((-.15, 2.2, 1.75)) - D * 11; rot = D.to_track_quat('Z', 'Y')
-def plaat(x0, x1, y0, y1):
-    me = bpy.data.meshes.new('p'); me.from_pydata([rot @ Vector(p) + mid for p in ((x0, y0, 0), (x1, y0, 0), (x1, y1, 0), (x0, y1, 0))], [], [(0, 1, 2, 3)]); o = bpy.data.objects.new('p', me); sc.collection.objects.link(o); me.materials.append(zw)
-    for a in ('camera', 'diffuse', 'glossy', 'transmission'): setattr(o, 'visible_' + a, False)
-G = 30; w, h = 1.25, 1.25
-for a in ((-G, -w, -G, G), (w, G, -G, G), (-w, w, h, G), (-w, w, -G, -h), (-.05, .05, -h, h), (-w, w, -.05, .05)): plaat(*a)
-def vlak(c, doel, s, kracht, kleur):
-    l = bpy.data.lights.new('v', 'AREA'); l.energy = kracht; l.size = s; l.color = kleur; o = bpy.data.objects.new('v', l); sc.collection.objects.link(o); o.location = c; o.rotation_euler = (Vector(doel) - Vector(c)).to_track_quat('-Z', 'Y').to_euler()
-vlak((-3.6, -3.5, 4), (0, .5, .8), 2.6, 190, (1, .93, .84)); vlak((4, -3, 3.2), (.5, 1, 1), 2.5, 60, (.8, .9, 1)); vlak((X, 1.7, 2.1), (-.5, -1, .6), 1.4, 45, (.85, .94, 1))
-cd = bpy.data.cameras.new('c'); cam = bpy.data.objects.new('c', cd); sc.collection.objects.link(cam); sc.camera = cam; cam.location = CAM; cam.rotation_euler = (math.pi / 2, 0, 0); cd.sensor_fit = 'HORIZONTAL'; cd.angle = 2 * math.atan(BREED / 2 / -CAM[1]); cd.shift_y = ((LAAG + HOOG) / 2 - CAM[2]) / BREED
-cd.dof.use_dof = True; cd.dof.focus_distance = -CAM[1]; cd.dof.aperture_fstop = .42 * 1.6
-sc.render.engine = 'CYCLES'; sc.cycles.samples = N; sc.cycles.use_denoising = True; sc.cycles.adaptive_threshold = .03; sc.cycles.max_bounces = 6; sc.render.resolution_x = B; sc.render.resolution_y = round(B * (HOOG - LAAG) / BREED); sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = .25
-sc.render.image_settings.file_format = 'WEBP'; sc.render.image_settings.quality = 86; sc.render.filepath = UIT if B > 1500 else '/tmp/t/kamer.webp'; bpy.ops.render.render(write_still=True)
+if NACHT:
+    # evening: moon and stars behind the glass, a warm lamp and a string of lights
+    gloei = lambda n, k, s: mat(n, k, .5, Emission_Color=hexk(k), Emission_Strength=s)
+    bol((X + .38, 2.16, 2.55), .15, gloei('maan', '#fff3c4', 3.2), (1, .05, 1))
+    for i in range(26): bol((X - .68 + random.random() * 1.36, 2.165, 1.75 + random.random() * 1.05), .007 + random.random() * .011, gloei('ster', '#ffffff', 5), (1, .2, 1))
+    cil((1.45, 1.2, .45), .26, .06, wit); cil((1.45, 1.2, .22), .05, .44, wit); cil((1.45, 1.2, .62), .09, .28, mat('voet', '#e6a3b8', .3), .05, .02); cil((1.45, 1.2, .9), .25, .28, gloei('kap', '#ffcf8a', 1.6), .15, .004)
+    pts = [(-1.3 + i * .13, 2.08, 2.98 - .3 * (1 - ((i - 10) / 10) ** 2)) for i in range(21)]
+    for q in pts[1:-1:2]: bol((q[0], q[1] - .02, q[2] - .06), .032, gloei('lampje', '#ffd98a', 9))
+    wereld('#8fa0e0', .3); l = bpy.data.lights.new('lamp', 'POINT'); l.energy = 62; l.color = (1, .68, .36); l.shadow_soft_size = .16; o = bpy.data.objects.new('lamp', l); sc.collection.objects.link(o); o.location = (1.45, 1.0, 1.0)
+    vlak((-2.8, -3.5, 3.6), (0, .5, .8), 2.6, 125, (1, .82, .66)); vlak((X, 1.7, 2.1), (-.5, -1, .4), 1.4, 40, (.5, .62, 1)); vlak((3.5, -3, 3), (.5, 1, 1), 2.5, 34, (.75, .78, 1))
+else:
+    # light: sun through a window behind us on the left, soft sky from the front
+    W = sc.world = bpy.data.worlds.new('w'); W.use_nodes = True; W.node_tree.nodes['Background'].inputs[0].default_value = hexk('#ffe9d2'); W.node_tree.nodes['Background'].inputs[1].default_value = .42
+    sun = bpy.data.lights.new('zon', 'SUN'); sun.energy = 4.2; sun.angle = .02; sun.color = (1, .86, .66); so = bpy.data.objects.new('zon', sun); sc.collection.objects.link(so); D = Vector((.52, 1, -.42)).normalized(); so.rotation_euler = D.to_track_quat('-Z', 'Y').to_euler()
+    # the sun only comes in through four panes: a mask between sun and room, unseen by the camera
+    zw = mat('masker', '#000000', 1); mid = Vector((-.15, 2.2, 1.75)) - D * 11; rot = D.to_track_quat('Z', 'Y')
+    def plaat(x0, x1, y0, y1):
+        me = bpy.data.meshes.new('p'); me.from_pydata([rot @ Vector(p) + mid for p in ((x0, y0, 0), (x1, y0, 0), (x1, y1, 0), (x0, y1, 0))], [], [(0, 1, 2, 3)]); o = bpy.data.objects.new('p', me); sc.collection.objects.link(o); me.materials.append(zw)
+        for a in ('camera', 'diffuse', 'glossy', 'transmission'): setattr(o, 'visible_' + a, False)
+    G = 30; w, h = 1.25, 1.25
+    for a in ((-G, -w, -G, G), (w, G, -G, G), (-w, w, h, G), (-w, w, -G, -h), (-.05, .05, -h, h), (-w, w, -.05, .05)): plaat(*a)
+    vlak((-3.6, -3.5, 4), (0, .5, .8), 2.6, 190, (1, .93, .84)); vlak((4, -3, 3.2), (.5, 1, 1), 2.5, 60, (.8, .9, 1)); vlak((X, 1.7, 2.1), (-.5, -1, .6), 1.4, 45, (.85, .94, 1))
+render('slaapkamer' if NACHT else 'kamer')

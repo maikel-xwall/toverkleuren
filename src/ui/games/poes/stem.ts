@@ -3,7 +3,7 @@
 
 export type StemSoort = 'poes' | 'muis' | 'beer';
 const STEMMEN: Record<StemSoort, { toon: number; tempo: number }> = {
-  poes: { toon: 1.55, tempo: 1.05 },
+  poes: { toon: 2 ** (7 / 12), tempo: 1.05 },
   muis: { toon: 2.15, tempo: 1.12 },
   beer: { toon: 0.68, tempo: 0.95 }
 };
@@ -18,6 +18,8 @@ export class Luisteraar {
   private luid = 0;
   private top = 0;
   niveau = 0;
+  /** How long it has to be quiet before the phrase is over, and the longest phrase, in seconds. */
+  rust = 0.7; langst = 10;
   constructor(private sr: number, private opZin: (x: Float32Array) => void, private opBegin: () => void, private opNiets: () => void) {}
   get hoort() { return this.bezig; }
   wis() { this.voor = []; this.zin = []; this.bezig = false; this.stil = this.luid = this.top = this.niveau = 0; }
@@ -46,7 +48,7 @@ export class Luisteraar {
     this.zin.push(x);
     this.top = Math.max(this.top, rms);
     if (rms > Math.max(drempel * 0.8, this.top * 0.07)) { this.luid += dt; this.stil = 0; } else this.stil += dt;
-    if (this.stil > 0.7 || this.zin.length * dt > 10) {
+    if (this.stil > this.rust || this.zin.length * dt > this.langst) {
       const delen = this.zin, echt = this.luid > 0.16;   // shorter is a tap on the screen or a bump
       const weg = Math.max(0, Math.floor((this.stil - 0.15) / dt));
       this.wis();

@@ -65,7 +65,8 @@ export const TEKENING = `<svg class="poes-svg" viewBox="0 0 800 1000" aria-label
 
 export type Stand = 'rust' | 'luister' | 'praat' | 'aai' | 'kietel' | 'schrik' | 'zwaai' | 'eet'
   // only the 3D cat knows these
-  | 'drink' | 'boer' | 'trots' | 'nies' | 'meet' | 'snuit' | 'smeer' | 'plak' | 'kam';
+  | 'drink' | 'boer' | 'trots' | 'nies' | 'meet' | 'snuit' | 'smeer' | 'plak' | 'kam'
+  | 'gaap' | 'slaap' | 'bad' | 'dans' | 'zing' | 'loer' | 'spring' | 'vang' | 'tikt' | 'wacht';
 
 export type Raak = 'kop' | 'buik' | 'staart' | 'poot';
 /** What the game needs from a cat: the 3D one (poes3d.ts), or this drawing on devices without WebGL. */
@@ -203,7 +204,13 @@ export class Figuur implements Poes {
 
 /* faces on the voice buttons */
 const gezicht = (oren: string, kop: string, extra = '') => `<svg viewBox="0 0 100 100"><g stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${oren}<circle cx="50" cy="56" r="33" fill="${kop}"/>${extra}</g><circle cx="38" cy="52" r="5" fill="${INK}"/><circle cx="62" cy="52" r="5" fill="${INK}"/></svg>`;
+const noot = (k: string) => `<svg viewBox="0 0 100 100"><path d="M36 74 V24 L80 14 V64" fill="none" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/><ellipse cx="26" cy="76" rx="15" ry="11" fill="${k}" stroke="${INK}" stroke-width="5"/><ellipse cx="70" cy="66" rx="15" ry="11" fill="${k}" stroke="${INK}" stroke-width="5"/></svg>`;
 export const KNOP = {
+  lamp: `<svg viewBox="0 0 100 100"><path d="M50 10 C28 10 18 28 24 44 C28 55 36 58 37 68 H63 C64 58 72 55 76 44 C82 28 72 10 50 10Z" fill="#ffd23f" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M38 76 H62 M41 85 H59" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><path d="M42 44 L50 52 L58 44" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>`,
+  maan: `<svg viewBox="0 0 100 100"><path d="M62 12 A40 40 0 1 0 88 66 A34 34 0 0 1 62 12Z" fill="#8fa8f0" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M68 26 h16 l-16 18 h16" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  disco: noot('#a06be0'), samba: noot('#f08a3c'), twist: noot('#3fa9dc'),
+  klap: `<svg viewBox="0 0 100 100"><g stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"><path d="M22 56 C14 42 26 32 34 42 L52 62 C60 72 54 88 42 88 C30 88 26 68 22 56Z" fill="#ffcf9e"/><path d="M78 56 C86 42 74 32 66 42 L48 62 C40 72 46 88 58 88 C70 88 74 68 78 56Z" fill="#f2b27c"/></g><path d="M50 8 V24 M28 14 L35 27 M72 14 L65 27" stroke="#e5484d" stroke-width="6" stroke-linecap="round"/></svg>`,
+  lichtje: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="17" fill="#ff4a55" stroke="${INK}" stroke-width="4"/><path d="M50 10 V23 M50 77 V90 M10 50 H23 M77 50 H90 M22 22 L31 31 M69 69 L78 78 M78 22 L69 31 M31 69 L22 78" stroke="#ff8a92" stroke-width="7" stroke-linecap="round"/></svg>`,
   koffer: `<svg viewBox="0 0 100 100"><path d="M34 30 V22 Q34 14 42 14 H58 Q66 14 66 22 V30" fill="none" stroke="${INK}" stroke-width="7"/><rect x="10" y="29" width="80" height="56" rx="13" fill="#fff" stroke="${INK}" stroke-width="5"/><path d="M43 41 H57 V51 H67 V65 H57 V75 H43 V65 H33 V51 H43Z" fill="#e5484d"/></svg>`,
   poes: gezicht(`<path d="M20 46 V12 L46 26Z" fill="${BRUIN}"/><path d="M80 46 V12 L54 26Z" fill="${KARAMEL}"/>`, VACHT, '<path d="M46 62 H54 L50 67Z" fill="#ff7f93"/><path d="M38 70 Q44 76 50 70 Q56 76 62 70" fill="none"/>'),
   muis: gezicht('<circle cx="22" cy="28" r="18" fill="#ffb8c2"/><circle cx="78" cy="28" r="18" fill="#ffb8c2"/>', '#c9c6d6', '<circle cx="50" cy="66" r="5" fill="#ff7f93"/><path d="M42 76 Q50 82 58 76" fill="none"/>'),

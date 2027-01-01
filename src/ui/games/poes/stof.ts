@@ -20,17 +20,18 @@ export const ZON = new Vector3(-0.5, 0.72, 0.62).normalize();
 
 export function vacht() {
   return new ShaderMaterial({
-    uniforms: { uHaar: { value: haren() }, uLagen: { value: 16 }, uWind: { value: new Vector3() }, uZon: { value: ZON }, uTijd: { value: 0 }, uPlek: { value: Array.from({ length: 5 }, () => new Vector4(0, -9, 0, 0.05)) }, uRood: { value: [0, 0, 0, 0, 0] }, uBleek: { value: 0 }, uGlans: { value: 0 } },
+    uniforms: { uHaar: { value: haren() }, uLagen: { value: 16 }, uWind: { value: new Vector3() }, uZon: { value: ZON }, uTijd: { value: 0 }, uPlek: { value: Array.from({ length: 5 }, () => new Vector4(0, -9, 0, 0.05)) }, uRood: { value: [0, 0, 0, 0, 0] }, uBleek: { value: 0 }, uGlans: { value: 0 }, uPluis: { value: 0 }, uLicht: { value: new Color(1, 1, 1) } },
     vertexShader: /* glsl */`
-      attribute vec3 aKleur, aKam; attribute float aVacht, aSchaduw; attribute float aLaag, aKlit;
-      uniform float uLagen, uTijd; uniform vec3 uWind;
-      varying vec3 vRust, vRustN, vN, vK, vKleur, vOog; varying float vH, vAo, vLang, vKlit;
+      attribute vec3 aKleur, aKam; attribute float aVacht, aSchaduw; attribute float aLaag, aKlit; attribute vec3 aBad;
+      uniform float uLagen, uTijd, uPluis; uniform vec3 uWind;
+      varying vec3 vRust, vRustN, vN, vK, vKleur, vOog; varying float vH, vAo, vLang, vKlit; varying vec3 vBad;
       #include <common>
       #include <morphtarget_pars_vertex>
       #include <skinning_pars_vertex>
       void main() {
         vH = aLaag / (uLagen - 1.);
-        vRust = position; vRustN = normal; vKleur = aKleur; vAo = aSchaduw; vLang = aVacht; vKlit = aKlit;
+        vRust = position; vRustN = normal; vKleur = aKleur; vAo = aSchaduw; vLang = aVacht; vKlit = aKlit; vBad = aBad;
+        float lang = aVacht * (1. - .62 * aBad.z) * (1. - .5 * aBad.x) * (1. + uPluis);
         #include <beginnormal_vertex>
         #include <morphnormal_vertex>
         #include <skinbase_vertex>
@@ -45,17 +46,18 @@ export function vacht() {
         vec3 N = normalize(objectNormal);
         vec3 golf = vec3(sin(uTijd * 1.7 + position.y * 7.), 0., cos(uTijd * 1.3 + position.x * 8.)) * .05;
         // hairs bend over: the further out, the more along the surface
-        transformed += aVacht * (N * (vH * (1. - .28 * vH)) + (kam * .62 + uWind + golf) * vH * vH);
+        transformed += lang * (N * (vH * (1. - .28 * vH)) + (kam * .62 + uWind + golf) * vH * vH);
         // tangled hair stands up in tufts, all ways
         vec3 war = vec3(sin(dot(position, vec3(37., 21., 29.))), sin(dot(position, vec3(-23., 35., 17.)) + 2.), sin(dot(position, vec3(27., -33., 23.)) + 4.));
+        transformed += N * aBad.y * step(.004, aVacht) * (.012 + .05 * vH) * (1. + .45 * sin(dot(position, vec3(41., 33., 27.))) * sin(dot(position, vec3(-29., 37., 31.))));
         transformed += aVacht * aKlit * vH * (N * (.9 + .5 * war.y) + (war - N * dot(war, N)) * 1.9 - kam * .6 * vH);
         vec4 w = modelMatrix * vec4(transformed, 1.);
         vN = normalize(mat3(modelMatrix) * N); vK = normalize(mat3(modelMatrix) * kam + vN * .55); vOog = cameraPosition - w.xyz;
         gl_Position = projectionMatrix * viewMatrix * w;
       }`,
     fragmentShader: /* glsl */`
-      uniform sampler2D uHaar; uniform vec3 uZon; uniform float uLagen, uBleek, uGlans, uRood[5]; uniform vec4 uPlek[5];
-      varying vec3 vRust, vRustN, vN, vK, vKleur, vOog; varying float vH, vAo, vLang, vKlit;
+      uniform sampler2D uHaar; uniform vec3 uZon; uniform float uLagen, uBleek, uGlans, uRood[5]; uniform vec4 uPlek[5]; uniform vec3 uLicht;
+      varying vec3 vRust, vRustN, vN, vK, vKleur, vOog; varying float vH, vAo, vLang, vKlit; varying vec3 vBad;
       void main() {
         vec3 p = vRust * 3.6, dx = dFdx(p), dy = dFdy(p), a = abs(vRustN);
         float h, groot;
@@ -67,6 +69,7 @@ export function vacht() {
           if (kaal > .9) discard;
           float rand = max(fwidth(h) * .9, .05);
           dek = smoothstep(vH * .97 - rand, vH * .97 + rand, h);
+          dek = max(dek, smoothstep(.3, .6, vBad.y) * (1. - kaal));       // foam closes up
           if (dek < .06) discard;
         }
         vec3 N = normalize(vN), K = normalize(vK), O = normalize(vOog);
@@ -78,13 +81,16 @@ export function vacht() {
         vec3 kleur = vKleur * (1. + (h - .5) * .16 * (1. - kaal));
         kleur = mix(kleur, vec3(dot(kleur, vec3(.3, .5, .2))) * vec3(.93, 1., .9), uBleek); kleur *= 1. - .3 * vKlit * (1. - h * .5);
         for (int i = 0; i < 5; i++) { float q = distance(vRust, uPlek[i].xyz) / uPlek[i].w; kleur = mix(kleur, vec3(.86, .07, .06), uRood[i] * (1. - smoothstep(i < 2 ? 0. : .6, 1., q))); }
+        float mo = vBad.x * .75 + .3 * sin(dot(vRust, vec3(11., 7., 9.)) + 1.) * sin(dot(vRust, vec3(-8., 12., 6.))) + .12 * (groot - .5);
+        mo = smoothstep(.42, .5, mo) * step(.05, vBad.x) * (1. - kaal); kleur = mix(kleur, vec3(.13, .065, .028) * (.7 + .6 * h), mo);
+        kleur *= 1. - .5 * vBad.z; float sc = smoothstep(.15, .6, vBad.y) * (1. - kaal); kleur = mix(kleur, vec3(.9, .95, 1.) * (.82 + .3 * groot), sc); diep = mix(diep, .95, sc);
         vec3 c = kleur * licht * diep;
         float kl = dot(K, normalize(uZon + O)); float glans = pow(max(0., 1. - kl * kl), 22.);
         c += vec3(1., .9, .75) * glans * (.07 + .3 * uGlans) * vH * zon * (1. - kaal);
         float rim = pow(1. - max(0., dot(N, O)), 3.); c += (kleur * .6 + .25) * vec3(1., .93, .82) * rim * .55 * vH * vAo * (.4 + .6 * smoothstep(-.6, .6, nl));
-        // wet lips and tongue
-        vec3 H = normalize(uZon + O); c += kaal * vec3(1.) * pow(max(0., dot(N, H)), 60.) * .22 * vAo;
-        gl_FragColor = vec4(c, dek);
+        // wet lips and tongue, wet hair and mud
+        vec3 H = normalize(uZon + O); c += pow(max(0., dot(N, H)), 40.) * vec3(1., .97, .9) * (vBad.z * .5 + mo * .22 + sc * .1) * vAo; c += kaal * vec3(1.) * pow(max(0., dot(N, H)), 60.) * .22 * vAo;
+        gl_FragColor = vec4(c * uLicht, dek);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,

@@ -20,5 +20,21 @@ export const JEUK = 'Ik heb jeuk! Smeer zalf op de rode plekjes.';
 export const KRAS = 'Au! Plak een pleister op de krasjes.';
 export const SNOT = 'Ik heb een snotneus. Pak de zakdoek!';
 export const BETER = 'Hoera, ik ben weer beter! Dank je wel!';
+/* sleeping, bath, dancing, playing, singing, rooms, presents */
+export const MOE = 'Ik ben moe. Doe jij het licht uit?';
+export const WAKKER = 'Huh? Wie maakt mij wakker?';
+export const MORGEN = 'Goedemorgen! Ik heb lekker geslapen!';
+export const VIES = 'Ik ben vies! Was jij mij?';
+export const SPOEL = 'Spoel het schuim maar af!';
+export const NAT = 'Brr, nu ben ik nat. Blaas jij mij droog?';
+export const SCHOON = 'Heerlijk, ik ben weer schoon!';
+export const DANS = 'Zullen we dansen? Kies maar een liedje!';
+export const KLAP = 'Klap in je handen, dan dans ik mee!';
+export const SPEEL = 'Tik op de vloer, dan vang ik het bolletje!';
+export const LICHTJE = 'Waar is het lichtje? Ik ga het pakken!';
+export const ZING = 'Zing maar een liedje!';
+export const KAMERS = 'Waar zullen we naartoe gaan?';
+export const CADEAU = 'Een cadeautje! Maak maar open!';
+export const VRIEND = 'Kijk, mijn vriendje Piep is er!';
 
-export const zinnen: string[] = [HOI, PRAAT, MIC_UIT, GELUID_UIT, KAM, MOOI, KLEREN, HONGER, LEKKER, OEPS, ZIEK, KOORTS, JEUK, KRAS, SNOT, BETER];
+export const zinnen: string[] = [MOE, WAKKER, MORGEN, VIES, SPOEL, NAT, SCHOON, DANS, KLAP, SPEEL, LICHTJE, ZING, KAMERS, CADEAU, VRIEND, HOI, PRAAT, MIC_UIT, GELUID_UIT, KAM, MOOI, KLEREN, HONGER, LEKKER, OEPS, ZIEK, KOORTS, JEUK, KRAS, SNOT, BETER];
