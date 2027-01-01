@@ -11,18 +11,18 @@ export const KAM = 'Mijn haar zit in de war. Kam jij mij?';
 export const MOOI = 'Wat ben ik mooi!';
 export const KLEREN = 'Wat zal ik aantrekken?';
 export const HONGER = 'Ik heb honger! Wat krijg ik?';
-export const LEKKER = 'Mmm, lekker!';
-export const OEPS = 'Oeps! Sorry!';
+export const LEKKER = 'Mmm, dat is lekker!';
+export const OEPS = 'Oeps, sorry hoor!';
 /* doctor */
 export const ZIEK = 'Ik ben ziek. Maak jij mij beter?';
 export const KOORTS = 'Ik heb koorts. Geef mij maar een drankje.';
 export const JEUK = 'Ik heb jeuk! Smeer zalf op de rode plekjes.';
-export const KRAS = 'Au! Plak een pleister op de krasjes.';
+export const KRAS = 'Au, dat doet zeer! Plak een pleister op de krasjes.';
 export const SNOT = 'Ik heb een snotneus. Pak de zakdoek!';
 export const BETER = 'Hoera, ik ben weer beter! Dank je wel!';
 /* sleeping, bath, dancing, playing, singing, rooms, presents */
 export const MOE = 'Ik ben moe. Doe jij het licht uit?';
-export const WAKKER = 'Huh? Wie maakt mij wakker?';
+export const WAKKER = 'Huh, wie maakt mij wakker?';
 export const MORGEN = 'Goedemorgen! Ik heb lekker geslapen!';
 export const VIES = 'Ik ben vies! Was jij mij?';
 export const SPOEL = 'Spoel het schuim maar af!';
