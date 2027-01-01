@@ -13,7 +13,7 @@ window.TR = (() => {
         d.getContext('2d', { alpha: false }).drawImage(video, x, 0, b, h, 0, 0, bw, bh); T.plek[i] = [x / w, b / w, b / h]; beelden.push(await createImageBitmap(d));
       }
       if (nu - lichtVan > 600) { lichtVan = nu; klein ??= Object.assign(document.createElement('canvas'), { width: 32, height: 18 }); const c = klein.getContext('2d', { willReadFrequently: true }); c.drawImage(video, 0, 0, 32, 18); const p = c.getImageData(0, 0, 32, 18).data; let som = 0; for (let i = 0; i < p.length; i += 4) som += (p[i] * 3 + p[i + 1] * 6 + p[i + 2]) / 10; T.licht = som / (p.length / 4); }
-      stempel = Math.max(stempel + 1, Math.round(nu)); werker.postMessage({ wat: 'beeld', beelden, stempel, tijd: nu / 1000, vakken }, beelden);
+      stempel = Math.max(stempel + 1, Math.round(nu)); werker.postMessage({ wat: 'beeld', beelden, stempel, tijd: nu / 1000, vakken, plek: T.plek }, beelden);
     } catch (e) { bezig = false; T.fout = String(e); }
   };
   T.start = async () => {
