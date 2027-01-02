@@ -59,7 +59,7 @@ export const SPELLEN: SpelInfo[] = [
   { id: 'spacebounce', naam: 'Space Bounce', kleur: '#d9dcff', start: xwallSpel('spacebounce', 'Space Bounce') },
   { id: 'zonequiz', naam: 'Zone Quiz', kleur: '#d6ecf7', start: xwallSpel('zonequiz', 'Zone Quiz') },
   { id: 'duckshooters', naam: 'Duck Shooters', kleur: '#f7d9c4', start: xwallSpel('duckshooters', 'Duck Shooters') },
-  { id: 'jamwall', naam: 'Jam Wall', kleur: '#f6cfd2', start: xwallSpel('jamwall', 'Jam Wall') },
+  { id: 'muziekbeesten', naam: 'Muziekbeesten', kleur: '#f6cfd2', start: xwallSpel('muziekbeesten', 'Muziekbeesten') },
   { id: 'trafficjam', naam: 'Traffic Jam', kleur: '#cfe0fa', start: xwallSpel('trafficjam', 'Traffic Jam') },
   { id: 'icefall', naam: 'Icefall', kleur: '#d3e9f2', start: xwallSpel('icefall', 'Icefall') }
 ];

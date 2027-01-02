@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><title>Muziekbeesten</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>html,body{margin:0;height:100%;background:#1a2136;overflow:hidden;overscroll-behavior:none}canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;outline:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#l{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#1a2136;color:#fff6e3;font:600 18px system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}#b{width:min(420px,60vw);height:14px;border-radius:7px;background:#fff6e333;overflow:hidden}#b i{display:block;height:100%;width:0;background:#ffc854;border-radius:7px}</style></head>
+<body><canvas id="unity-canvas" tabindex="-1" aria-label="Muziekbeesten"></canvas><div id="l"><div id="t">Muziekbeesten laden</div><div id="b"><i></i></div></div>
+<script src="Build/8e8e7c208860d9f03753eb9d58c1f013.loader.js"></script><script>
+const $ = i => document.getElementById(i), fout = t => { $('l').style.display = 'flex'; $('t').textContent = t; $('b').style.display = 'none'; }, c = $('unity-canvas');
+// elke tik is een bal, als deel van het beeld: 0 tot 1 vanaf linksboven
+window.JW = { raak: [], neer: new Set(), meld: w => { if (parent !== window) parent.postMessage({ xwall: w }, location.origin); } };
+c.addEventListener('pointerdown', e => { e.preventDefault(); JW.neer.add(e.pointerId); if (JW.raak.length < 6) JW.raak.push([e.offsetX / c.clientWidth, e.offsetY / c.clientHeight]); });
+const mobiel = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || navigator.maxTouchPoints > 1;
+// op een telefoon ook de balken van de browser weg, als de browser dat toestaat. Een iPhone staat het alleen toe als de site op het beginscherm is gezet
+const groot = () => { try { const d = parent.document; if (mobiel && d.fullscreenEnabled && !d.fullscreenElement) { const p = d.documentElement.requestFullscreen({ navigationUI: 'hide' }); window.JWgroot = 1; if (p) p.catch(() => {}); } } catch { /* dan blijft het gewoon een pagina */ } };
+c.addEventListener('pointerup', groot);
+addEventListener('pagehide', () => { try { if (window.JWgroot && parent.document.fullscreenElement) parent.document.exitFullscreen(); } catch { /* niets te sluiten */ } });
+for (const s of ['pointerup', 'pointercancel']) addEventListener(s, e => JW.neer.delete(e.pointerId)); addEventListener('blur', () => JW.neer.clear());
+c.addEventListener('contextmenu', e => e.preventDefault());
+createUnityInstance(c, { dataUrl: 'Build/e8cc914ce448365914ee9da1220d714c.data.unityweb', frameworkUrl: 'Build/acf7f16c4f8a3a5b6c75ca97c1b0be93.framework.js.unityweb', codeUrl: 'Build/ddb31a18e4734471c372694b948395c0.wasm.unityweb', streamingAssetsUrl: 'StreamingAssets', companyName: "Interactive X-Wall", productName: "Muziekbeesten", productVersion: "0.2", autoSyncPersistentDataPath: true, devicePixelRatio: Math.min(devicePixelRatio || 1, mobiel ? 2 : 1.5), showBanner: (m, soort) => { if (soort === 'error') fout(m); } },
+  p => { $('b').firstChild.style.width = 100 * p + '%'; }).then(u => { window.unity = u; $('l').style.display = 'none'; }).catch(e => fout('Het spel start niet op dit toestel. ' + (e?.message ?? e)));
+</script></body></html>
