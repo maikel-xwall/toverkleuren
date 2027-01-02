@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><title>Puzzel</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>html,body{margin:0;height:100%;background:#4a2a14;overflow:hidden;overscroll-behavior:none}canvas{position:absolute;left:0;right:0;top:0;bottom:0;margin:auto;width:min(100vw,177.78vh);height:min(100vh,56.25vw);display:block;touch-action:none;outline:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#l{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#4a2a14;color:#fbe6c6;font:600 18px system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}#b{width:min(420px,60vw);height:14px;border-radius:7px;background:#ffffff33;overflow:hidden}#b i{display:block;height:100%;width:0;background:#f5b62e;border-radius:7px}</style></head>
+<body><canvas id="unity-canvas" tabindex="-1" aria-label="Puzzel"></canvas><div id="l"><div id="t">Puzzel laden</div><div id="b"><i></i></div></div>
+<script src="Build/b77353c32e0793d9f6d2d0161102c693.loader.js"></script><script>
+const $ = i => document.getElementById(i), fout = t => { $('l').style.display = 'flex'; $('t').textContent = t; $('b').style.display = 'none'; }, c = $('unity-canvas');
+// elke tik is een bal, als deel van het beeld: 0 tot 1 vanaf linksboven
+window.PZ = { raak: [], neer: new Set(), meld: w => { if (parent !== window) parent.postMessage({ xwall: w }, location.origin); } };
+c.addEventListener('pointerdown', e => { e.preventDefault(); PZ.neer.add(e.pointerId); if (PZ.raak.length < 6) PZ.raak.push([e.offsetX / c.clientWidth, e.offsetY / c.clientHeight]); });
+for (const s of ['pointerup', 'pointercancel']) addEventListener(s, e => PZ.neer.delete(e.pointerId)); addEventListener('blur', () => PZ.neer.clear());
+c.addEventListener('contextmenu', e => e.preventDefault());
+const mobiel = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || navigator.maxTouchPoints > 1;
+// de pagina bepaalt zelf de maat van het beeld, pas als het scherm stil staat. Unity volgt die maat. Zo kan het beeld niet verschuiven bij draaien
+const dicht = Math.min(devicePixelRatio || 1, mobiel ? 2 : 1.5); let wacht = 0;
+const maat = () => { const b = Math.round(c.clientWidth * dicht), h = Math.round(c.clientHeight * dicht); if (b > 0 && h > 0 && (c.width !== b || c.height !== h)) { c.width = b; c.height = h; } };
+const straks = () => { clearTimeout(wacht); wacht = setTimeout(maat, 200); };
+maat(); new ResizeObserver(straks).observe(c); for (const s of ['resize', 'orientationchange', 'pageshow']) addEventListener(s, straks); setInterval(maat, 2000);
+createUnityInstance(c, { dataUrl: 'Build/bc42014dc9ad0db082ba2aca0513ab60.data.unityweb', frameworkUrl: 'Build/a4644dfea50b547562cf76bb1f2ae669.framework.js.unityweb', codeUrl: 'Build/9f9509b9fdc31a25f35dcce924500101.wasm.unityweb', streamingAssetsUrl: 'StreamingAssets', companyName: "Interactive X-Wall", productName: "Puzzel", productVersion: "0.1", autoSyncPersistentDataPath: true, matchWebGLToCanvasSize: false, showBanner: (m, soort) => { if (soort === 'error') fout(m); } },
+  p => { $('b').firstChild.style.width = 100 * p + '%'; }).then(u => { window.unity = u; $('l').style.display = 'none'; }).catch(e => fout('Het spel start niet op dit toestel. ' + (e?.message ?? e)));
+</script></body></html>

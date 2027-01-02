@@ -47,7 +47,7 @@ export default defineConfig({
         clientsClaim: true,
         globPatterns: ['**/*.{js,css,html,svg,png,webp,mp3,m4a,ogg,wav,woff2,json}', 'spel/poes/*.bin'],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
-        globIgnores: ['splash/**', 'spel/geluidenspel/*.webp', 'spel/tijdrace/Build/**', 'spel/tijdrace/mp/**', 'spel/gianttrouble/Build/**', 'spel/spacebounce/Build/**', 'spel/zonequiz/Build/**', 'spel/duckshooters/Build/**', 'spel/musicmagic/Build/**', 'spel/trafficjam/Build/**', 'spel/fish/Build/**', 'spel/zonequiz/mp/**', 'spel/icefall/Build/**'],
+        globIgnores: ['splash/**', 'spel/geluidenspel/*.webp', 'spel/tijdrace/Build/**', 'spel/tijdrace/mp/**', 'spel/gianttrouble/Build/**', 'spel/spacebounce/Build/**', 'spel/zonequiz/Build/**', 'spel/duckshooters/Build/**', 'spel/musicmagic/Build/**', 'spel/trafficjam/Build/**', 'spel/fish/Build/**', 'spel/puzzel/Build/**', 'spel/zonequiz/mp/**', 'spel/icefall/Build/**'],
         // Raak het plaatje: each theme (3 to 4 MB) is fetched when it is chosen, and kept for offline use from then on
         runtimeCaching: [{
           urlPattern: /\/spel\/raakhetplaatje\/\w+\.bin$/,
@@ -112,6 +112,11 @@ export default defineConfig({
           urlPattern: /\/spel\/fish\/Build\//,
           handler: 'CacheFirst',
           options: { cacheName: 'fish', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 8 } }
+        }, {
+          // Puzzel: in the same way
+          urlPattern: /\/spel\/puzzel\/Build\//,
+          handler: 'CacheFirst',
+          options: { cacheName: 'puzzel', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 8 } }
         }],
         navigateFallback: 'index.html',
         navigateFallbackDenylist: [/\/spel\//]
