@@ -3,7 +3,7 @@
 <style>html,body{margin:0;height:100%;background:#14346b;overflow:hidden;overscroll-behavior:none}canvas{position:absolute;left:0;right:0;top:0;bottom:0;margin:auto;width:min(100vw,177.78vh);height:min(100vh,56.25vw);display:block;touch-action:none;outline:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #l{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#14346b;color:#ffffff;font:600 18px system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}#b{width:min(420px,60vw);height:14px;border-radius:7px;background:#ffffff33;overflow:hidden}#b i{display:block;height:100%;width:0;background:#f58220;border-radius:7px}</style></head>
 <body><canvas id="unity-canvas" tabindex="-1" aria-label="Traffic Jam"></canvas><div id="l"><div id="t">Traffic Jam laden</div><div id="b"><i></i></div></div>
-<script src="Build/98395c5967362a8a0661552d4d8841a1.loader.js"></script><script>
+<script src="Build/9570202fe05a1db78e3a7776241bfb0d.loader.js"></script><script>
 const $ = i => document.getElementById(i), fout = t => { $('l').style.display = 'flex'; $('t').textContent = t; $('b').style.display = 'none'; }, c = $('unity-canvas');
 // elke tik is een bal, als deel van het beeld: 0 tot 1 vanaf linksboven
 window.TJ = { raak: [], neer: new Set(), meld: w => { if (parent !== window) parent.postMessage({ xwall: w }, location.origin); } };
@@ -11,6 +11,6 @@ c.addEventListener('pointerdown', e => { e.preventDefault(); TJ.neer.add(e.point
 for (const s of ['pointerup', 'pointercancel']) addEventListener(s, e => TJ.neer.delete(e.pointerId)); addEventListener('blur', () => TJ.neer.clear());
 c.addEventListener('contextmenu', e => e.preventDefault());
 const mobiel = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || navigator.maxTouchPoints > 1;
-createUnityInstance(c, { dataUrl: 'Build/4585d5bc53610100f5593cbefbeb5e2c.data.unityweb', frameworkUrl: 'Build/bf79cfc31fe4499efa7edea90a5e2d67.framework.js.unityweb', codeUrl: 'Build/d37333d77ad37e9c630b8c6fb4b15b58.wasm.unityweb', streamingAssetsUrl: 'StreamingAssets', companyName: "Interactive X-Wall", productName: "TrafficJam", productVersion: "0.1", autoSyncPersistentDataPath: true, devicePixelRatio: Math.min(devicePixelRatio || 1, mobiel ? 2 : 1.5), showBanner: (m, soort) => { if (soort === 'error') fout(m); } },
+createUnityInstance(c, { dataUrl: 'Build/c9e4646621c4615c2b27cef411ced8d3.data.unityweb', frameworkUrl: 'Build/bf79cfc31fe4499efa7edea90a5e2d67.framework.js.unityweb', codeUrl: 'Build/b46e982ab0c7b6bfdcb482f57bcb7281.wasm.unityweb', streamingAssetsUrl: 'StreamingAssets', companyName: "Interactive X-Wall", productName: "TrafficJam", productVersion: "0.1", autoSyncPersistentDataPath: true, devicePixelRatio: Math.min(devicePixelRatio || 1, mobiel ? 2 : 1.5), showBanner: (m, soort) => { if (soort === 'error') fout(m); } },
   p => { $('b').firstChild.style.width = 100 * p + '%'; }).then(u => { window.unity = u; $('l').style.display = 'none'; }).catch(e => fout('Het spel start niet op dit toestel. ' + (e?.message ?? e)));
 </script></body></html>
