@@ -14,6 +14,7 @@
 .xwall.duckshooters { background: #3a0a12; }
 .xwall.musicmagic { background: #1a2136; }
 .xwall.trafficjam { background: #14346b; }
+.xwall.fish { background: #0a3054; }
 .xwall iframe { position: absolute; border: 0; left: 0; top: 0; width: 100%; height: 100%; display: block; }
 /* phone held upright: the game is turned a quarter, so it stays big */
 @media (orientation: portrait) { .xwall iframe { width: 100vh; width: 100dvh; height: 100vw; transform-origin: 0 0; transform: translateX(100vw) rotate(90deg); } }

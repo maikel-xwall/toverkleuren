@@ -61,6 +61,7 @@ export const SPELLEN: SpelInfo[] = [
   { id: 'duckshooters', naam: 'Duck Shooters', kleur: '#f7d9c4', start: xwallSpel('duckshooters', 'Duck Shooters') },
   { id: 'musicmagic', naam: 'Music Magic', kleur: '#f6cfd2', start: xwallSpel('musicmagic', 'Music Magic') },
   { id: 'trafficjam', naam: 'Traffic Jam', kleur: '#cfe0fa', start: xwallSpel('trafficjam', 'Traffic Jam') },
+  { id: 'fish', naam: 'Fish', kleur: '#bfe9ef', start: xwallSpel('fish', 'Fish') },
   { id: 'icefall', naam: 'Icefall', kleur: '#d3e9f2', start: xwallSpel('icefall', 'Icefall') }
 ];
 /** The living worlds (sandbox scenes to explore): sub-menu #/levend. */
