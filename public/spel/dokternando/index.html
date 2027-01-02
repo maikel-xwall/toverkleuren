@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><title>Dokter Nando</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>html,body{margin:0;height:100%;background:#1b6f68;overflow:hidden;overscroll-behavior:none}canvas{position:absolute;left:0;right:0;top:0;bottom:0;margin:auto;width:min(100vw,177.78vh);height:min(100vh,56.25vw);display:block;touch-action:none;outline:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#l{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#1b6f68;color:#ffffff;font:600 18px system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}#b{width:min(420px,60vw);height:14px;border-radius:7px;background:#ffffff33;overflow:hidden}#b i{display:block;height:100%;width:0;background:#ffd633;border-radius:7px}</style></head>
+<body><canvas id="unity-canvas" tabindex="-1" aria-label="Dokter Nando"></canvas><div id="l"><div id="t">Dokter Nando laden</div><div id="b"><i></i></div></div>
+<script src="Build/7c909b3a9160d132ee6e3b94128bd82d.loader.js"></script><script>
+const $ = i => document.getElementById(i), fout = t => { $('l').style.display = 'flex'; $('t').textContent = t; $('b').style.display = 'none'; }, c = $('unity-canvas');
+// elke tik is een bal, als deel van het beeld: 0 tot 1 vanaf linksboven
+window.DN = { raak: [], neer: new Set(), meld: w => { if (parent !== window) parent.postMessage({ xwall: w }, location.origin); } };
+c.addEventListener('pointerdown', e => { e.preventDefault(); DN.neer.add(e.pointerId); if (DN.raak.length < 6) DN.raak.push([e.offsetX / c.clientWidth, e.offsetY / c.clientHeight]); });
+for (const s of ['pointerup', 'pointercancel']) addEventListener(s, e => DN.neer.delete(e.pointerId)); addEventListener('blur', () => DN.neer.clear());
+c.addEventListener('contextmenu', e => e.preventDefault());
+const mobiel = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || navigator.maxTouchPoints > 1;
+createUnityInstance(c, { dataUrl: 'Build/960f08f52ffae8eb3e1b49c46f394e81.data.unityweb', frameworkUrl: 'Build/e96a5a812cc6b321ce4fb8a187dd9354.framework.js.unityweb', codeUrl: 'Build/e6a5ed47ef6785e43a1b0e5414934f7e.wasm.unityweb', streamingAssetsUrl: 'StreamingAssets', companyName: "Interactive X-Wall", productName: "DokterNando", productVersion: "0.1", autoSyncPersistentDataPath: true, devicePixelRatio: Math.min(devicePixelRatio || 1, mobiel ? 2 : 1.5), showBanner: (m, soort) => { if (soort === 'error') fout(m); } },
+  p => { $('b').firstChild.style.width = 100 * p + '%'; }).then(u => { window.unity = u; $('l').style.display = 'none'; }).catch(e => fout('Het spel start niet op dit toestel. ' + (e?.message ?? e)));
+</script></body></html>
